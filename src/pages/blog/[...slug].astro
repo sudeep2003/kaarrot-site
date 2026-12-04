@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { SITE } from "../../consts";
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate } = post.data;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { "@type": "Person", name: SITE.author, url: "https://sudeep.nl" },
+  publisher: { "@type": "Organization", name: "Kaarrot", url: SITE.url },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+<Base title={title} description={description} type="article" schema={schema}>
+  <article class="mx-auto max-w-3xl px-5 py-16">
+    <a href="/blog/" class="text-sm text-muted hover:text-text">← Blog</a>
+    <h1 class="mt-6 text-4xl font-bold leading-tight tracking-[-0.03em] text-text sm:text-5xl">{title}</h1>
+    <p class="mt-5 text-sm text-faint">
+      By <a href="https://sudeep.nl" rel="author" class="text-muted hover:text-text">Sudeep Karmakar</a> ·
+      <time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+    </p>
+    <div class="prose mt-10"><Content /></div>
+    <div class="mt-14 rounded-xl border border-line bg-surface p-6">
+      <p class="font-semibold text-text">Kaarrot is a free, open-source PHP environment for Windows.</p>
+      <p class="mt-1 text-sm text-muted">PHP versions, Nginx, databases, mail and HTTPS .test domains in one install.</p>
+      <a href={SITE.notifyHref} class="mt-4 inline-block rounded-lg bg-carrot px-4 py-2 text-sm font-semibold text-page hover:bg-carrot-hover">Get notified at launch</a>
+    </div>
+  </article>
+</Base>

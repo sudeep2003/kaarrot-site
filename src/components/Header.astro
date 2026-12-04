@@ -1,0 +1,25 @@
+---
+import Logo from "./Logo.astro";
+import { NAV, SITE } from "../consts";
+const path = Astro.url.pathname;
+---
+<header class="sticky top-0 z-40 border-b border-line bg-page/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
+    <a href="/" class="flex items-center gap-2 font-semibold tracking-tight text-text" aria-label="Kaarrot home">
+      <Logo size={26} /> <span class="text-[17px]">Kaarrot</span>
+    </a>
+    <nav class="ml-auto hidden items-center gap-1 text-sm sm:flex" aria-label="Main">
+      {NAV.map((n) => (
+        <a href={n.href}
+           class:list={["rounded-md px-3 py-2 transition-colors hover:text-text",
+             path.startsWith(n.href) ? "text-text" : "text-muted"]}>{n.label}</a>
+      ))}
+    </nav>
+    <a href={SITE.notifyHref} class="ml-auto rounded-lg bg-carrot px-3.5 py-2 text-sm font-semibold text-page transition-colors hover:bg-carrot-hover sm:ml-2">
+      Get notified
+    </a>
+  </div>
+  <nav class="flex gap-1 overflow-x-auto border-t border-line px-3 text-sm sm:hidden" aria-label="Main mobile">
+    {NAV.map((n) => <a href={n.href} class="whitespace-nowrap px-3 py-2.5 text-muted hover:text-text">{n.label}</a>)}
+  </nav>
+</header>

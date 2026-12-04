@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+const products = [
+  { n: "Kaarrot", s: "Available soon", d: "The free, open-source PHP dev environment for Windows, with a GUI, CLI and TUI.", href: "/" },
+  { n: "Kaarrot Chat", s: "Coming soon", d: "An AI assistant for your website that answers visitors from your own pages and documents." },
+  { n: "Kaarrot Form", s: "Coming soon", d: "A form backend for developers. Point your HTML form at Kaarrot Form and receive submissions without writing a server." },
+];
+---
+<Base title="Products" description="Kaarrot builds tools for developers and businesses: the Kaarrot PHP dev environment, Kaarrot Chat and Kaarrot Form.">
+  <div class="mx-auto max-w-6xl px-5 py-16">
+    <h1 class="text-4xl font-bold tracking-[-0.03em] text-text sm:text-5xl">Kaarrot products</h1>
+    <p class="mt-4 max-w-2xl text-lg text-text-2">Tools for developers and the businesses they build for.</p>
+    <div class="mt-12 grid gap-4 md:grid-cols-3">
+      {products.map((p) => {
+        const Tag = p.href ? "a" : "article";
+        return (
+          <Tag href={p.href} class:list={["rounded-xl border border-line bg-surface p-7", p.href && "transition-colors hover:border-muted"]}>
+            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">{p.s}</span>
+            <h2 class="mt-3 text-xl font-semibold text-text">{p.n}</h2>
+            <p class="mt-2 leading-relaxed text-muted">{p.d}</p>
+          </Tag>
+        );
+      })}
+    </div>
+  </div>
+</Base>

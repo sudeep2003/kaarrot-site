@@ -1,0 +1,29 @@
+---
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 text-sm sm:grid-cols-4">
+    <div class="sm:col-span-2">
+      <a href="/" class="flex items-center gap-2 font-semibold text-text"><Logo size={24} /> Kaarrot</a>
+      <p class="mt-3 max-w-sm text-muted">A free, open-source PHP dev environment for Windows. Apache-2.0.</p>
+    </div>
+    <div>
+      <p class="font-medium text-text">Product</p>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-text" href="/docs/">Docs</a></li>
+        <li><a class="hover:text-text" href="/compare/laragon/">Kaarrot vs Laragon</a></li>
+        <li><a class="hover:text-text" href="/products/">Kaarrot Chat &amp; Form</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-medium text-text">Resources</p>
+      <ul class="mt-3 space-y-2 text-muted">
+        <li><a class="hover:text-text" href="/blog/">Blog</a></li>
+        <li><a class="hover:text-text" href="/rss.xml">RSS</a></li>
+        <li><a class="hover:text-text" href="https://sudeep.nl" rel="author">Built by Sudeep</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="mx-auto max-w-6xl px-5 pb-10 text-xs text-faint">© {year} Kaarrot. Code released under Apache-2.0.</p>
+</footer>
