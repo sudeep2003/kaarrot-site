@@ -1,0 +1,188 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../consts";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const features = [
+  { t: "PHP version switching", d: "Run several PHP versions side by side and pin one per project. Extensions and Xdebug toggle from the app or the CLI.", c: "kaarrot php use 8.3" },
+  { t: "Server, databases and mail", d: "Nginx, MySQL and a local mail catcher out of the box. More database engines install from the Services screen when you need them.", c: "kaarrot start" },
+  { t: ".test domains with HTTPS", d: "Every linked folder gets its own .test host and a locally trusted certificate, so the browser shows a padlock with no warnings.", c: "kaarrot link C:\\dev\\shop" },
+  { t: "Laravel and WordPress ready", d: "Kaarrot detects Laravel, Symfony, WordPress and plain PHP projects and sets the document root for you.", c: "https://shop.test" },
+  { t: "TUI inspector", d: "Tail logs, watch SQL queries, list routes and follow queue jobs in a terminal UI, without leaving the terminal.", c: "logs · queries · routes · queues" },
+  { t: "Team config in one file", d: "Commit kaarrot.toml and every teammate gets the same PHP version, services and domains.", c: "kaarrot up" },
+];
+
+const tools = [
+  { n: "Kaarrot", k: "Desktop GUI", d: "Services, projects, PHP versions, databases and mail in one window." },
+  { n: "Kaarrot CLI", k: "Terminal", d: "Start services, switch PHP and link projects from PowerShell, cmd or scripts." },
+  { n: "Kaarrot TUI", k: "Terminal inspector", d: "Logs, SQL queries, routes and queue jobs, live in your terminal." },
+  { n: "Bundle", k: "GUI + CLI + TUI", d: "One installer with all three tools and a shared runtime." },
+];
+
+const faqs = [
+  { q: "Is Kaarrot free?", a: "Yes. Kaarrot is free and open source under the Apache-2.0 licence. There is no account, licence key or paid tier for the dev tool." },
+  { q: "Which operating systems does it support?", a: "Kaarrot runs on Windows 10 and Windows 11." },
+  { q: "Do I need Docker or WSL?", a: "No. Kaarrot runs PHP, Nginx, the databases and the mail catcher as native Windows processes, so there are no containers or virtual machines to manage." },
+  { q: "When can I download it?", a: "The first public release is close. Tap “Get notified” and you will get an email the day it ships." },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Kaarrot",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows 10, Windows 11",
+    description: SITE.description,
+    url: SITE.url,
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: { "@type": "Person", name: SITE.author, url: "https://sudeep.nl" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base schema={schema}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute inset-0 opacity-40" style="background-image: radial-gradient(#262c38 1px, transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(to bottom, black, transparent 85%);"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.05fr_1fr] lg:py-28">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
+          <span class="h-1.5 w-1.5 rounded-full bg-leaf"></span> Free · Apache-2.0 · Written in Rust · Windows
+        </p>
+        <h1 class="mt-6 text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-text sm:text-6xl">
+          A free, open-source PHP dev environment for Windows.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-text-2">
+          PHP version switching, Nginx, databases, mail catching and <span class="font-mono text-[0.95em] text-text">.test</span> domains with HTTPS in one install. Use it from the desktop app, the CLI or the TUI.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={SITE.notifyHref} class="rounded-lg bg-carrot px-5 py-3 font-semibold text-page transition-colors hover:bg-carrot-hover">Get notified at launch</a>
+          <a href="/docs/" class="rounded-lg border border-line bg-surface px-5 py-3 font-semibold text-text transition-colors hover:border-muted">Read the docs</a>
+        </div>
+        <p class="mt-4 text-sm text-faint">Windows 10/11 · 64-bit · no account required</p>
+      </div>
+
+      <div class="rounded-xl border border-line bg-deep shadow-2xl shadow-black/40" aria-label="Example terminal session">
+        <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span><span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+          <span class="ml-2 font-mono text-xs text-faint">PowerShell</span>
+        </div>
+        <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-text-2"><code><span class="text-carrot">&gt;</span> kaarrot start
+<span class="text-leaf">✓</span> nginx       <span class="text-faint">:80, :443</span>
+<span class="text-leaf">✓</span> php-fpm     <span class="text-faint">8.3</span>
+<span class="text-leaf">✓</span> mysql       <span class="text-faint">:3306</span>
+<span class="text-leaf">✓</span> mail        <span class="text-faint">smtp :1025</span>
+
+<span class="text-carrot">&gt;</span> kaarrot link C:\dev\shop
+<span class="text-leaf">✓</span> https://shop.test <span class="text-faint">→ C:\dev\shop\public</span>
+
+<span class="text-carrot">&gt;</span> kaarrot php use 8.1 --project
+<span class="text-leaf">✓</span> shop now runs PHP 8.1</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <p class="font-mono text-xs uppercase tracking-[0.12em] text-carrot">Everything bundled</p>
+    <h2 class="mt-3 max-w-2xl text-3xl font-bold tracking-[-0.03em] text-text sm:text-4xl">Everything a PHP project needs on Windows.</h2>
+    <p class="mt-4 max-w-2xl text-text-2">No installers to chain and no config files to hunt down. Kaarrot ships the whole stack and manages it from one place.</p>
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((f) => (
+        <article class="flex flex-col rounded-xl border border-line bg-surface p-6">
+          <h3 class="text-lg font-semibold text-text">{f.t}</h3>
+          <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{f.d}</p>
+          <code class="mt-5 block rounded-md border border-line bg-deep px-3 py-2 font-mono text-[13px] text-text-2">{f.c}</code>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="border-y border-line bg-surface/50">
+    <div class="mx-auto max-w-6xl px-5 py-20">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-carrot">Three tools</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-[-0.03em] text-text sm:text-4xl">Pick one, or take all three.</h2>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {tools.map((t) => (
+          <article class="rounded-xl border border-line bg-page p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-faint">{t.k}</p>
+            <h3 class="mt-2 text-lg font-semibold text-text">{t.n}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-muted">{t.d}</p>
+            <span class="mt-5 inline-block rounded-md border border-line px-2.5 py-1 font-mono text-xs text-faint">Coming soon</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Laragon -->
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <div class="grid items-center gap-10 rounded-2xl border border-line bg-surface p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h2 class="text-3xl font-bold tracking-[-0.03em] text-text">Looking for a free Laragon alternative?</h2>
+        <p class="mt-4 text-text-2">Since version 7, Laragon needs a paid licence for commercial work. Kaarrot covers the same daily jobs (PHP versions, a web server, databases and pretty local URLs) and stays free and open source.</p>
+        <a href="/compare/laragon/" class="mt-6 inline-block font-semibold text-carrot-hover hover:text-carrot">Kaarrot vs Laragon →</a>
+      </div>
+      <dl class="grid grid-cols-2 gap-3 text-sm">
+        <div class="rounded-lg border border-line bg-page p-4"><dt class="text-faint">Price</dt><dd class="mt-1 font-semibold text-text">Free</dd></div>
+        <div class="rounded-lg border border-line bg-page p-4"><dt class="text-faint">Licence</dt><dd class="mt-1 font-semibold text-text">Apache-2.0</dd></div>
+        <div class="rounded-lg border border-line bg-page p-4"><dt class="text-faint">Interfaces</dt><dd class="mt-1 font-semibold text-text">GUI · CLI · TUI</dd></div>
+        <div class="rounded-lg border border-line bg-page p-4"><dt class="text-faint">Team config</dt><dd class="mt-1 font-mono font-semibold text-text">kaarrot.toml</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  {posts.length > 0 && (
+    <section class="mx-auto max-w-6xl px-5 pb-4">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-text">From the blog</h2>
+        <a href="/blog/" class="text-sm text-muted hover:text-text">All posts →</a>
+      </div>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {posts.map((p) => (
+          <a href={`/blog/${p.id}/`} class="group rounded-xl border border-line bg-surface p-6 transition-colors hover:border-muted">
+            <time class="font-mono text-xs text-faint" datetime={p.data.pubDate.toISOString()}>{p.data.pubDate.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</time>
+            <h3 class="mt-2 font-semibold leading-snug text-text group-hover:text-carrot-hover">{p.data.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="mx-auto max-w-3xl px-5 py-20">
+    <h2 class="text-3xl font-bold tracking-[-0.03em] text-text">Questions</h2>
+    <div class="mt-8 divide-y divide-line border-y border-line">
+      {faqs.map((f) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-text">
+            {f.q}<span class="text-faint transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-6xl px-5">
+    <div class="rounded-2xl bg-carrot px-8 py-14 text-center text-page sm:px-12">
+      <h2 class="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Be first to try Kaarrot.</h2>
+      <p class="mx-auto mt-3 max-w-lg text-page/80">One email on release day. Nothing else.</p>
+      <a href={SITE.notifyHref} class="mt-7 inline-block rounded-lg bg-page px-6 py-3 font-semibold text-text transition-colors hover:bg-deep">Get notified</a>
+    </div>
+  </section>
+</Base>

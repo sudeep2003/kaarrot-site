@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE } from "../../consts";
+const rows = [
+  ["Price", "Free for everyone", "Free for non-commercial use without a licence; paid licence for commercial work"],
+  ["Licence", "Open source, Apache-2.0", "Proprietary licence from version 7"],
+  ["Platform", "Windows 10/11", "Windows"],
+  ["Pretty local URLs", ".test domains with trusted HTTPS", "Yes (app.test)"],
+  ["PHP version per project", "Yes, pinned per project", "Switch from the menu"],
+  ["Mail catcher", "Built in", "Available"],
+  ["Interfaces", "Desktop GUI, CLI and TUI", "Desktop GUI"],
+  ["Shared team config", "kaarrot.toml", "No"],
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Kaarrot vs Laragon",
+  description: "A side-by-side look at Kaarrot and Laragon for local PHP development on Windows.",
+};
+---
+<Base title="Kaarrot vs Laragon: a free Laragon alternative" description="Laragon needs a paid licence for commercial use since version 7. Compare it with Kaarrot, a free, open-source PHP environment for Windows." schema={schema}>
+  <div class="mx-auto max-w-4xl px-5 py-16">
+    <p class="font-mono text-xs uppercase tracking-[0.12em] text-carrot">Compare</p>
+    <h1 class="mt-3 text-4xl font-bold tracking-[-0.03em] text-text sm:text-5xl">Kaarrot vs Laragon</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-text-2">
+      Laragon has been a favourite for PHP on Windows for years. From version 7 it needs a licence for commercial work. Kaarrot covers the same daily jobs and stays free and open source.
+    </p>
+
+    <div class="mt-10 overflow-x-auto rounded-xl border border-line">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-surface text-text">
+          <tr><th class="p-4 font-semibold"></th><th class="p-4 font-semibold text-carrot-hover">Kaarrot</th><th class="p-4 font-semibold">Laragon 7+</th></tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {rows.map(([k, a, b]) => (
+            <tr><th scope="row" class="p-4 font-medium text-text">{k}</th><td class="p-4 text-text-2">{a}</td><td class="p-4 text-muted">{b}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose mt-12">
+      <h2>What changed in Laragon 7</h2>
+      <p>Laragon's own FAQ now answers “Is Laragon free?” with “Not anymore”. You can still run it unlicensed for non-commercial work, but you get a licence popup when it starts and no automatic updates. Commercial use needs a paid licence, either annual or lifetime, priced per device. See the <a href="https://laragon.org/pricing" rel="nofollow noopener">Laragon pricing page</a> for current prices.</p>
+      <h2>When Laragon is still a good fit</h2>
+      <p>If you already own a Laragon licence and your setup works, there is no rush to move. Laragon is mature and well known.</p>
+      <h2>When Kaarrot fits better</h2>
+      <ul>
+        <li>You do client or company work and want a tool with no licence cost.</li>
+        <li>You want the source code and an open-source licence.</li>
+        <li>You prefer to script your setup from a CLI or watch logs and queries in a terminal UI.</li>
+        <li>Your team wants one committed config file so every machine matches.</li>
+      </ul>
+      <p class="text-sm text-faint">Laragon details checked against laragon.org in December 2026.</p>
+    </div>
+    <a href={SITE.notifyHref} class="mt-10 inline-block rounded-lg bg-carrot px-5 py-3 font-semibold text-page hover:bg-carrot-hover">Get notified at launch</a>
+  </div>
+</Base>
