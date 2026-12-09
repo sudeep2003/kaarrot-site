@@ -1,0 +1,44 @@
+---
+import { V2 } from "../../../v2";
+import DevCard from "../art/DevCard.astro";
+import Icon from "../Icon.astro";
+import { terminal } from "./data";
+
+const prompt = "color:#f26b21";
+const cmd = "color:#f2f2f2";
+const ok = "color:#4ade80";
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="sp h">
+      <div class="peek">
+        <DevCard id="k21" class="hide-m" maxWidth={200} />
+        <div class="code">
+          <div class="codeb" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <b>WINDOWS TERMINAL</b>
+          </div>
+          <div class="codec">
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.install}</span></div>
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.create}</span></div>
+            <div><span style={ok}><Icon name="check" size={12} /></span> {terminal.created}</div>
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.up}</span></div>
+            <div>{terminal.services.map((s, i) => <><span class="dot sm" style="background:#4ade80" aria-hidden="true"></span>{s}{i < terminal.services.length - 1 && "  "}</>)}</div>
+            <div><span style={prompt}><Icon name="arrow" size={12} /></span> {terminal.url}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col pf">
+        <span class="kick">// Open source</span>
+        <h2 class="h2">Kaarrot Dev is built in the open.</h2>
+        <p class="lede">Kaarrot Dev is written in Rust and released under Apache-2.0. Read the code, report a bug or send a pull request.</p>
+        <div class="row">
+          <a class="btn btn-g m-lift" href="/github/">View Kaarrot Dev on GitHub</a>
+          <span class="cap"><Icon name="star" size={12} /> {V2.stars} · latest {V2.version}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

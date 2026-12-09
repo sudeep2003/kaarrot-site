@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  items: string[];
+}
+const { label, items } = Astro.props;
+---
+<section class="mqs m-marqw" aria-label={label}>
+  <div class="m-marq mqt">
+    <div class="mqg">
+      {items.map((item) => <span class="mq">{item}</span>)}
+    </div>
+    {/* Duplicate group makes the marquee loop seamlessly; hidden from assistive tech. */}
+    <div class="mqg" aria-hidden="true">
+      {items.map((item) => <span class="mq">{item}</span>)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import "../styles/v2.css";
+import Header from "../components/v2/Header.astro";
+import Footer from "../components/v2/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  active?: "home" | "dev" | "chat" | "form" | "pricing";
+  image?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title, description, active = "home", image = "/og.png", schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Kaarrot blog" href="/rss.xml" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:site_name" content="Kaarrot" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <div class="k" style="background: #0a0a0a; color: #f2f2f2; font-family: Sora, sans-serif; min-height: 100vh">
+      <a class="skip" href="#main">Skip to content</a>
+      <Header active={active} />
+      <slot />
+      <Footer />
+    </div>
+  </body>
+</html>

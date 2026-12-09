@@ -1,0 +1,24 @@
+---
+import PlanCard from "./PlanCard.astro";
+import ExploreLink from "./ExploreLink.astro";
+import DevApp from "../art/DevApp.astro";
+import { devPlan } from "./data";
+---
+<section class="sec ln" id="dev">
+  <div class="w">
+    <div class="sp">
+      <div>
+        <div class="hd">
+          <span class="kick">// 01 · Kaarrot Dev</span>
+          <h2 class="h2">Kaarrot Dev: free and open source.</h2>
+        </div>
+        <PlanCard plan={devPlan} />
+        <p class="cap" style="margin-top:24px">Windows 10/11 · 64-bit · no account, no telemetry, no licence key</p>
+        <ExploreLink href="/dev/" label="Explore Kaarrot Dev" />
+      </div>
+      <div class="ctr">
+        <DevApp id="k57" maxWidth={480} />
+      </div>
+    </div>
+  </div>
+</section>

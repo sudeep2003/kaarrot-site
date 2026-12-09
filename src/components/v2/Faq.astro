@@ -1,0 +1,32 @@
+---
+import { SHOW_CONFIRM } from "../../v2";
+import type { FaqItem } from "./types";
+
+interface Props {
+  kicker: string;
+  title: string;
+  items: FaqItem[];
+  /** Adds the top divider class (`sec ln`). */
+  ln?: boolean;
+}
+const { kicker, title, items, ln = true } = Astro.props;
+---
+<section class={ln ? "sec ln" : "sec"}>
+  <div class="w">
+    <div class="hd c">
+      <span class="kick">{kicker}</span>
+      <h2 class="h2">{title}</h2>
+    </div>
+    <div class="fqs">
+      {items.map((item) => (
+        <details class="fq">
+          <summary>
+            <h3 class="fqh">{item.q}</h3>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <p class="bd">{item.a}{SHOW_CONFIRM && item.confirm && ` ${item.confirm}`}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

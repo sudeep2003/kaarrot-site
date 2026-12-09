@@ -1,0 +1,53 @@
+---
+import V2Layout from "../layouts/V2.astro";
+import Hero from "../components/v2/chat/Hero.astro";
+import Marquee from "../components/v2/Marquee.astro";
+import ExampleChats from "../components/v2/chat/ExampleChats.astro";
+import HowItWorks from "../components/v2/chat/HowItWorks.astro";
+import Inside from "../components/v2/chat/Inside.astro";
+import AnswerCap from "../components/v2/chat/AnswerCap.astro";
+import Audiences from "../components/v2/chat/Audiences.astro";
+import Faq from "../components/v2/Faq.astro";
+import DemoCta from "../components/v2/chat/DemoCta.astro";
+import { faqs, marqueeQuestions } from "../components/v2/chat/data";
+
+const title = "Kaarrot Chat: AI chatbot that answers from your website";
+const description =
+  "Kaarrot Chat is an AI chatbot for your website that answers only from your own pages, FAQ and files, and shows the page each answer came from.";
+const url = new URL("/chat/", Astro.site).href;
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Kaarrot Chat",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url,
+    description,
+    publisher: { "@type": "Organization", name: "Kaarrot", url: new URL("/", Astro.site).href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+<V2Layout title={title} description={description} active="chat" schema={schema}>
+  <main id="main">
+    <Hero />
+    <Marquee label="Example visitor questions" items={marqueeQuestions} />
+    <ExampleChats />
+    <HowItWorks />
+    <Inside />
+    <AnswerCap />
+    <Audiences />
+    <Faq kicker="// Questions" title="Kaarrot Chat questions, answered." items={faqs} />
+    <DemoCta />
+  </main>
+</V2Layout>

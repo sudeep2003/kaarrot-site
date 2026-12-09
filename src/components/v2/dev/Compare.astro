@@ -1,0 +1,38 @@
+---
+import Confirm from "../Confirm.astro";
+import Icon from "../Icon.astro";
+import { V2, SHOW_CONFIRM } from "../../../v2";
+import { compareRows } from "./data";
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Compare</span>
+      <h2 class="h2">Kaarrot vs Laragon vs Herd Pro.</h2>
+    </div>
+    <div class="tw" tabindex="0" role="group" aria-label="Comparison table, scroll sideways on small screens">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col"><span style="position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;overflow:hidden">Feature</span></th>
+            <th scope="col" class="kc">Kaarrot</th>
+            <th scope="col">Laragon</th>
+            <th scope="col">Herd Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          {compareRows.map((r) => (
+            <tr>
+              <th scope="row">{r.feature}</th>
+              <td class="kc">{r.kaarrot}</td>
+              <td>{r.laragon}</td>
+              <td>{r.herdPro}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {SHOW_CONFIRM && <p class="cap cfn"><Confirm>[Confirm: each Laragon and Herd Pro cell; checked on {V2.laragonCheckedOn}]</Confirm></p>}
+    <p class="bd" style="margin-top:24px">Site ready? <a class="tl" href="/form/">Add a contact form to the site you just built<Icon name="arrow" size={14} /></a></p>
+  </div>
+</section>

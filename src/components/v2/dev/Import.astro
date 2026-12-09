@@ -1,0 +1,32 @@
+---
+import Icon from "../Icon.astro";
+import LaragonImport from "./LaragonImport.astro";
+import { importedItems } from "./data";
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="sp h">
+      <div class="ctr">
+        <LaragonImport />
+      </div>
+      <div class="col st pf">
+        <span class="kick">// Import</span>
+        <h2 class="h2">Coming from Laragon? Bring everything with you.</h2>
+        <p class="lede">One click imports your projects, virtual hosts, PHP versions and databases.</p>
+        <div class="code">
+          <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>IMPORT</b></div>
+          <div class="codec">
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot import laragon</span></div>
+            {importedItems.map((item) => (
+              <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> {item}</div>
+            ))}
+            <div>Laragon stays untouched until you remove it.</div>
+          </div>
+        </div>
+        <div>
+          <a class="btn btn-g m-lift" href="https://kaarrot.com/docs/dev/laragon">Read the Laragon migration guide</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import Icon from "../Icon.astro";
+import HeroArt from "./HeroArt.astro";
+---
+<section class="heros">
+  <div class="w hero">
+    <div class="ht">
+      <div class="m-in" style="--i:0">
+        <span class="pill"><span class="dot m-led" style="background:#4ade80" aria-hidden="true"></span>Live · free forever plan</span>
+      </div>
+      <h1 class="h1  m-in" style="--i:1">A form backend for your HTML forms. Ship in one minute.</h1>
+      <p class="lede m-in" style="--i:2">Kaarrot Form is the backend for your HTML form. Point your form at it and every submission lands in your inbox. No servers, PHP or databases.</p>
+      <div class="row m-in" style="--i:3">
+        <a class="btn btn-s m-lift" href="https://kaarrot.com/form/new">
+          Create your form
+          <Icon name="arrow" size={14} />
+        </a>
+        <a class="btn btn-g m-lift" href="https://kaarrot.com/docs/form">Read the Kaarrot Form docs</a>
+      </div>
+    </div>
+    <div class="ha">
+      <HeroArt />
+      <div class="toast m-fs">
+        <i>
+          <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f26b21" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="1" y="3" width="14" height="10" rx="2"/>
+            <path d="M1.5 4.5 8 9.5l6.5-5"/>
+          </svg>
+        </i>
+        <span style="display:flex;flex-direction:column;gap:3px;min-width:0">
+          <span style="font-weight:600;font-size:13.5px">New form submission</span>
+          <span style="font-size:12.5px;color:#b0b0b0">From ananya@studio.in · “Can you quote for a 5-page site?”</span>
+          <span class="mono" style="font-size:11px;color:#8f8f8f">now · your inbox</span>
+        </span>
+      </div>
+    </div>
+    <p class="cap hn m-in" style="--i:4">Free forever · No credit card required</p>
+  </div>
+</section>

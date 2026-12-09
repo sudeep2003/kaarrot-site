@@ -1,0 +1,160 @@
+---
+// Rack of PHP versions wired to projects (animated).
+// Props: id = unique SVG id prefix (gradients become `${id}s` / `${id}g`), label = accessible name
+// (omit for decorative use), maxWidth = px cap, class = extra class on the <svg>.
+// Classes and style="--i:..." vars on the inner elements drive the CSS animations: keep them as they are.
+interface Props {
+  id: string;
+  label?: string;
+  maxWidth?: number;
+  class?: string;
+}
+const { id, label, maxWidth = 560, class: className } = Astro.props;
+---
+<svg
+  class={className}
+  viewBox="0 0 560 440"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable={label ? undefined : "false"}
+  font-family="Source Code Pro, monospace"
+  style={`max-width:${maxWidth}px;display:block;width:100%;height:auto;--T:14s;`}
+>
+  <defs>
+    <radialGradient id={`${id}s`}>
+      <stop offset="0" stop-color="#000" stop-opacity="0.6"/>
+      <stop offset=".6" stop-color="#000" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id={`${id}g`} gradientUnits="userSpaceOnUse" cx="274.4" cy="270.8" r="315" gradientTransform="translate(0 116.2) scale(1.0 .571)">
+      <stop offset=".3" stop-color="#2a2a2a"/>
+      <stop offset="1" stop-color="#2a2a2a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M297.8 5.3 L-185.4 284.3 M251.0 5.3 L734.3 284.3M329.0 23.3 L-154.3 302.3 M219.9 23.3 L703.1 302.3M360.1 41.3 L-123.1 320.3 M188.7 41.3 L671.9 320.3M391.3 59.3 L-91.9 338.3 M157.5 59.3 L640.7 338.3M422.5 77.3 L-60.7 356.3 M126.3 77.3 L609.6 356.3M453.7 95.3 L-29.6 374.3 M95.1 95.3 L578.4 374.3M484.8 113.3 L1.6 392.3 M64.0 113.3 L547.2 392.3M516.0 131.3 L32.8 410.3 M32.8 131.3 L516.0 410.3M547.2 149.3 L64.0 428.3 M1.6 149.3 L484.8 428.3M578.4 167.3 L95.1 446.3 M-29.6 167.3 L453.7 446.3M609.6 185.3 L126.3 464.3 M-60.7 185.3 L422.5 464.3M640.7 203.3 L157.5 482.3 M-91.9 203.3 L391.3 482.3M671.9 221.3 L188.7 500.3 M-123.1 221.3 L360.1 500.3M703.1 239.3 L219.9 518.3 M-154.3 239.3 L329.0 518.3M734.3 257.3 L251.0 536.3 M-185.4 257.3 L297.8 536.3" fill="none" stroke={`url(#${id}g)`} stroke-width="1"/>
+  <ellipse cx="274.4" cy="275.1" rx="234" ry="135" fill={`url(#${id}s)`}/>
+  <g stroke="#3a3a3a" stroke-linejoin="round">
+    <path d="M108.0 231.2 A19.8 11.5 0 0 0 113.9 239.3 L226.1 304.1 A19.8 11.5 0 0 0 240.1 307.5 L240.1 316.5 A19.8 11.5 0 0 1 226.1 313.1 L113.9 248.3 A19.8 11.5 0 0 1 108.0 240.2 Z" fill="#141414"/>
+    <path d="M240.1 307.5 A19.8 11.5 0 0 0 254.1 304.1 L363.3 241.1 A19.8 11.5 0 0 0 369.1 233.0 L369.1 242.0 A19.8 11.5 0 0 1 363.3 250.1 L254.1 313.1 A19.8 11.5 0 0 1 240.1 316.5 Z" fill="#0e0e0e"/>
+    <path d="M251.0 160.1 L363.3 224.9 A19.8 11.5 0 0 1 363.3 241.1 L254.1 304.1 A19.8 11.5 0 0 1 226.1 304.1 L113.9 239.3 A19.8 11.5 0 0 1 113.9 223.1 L223.0 160.1 A19.8 11.5 0 0 1 251.0 160.1 Z" fill="#1b1b1b" stroke="#484848"/>
+    <path d="M247.9 165.5 L353.9 226.7 A15.4 8.9 0 0 1 353.9 239.3 L251.0 298.7 A15.4 8.9 0 0 1 229.2 298.7 L123.2 237.5 A15.4 8.9 0 0 1 123.2 224.9 L226.1 165.5 A15.4 8.9 0 0 1 247.9 165.5 Z" fill="none" opacity=".55"/>
+  </g>
+  <g stroke="#3a3a3a" stroke-linejoin="round">
+    <polygon points="136.6,75.3 143.5,79.3 143.5,224 136.6,220" fill="#141414"/>
+    <polygon points="143.5,79.3 243.9,21.3 243.9,166 143.5,224" fill="#0e0e0e"/>
+    <polygon points="136.6,75.3 143.5,79.3 243.9,21.3 237,17.4" fill="#1b1b1b" stroke="#484848"/>
+  </g>
+  <g stroke="#3a3a3a" stroke-linejoin="round">
+    <polygon points="237,25.3 349.2,90.1 349.2,234.8 237,170" fill="#141414"/>
+    <polygon points="349.2,90.1 356.1,86.1 356.1,230.8 349.2,234.8" fill="#0e0e0e"/>
+    <polygon points="237,25.3 349.2,90.1 356.1,86.1 243.9,21.3" fill="#1b1b1b" stroke="#484848"/>
+  </g>
+  <g stroke="#4a4a4a" stroke-linejoin="round">
+    <path d="M146.8 201.7 A7.9 4.6 0 0 0 149.1 204.9 L250.1 263.2 A7.9 4.6 0 0 0 255.7 264.6 L255.7 286.9 A7.9 4.6 0 0 1 250.1 285.6 L149.1 227.2 A7.9 4.6 0 0 1 146.8 224.0 Z" fill="#1f1f1f"/>
+    <path d="M255.7 264.6 A7.9 4.6 0 0 0 261.3 263.2 L343.6 215.7 A7.9 4.6 0 0 0 345.9 212.5 L345.9 234.8 A7.9 4.6 0 0 1 343.6 238.0 L261.3 285.6 A7.9 4.6 0 0 1 255.7 286.9 Z" fill="#161616"/>
+    <path d="M242.6 150.9 L343.6 209.2 A7.9 4.6 0 0 1 343.6 215.7 L261.3 263.2 A7.9 4.6 0 0 1 250.1 263.2 L149.1 204.9 A7.9 4.6 0 0 1 149.1 198.4 L231.4 150.9 A7.9 4.6 0 0 1 242.6 150.9 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+  </g>
+  <g transform="matrix(0.866,0.5,-0.0,1.0,143.5,201.7)">
+    <circle cx="12" cy="9.5" r="2.4" fill="#4ade80"/>
+    <text x="21" y="14" font-size="13" fill="#d6d6d6">PHP 8.1</text>
+  </g>
+  <g transform="matrix(0.866,-0.5,0.0,1.0,255.7,266.5)">
+    <path d="M42 5.6v11.2M46 5.6v11.2M50 5.6v11.2M54 5.6v11.2M58 5.6v11.2M62 5.6v11.2" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <g class="mx-sl41-46-92-97" style="--dx:-17.1px;--dy:9.9px">
+    <g stroke="#4a4a4a" stroke-linejoin="round">
+      <path d="M146.8 162.1 A7.9 4.6 0 0 0 149.1 165.3 L250.1 223.6 A7.9 4.6 0 0 0 255.7 225.0 L255.7 247.3 A7.9 4.6 0 0 1 250.1 246.0 L149.1 187.6 A7.9 4.6 0 0 1 146.8 184.4 Z" fill="#1f1f1f"/>
+      <path d="M255.7 225.0 A7.9 4.6 0 0 0 261.3 223.6 L343.6 176.1 A7.9 4.6 0 0 0 345.9 172.9 L345.9 195.2 A7.9 4.6 0 0 1 343.6 198.4 L261.3 246.0 A7.9 4.6 0 0 1 255.7 247.3 Z" fill="#161616"/>
+      <path d="M242.6 111.3 L343.6 169.6 A7.9 4.6 0 0 1 343.6 176.1 L261.3 223.6 A7.9 4.6 0 0 1 250.1 223.6 L149.1 165.3 A7.9 4.6 0 0 1 149.1 158.8 L231.4 111.3 A7.9 4.6 0 0 1 242.6 111.3 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+    </g>
+    <g transform="matrix(0.866,0.5,-0.0,1.0,143.5,162.1)">
+      <circle cx="12" cy="9.5" r="2.4" fill="#4ade80"/>
+      <text x="21" y="14" font-size="13" fill="#d6d6d6">PHP 8.2</text>
+    </g>
+    <g transform="matrix(0.866,-0.5,0.0,1.0,255.7,226.9)">
+      <path d="M42 5.6v11.2M46 5.6v11.2M50 5.6v11.2M54 5.6v11.2M58 5.6v11.2M62 5.6v11.2" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g class="mx-on44-92" style="opacity:0">
+      <path d="M242.6 111.3 L343.6 169.6 A7.9 4.6 0 0 1 343.6 176.1 L261.3 223.6 A7.9 4.6 0 0 1 250.1 223.6 L149.1 165.3 A7.9 4.6 0 0 1 149.1 158.8 L231.4 111.3 A7.9 4.6 0 0 1 242.6 111.3 Z" fill="none" stroke="#f26b21" stroke-width="2"/>
+      <g transform="matrix(0.866,0.5,-0.0,1.0,143.5,162.1)">
+        <rect x="90" y="6" width="44" height="13" rx="6.5" fill="#f26b21"/>
+        <text x="112" y="16" font-size="11" font-weight="600" fill="#0a0a0a" text-anchor="middle">active</text>
+      </g>
+    </g>
+  </g>
+  <g class="mx-sl39-44-92-97" style="--dx:17.1px;--dy:-9.9px">
+    <g stroke="#4a4a4a" stroke-linejoin="round">
+      <path d="M129.6 132.4 A7.9 4.6 0 0 0 131.9 135.6 L232.9 193.9 A7.9 4.6 0 0 0 238.6 195.3 L238.6 217.6 A7.9 4.6 0 0 1 232.9 216.3 L131.9 157.9 A7.9 4.6 0 0 1 129.6 154.7 Z" fill="#1f1f1f"/>
+      <path d="M238.6 195.3 A7.9 4.6 0 0 0 244.2 193.9 L326.5 146.4 A7.9 4.6 0 0 0 328.8 143.2 L328.8 165.5 A7.9 4.6 0 0 1 326.5 168.7 L244.2 216.3 A7.9 4.6 0 0 1 238.6 217.6 Z" fill="#161616"/>
+      <path d="M225.5 81.6 L326.5 139.9 A7.9 4.6 0 0 1 326.5 146.4 L244.2 193.9 A7.9 4.6 0 0 1 232.9 193.9 L131.9 135.6 A7.9 4.6 0 0 1 131.9 129.1 L214.2 81.6 A7.9 4.6 0 0 1 225.5 81.6 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+    </g>
+    <g transform="matrix(0.866,0.5,-0.0,1.0,126.3,132.4)">
+      <circle cx="12" cy="9.5" r="2.4" fill="#4ade80"/>
+      <text x="21" y="14" font-size="13" fill="#d6d6d6">PHP 8.3</text>
+    </g>
+    <g transform="matrix(0.866,-0.5,0.0,1.0,238.6,197.2)">
+      <path d="M42 5.6v11.2M46 5.6v11.2M50 5.6v11.2M54 5.6v11.2M58 5.6v11.2M62 5.6v11.2" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g class="mx-off39-92" style="opacity:1">
+      <path d="M225.5 81.6 L326.5 139.9 A7.9 4.6 0 0 1 326.5 146.4 L244.2 193.9 A7.9 4.6 0 0 1 232.9 193.9 L131.9 135.6 A7.9 4.6 0 0 1 131.9 129.1 L214.2 81.6 A7.9 4.6 0 0 1 225.5 81.6 Z" fill="none" stroke="#f26b21" stroke-width="2"/>
+      <g transform="matrix(0.866,0.5,-0.0,1.0,126.3,132.4)">
+        <rect x="90" y="6" width="44" height="13" rx="6.5" fill="#f26b21"/>
+        <text x="112" y="16" font-size="11" font-weight="600" fill="#0a0a0a" text-anchor="middle">active</text>
+      </g>
+    </g>
+  </g>
+  <g stroke="#4a4a4a" stroke-linejoin="round">
+    <path d="M146.8 82.9 A7.9 4.6 0 0 0 149.1 86.1 L250.1 144.4 A7.9 4.6 0 0 0 255.7 145.8 L255.7 168.1 A7.9 4.6 0 0 1 250.1 166.8 L149.1 108.4 A7.9 4.6 0 0 1 146.8 105.2 Z" fill="#1f1f1f"/>
+    <path d="M255.7 145.8 A7.9 4.6 0 0 0 261.3 144.4 L343.6 96.9 A7.9 4.6 0 0 0 345.9 93.7 L345.9 116.0 A7.9 4.6 0 0 1 343.6 119.2 L261.3 166.8 A7.9 4.6 0 0 1 255.7 168.1 Z" fill="#161616"/>
+    <path d="M242.6 32.1 L343.6 90.4 A7.9 4.6 0 0 1 343.6 96.9 L261.3 144.4 A7.9 4.6 0 0 1 250.1 144.4 L149.1 86.1 A7.9 4.6 0 0 1 149.1 79.6 L231.4 32.1 A7.9 4.6 0 0 1 242.6 32.1 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+  </g>
+  <g transform="matrix(0.866,0.5,-0.0,1.0,143.5,82.9)">
+    <circle cx="12" cy="9.5" r="2.4" fill="#4ade80"/>
+    <text x="21" y="14" font-size="13" fill="#d6d6d6">PHP 8.4</text>
+  </g>
+  <g transform="matrix(0.866,-0.5,0.0,1.0,255.7,147.7)">
+    <path d="M42 5.6v11.2M46 5.6v11.2M50 5.6v11.2M54 5.6v11.2M58 5.6v11.2M62 5.6v11.2" stroke="#3d3d3d" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <g stroke="#3a3a3a" stroke-linejoin="round">
+    <path d="M136.5 70.6 A13.2 7.6 0 0 0 140.4 76.0 L246.4 137.2 A13.2 7.6 0 0 0 255.7 139.5 L255.7 144.5 A13.2 7.6 0 0 1 246.4 142.3 L140.4 81.1 A13.2 7.6 0 0 1 136.5 75.7 Z" fill="#141414"/>
+    <path d="M255.7 139.5 A13.2 7.6 0 0 0 265.1 137.2 L352.4 86.8 A13.2 7.6 0 0 0 356.2 81.4 L356.2 86.5 A13.2 7.6 0 0 1 352.4 91.9 L265.1 142.3 A13.2 7.6 0 0 1 255.7 144.5 Z" fill="#0e0e0e"/>
+    <path d="M246.4 14.8 L352.4 76.0 A13.2 7.6 0 0 1 352.4 86.8 L265.1 137.2 A13.2 7.6 0 0 1 246.4 137.2 L140.4 76.0 A13.2 7.6 0 0 1 140.4 65.2 L227.6 14.8 A13.2 7.6 0 0 1 246.4 14.8 Z" fill="#1b1b1b" stroke="#484848"/>
+  </g>
+  <path d="M316.5 163.3 L353.9 184.9 L353.9 275.3 L394.4 298.7" fill="none" stroke="#f26b21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="mx-off39-92"/>
+  <path d="M316.5 202.9 L353.9 224.5 L353.9 275.3 L394.4 298.7" fill="none" stroke="#f26b21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100" class="mx-on44-92" style="opacity:0"/>
+  <path d="M268.2 270.4 L293.1 284.8 L293.1 296 L235.4 329.3 L288.4 359.9" fill="none" stroke="#6a6a6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+  <path class="mx-run" d="M316.5 163.3 L353.9 184.9 L353.9 275.3 L394.4 298.7" pathLength="100" fill="none" stroke="#f26b21" stroke-width="7.0" stroke-linecap="round" style="animation-delay:-12.88s"/>
+  <path class="mx-run" d="M316.5 202.9 L353.9 224.5 L353.9 275.3 L394.4 298.7" pathLength="100" fill="none" stroke="#f26b21" stroke-width="7.0" stroke-linecap="round" style="animation-delay:-7.0s"/>
+  <path class="mx-run" d="M268.2 270.4 L293.1 284.8 L293.1 296 L235.4 329.3 L288.4 359.9" pathLength="100" fill="none" stroke="#cfcfcf" stroke-width="7.0" stroke-linecap="round" style="animation-delay:-4.2s"/>
+  <g stroke="#4a4a4a" stroke-linejoin="round">
+    <path d="M377.1 274.4 A7.1 4.1 0 0 0 379.2 277.3 L409.7 294.9 A7.1 4.1 0 0 0 414.7 296.1 L414.7 332.1 A7.1 4.1 0 0 1 409.7 330.9 L379.2 313.3 A7.1 4.1 0 0 1 377.1 310.4 Z" fill="#1f1f1f"/>
+    <path d="M414.7 296.1 A7.1 4.1 0 0 0 419.7 294.9 L450.2 277.3 A7.1 4.1 0 0 0 452.3 274.4 L452.3 310.4 A7.1 4.1 0 0 1 450.2 313.3 L419.7 330.9 A7.1 4.1 0 0 1 414.7 332.1 Z" fill="#161616"/>
+    <path d="M419.7 253.9 L450.2 271.5 A7.1 4.1 0 0 1 450.2 277.3 L419.7 294.9 A7.1 4.1 0 0 1 409.7 294.9 L379.2 277.3 A7.1 4.1 0 0 1 379.2 271.5 L409.7 253.9 A7.1 4.1 0 0 1 419.7 253.9 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+  </g>
+  <g stroke="#8d877b" stroke-linejoin="round">
+    <path d="M388.5 272.6 A4.4 2.5 0 0 0 389.8 274.4 L411.6 287.0 A4.4 2.5 0 0 0 414.7 287.7 L414.7 289.5 A4.4 2.5 0 0 1 411.6 288.8 L389.8 276.2 A4.4 2.5 0 0 1 388.5 274.4 Z" fill="#c2bcb0"/>
+    <path d="M414.7 287.7 A4.4 2.5 0 0 0 417.8 287.0 L439.6 274.4 A4.4 2.5 0 0 0 440.9 272.6 L440.9 274.4 A4.4 2.5 0 0 1 439.6 276.2 L417.8 288.8 A4.4 2.5 0 0 1 414.7 289.5 Z" fill="#a8a295"/>
+    <path d="M417.8 258.2 L439.6 270.8 A4.4 2.5 0 0 1 439.6 274.4 L417.8 287.0 A4.4 2.5 0 0 1 411.6 287.0 L389.8 274.4 A4.4 2.5 0 0 1 389.8 270.8 L411.6 258.2 A4.4 2.5 0 0 1 417.8 258.2 Z" fill="#ece7dd" stroke="#d2ccc0"/>
+  </g>
+  <g transform="matrix(0.866,0.5,-0.866,0.5,414.7,256.4)">
+    <path d="M8 13l-4 5l4 5M28 13l4 5l-4 5M21 10l-6 16" fill="none" stroke="#6f695e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="378.5" y="238.6" width="72.3" height="22" rx="6" fill="#121212" stroke="#3d3d3d"/>
+  <text x="414.7" y="253.6" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">shop.test</text>
+  <g stroke="#4a4a4a" stroke-linejoin="round">
+    <path d="M271.1 335.6 A7.1 4.1 0 0 0 273.2 338.5 L303.7 356.1 A7.1 4.1 0 0 0 308.7 357.3 L308.7 393.3 A7.1 4.1 0 0 1 303.7 392.1 L273.2 374.5 A7.1 4.1 0 0 1 271.1 371.6 Z" fill="#1f1f1f"/>
+    <path d="M308.7 357.3 A7.1 4.1 0 0 0 313.7 356.1 L344.2 338.5 A7.1 4.1 0 0 0 346.3 335.6 L346.3 371.6 A7.1 4.1 0 0 1 344.2 374.5 L313.7 392.1 A7.1 4.1 0 0 1 308.7 393.3 Z" fill="#161616"/>
+    <path d="M313.7 315.1 L344.2 332.7 A7.1 4.1 0 0 1 344.2 338.5 L313.7 356.1 A7.1 4.1 0 0 1 303.7 356.1 L273.2 338.5 A7.1 4.1 0 0 1 273.2 332.7 L303.7 315.1 A7.1 4.1 0 0 1 313.7 315.1 Z" fill="#2b2b2b" stroke="#5c5c5c"/>
+  </g>
+  <g stroke="#8d877b" stroke-linejoin="round">
+    <path d="M282.5 333.8 A4.4 2.5 0 0 0 283.8 335.6 L305.6 348.2 A4.4 2.5 0 0 0 308.7 348.9 L308.7 350.7 A4.4 2.5 0 0 1 305.6 350.0 L283.8 337.4 A4.4 2.5 0 0 1 282.5 335.6 Z" fill="#c2bcb0"/>
+    <path d="M308.7 348.9 A4.4 2.5 0 0 0 311.8 348.2 L333.6 335.6 A4.4 2.5 0 0 0 334.9 333.8 L334.9 335.6 A4.4 2.5 0 0 1 333.6 337.4 L311.8 350.0 A4.4 2.5 0 0 1 308.7 350.7 Z" fill="#a8a295"/>
+    <path d="M311.8 319.4 L333.6 332.0 A4.4 2.5 0 0 1 333.6 335.6 L311.8 348.2 A4.4 2.5 0 0 1 305.6 348.2 L283.8 335.6 A4.4 2.5 0 0 1 283.8 332.0 L305.6 319.4 A4.4 2.5 0 0 1 311.8 319.4 Z" fill="#ece7dd" stroke="#d2ccc0"/>
+  </g>
+  <g transform="matrix(0.866,0.5,-0.866,0.5,308.7,317.6)">
+    <path d="M8 13l-4 5l4 5M28 13l4 5l-4 5M21 10l-6 16" fill="none" stroke="#6f695e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="272.5" y="299.8" width="72.3" height="22" rx="6" fill="#121212" stroke="#3d3d3d"/>
+  <text x="308.7" y="314.8" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">blog.test</text>
+</svg>

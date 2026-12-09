@@ -1,0 +1,43 @@
+---
+import { steps, formSnippet } from "./data";
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="sp h top">
+      <div class="col st">
+        <span class="kick">// How it works</span>
+        <h2 class="h2">Add a form backend in three steps. No npm install.</h2>
+        <div class="steps">
+          {steps.map((step) => (
+            <div class="step">
+              <i>{step.n}</i>
+              <div>
+                <h3 class="h3" style="font-size:19px">{step.title}</h3>
+                <p class="bd">{step.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="sticky">
+        <div class="code">
+          <div class="codeb" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <b>PASTE IT INTO YOUR FORM</b>
+          </div>
+          <div class="codec">
+            {formSnippet.map((line) => (
+              <div>
+                {line.map((token) =>
+                  typeof token === "string" ? token : <span style={`color:${token.color}`}>{token.text}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

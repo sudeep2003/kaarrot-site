@@ -1,0 +1,9 @@
+---
+import type { LogLine } from "./data";
+
+interface Props {
+  lines: LogLine[];
+}
+const { lines } = Astro.props;
+---
+{lines.map((l) => <div>{l.time} <span style={`color:${l.color}`}>{l.source}</span> {l.message}</div>)}

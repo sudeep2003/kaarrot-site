@@ -1,0 +1,26 @@
+---
+// One product's plan section: heading row, three plan cards and a caption.
+import PlanCard from "./PlanCard.astro";
+import ExploreLink from "./ExploreLink.astro";
+import type { PlanGroup } from "./data";
+
+interface Props {
+  group: PlanGroup;
+}
+const { group } = Astro.props;
+---
+<section class="sec ln" id={group.id}>
+  <div class="w">
+    <div class="prh">
+      <div class="hd">
+        <span class="kick">{group.kicker}</span>
+        <h2 class="h2">{group.heading}</h2>
+      </div>
+      <ExploreLink href={group.explore.href} label={group.explore.label} />
+    </div>
+    <div class="g3">
+      {group.plans.map((plan) => <PlanCard plan={plan} />)}
+    </div>
+    <p class="cap" style="margin-top:24px">{group.caption}</p>
+  </div>
+</section>

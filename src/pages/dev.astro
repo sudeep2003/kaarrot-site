@@ -1,0 +1,60 @@
+---
+import V2Layout from "../layouts/V2.astro";
+import Hero from "../components/v2/dev/Hero.astro";
+import Marquee from "../components/v2/Marquee.astro";
+import AppPreview from "../components/v2/dev/AppPreview.astro";
+import Downloads from "../components/v2/dev/Downloads.astro";
+import Bundled from "../components/v2/dev/Bundled.astro";
+import Versions from "../components/v2/dev/Versions.astro";
+import Import from "../components/v2/dev/Import.astro";
+import Compare from "../components/v2/dev/Compare.astro";
+import Faq from "../components/v2/Faq.astro";
+import Cta from "../components/v2/dev/Cta.astro";
+import { SHOW_CONFIRM } from "../v2";
+import { answeredFaqs, downloadUrl, faqs, worksWith } from "../components/v2/dev/data";
+
+const shownFaqs = SHOW_CONFIRM ? faqs : answeredFaqs;
+
+const title = "Kaarrot Dev: free PHP dev environment for Windows";
+const description =
+  "Kaarrot Dev is a free, open-source local PHP development environment for Windows, with a desktop app, a CLI and a TUI. Import your Laragon setup in one click.";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Kaarrot Dev",
+    description,
+    url: new URL("/dev/", Astro.site).href,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows 10, Windows 11 (64-bit)",
+    downloadUrl,
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: answeredFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+<V2Layout title={title} description={description} active="dev" schema={schema}>
+  <main id="main">
+    <Hero />
+    <Marquee label="Works with" items={worksWith} />
+    <AppPreview />
+    <Downloads />
+    <Bundled />
+    <Versions />
+    <Import />
+    <Compare />
+    <Faq kicker="// FAQ" title="Kaarrot Dev questions, answered." items={shownFaqs} />
+    <Cta />
+  </main>
+</V2Layout>

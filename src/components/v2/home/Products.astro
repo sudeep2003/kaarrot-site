@@ -1,0 +1,44 @@
+---
+import Confirm from "../Confirm.astro";
+import ChatCard from "../art/ChatCard.astro";
+import DevCard from "../art/DevCard.astro";
+import FormCard from "../art/FormCard.astro";
+import Icon from "../Icon.astro";
+import { products } from "./data";
+
+const art = {
+  dev: { Component: DevCard, id: "k15", label: "Kaarrot Dev: a terminal running on a stack of local services" },
+  chat: { Component: ChatCard, id: "k16", label: "Kaarrot Chat: an answer in a chat widget pointing to the page it came from" },
+  form: { Component: FormCard, id: "k17", label: "Kaarrot Form: a form submission arriving in an inbox" },
+};
+---
+<section class="sec" id="products">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Products</span>
+      <h2 class="h2">Three tools. Use one, or all of them.</h2>
+      <p class="lede">Each one does a single job well, and they share one look, one account and one set of docs.<Confirm>[Confirm: does one account cover Dev, which needs no account?]</Confirm></p>
+    </div>
+    <div class="g3">
+      {products.map((p) => {
+        const { Component: Art, id, label } = art[p.key];
+        return (
+          <a href={p.href} class="card ca">
+            <div class="az">
+              <Art {id} {label} maxWidth={280} />
+            </div>
+            <div class="ct">
+              <div class="meta">
+                <span>{p.label}</span>
+                <span class:list={["bdg", { on: p.live }]}>{p.badge}</span>
+              </div>
+              <h3 class="h3 h3b">{p.title}</h3>
+              <p class="bd">{p.body}</p>
+              <span class="tl">Explore {p.title}<Icon name="arrow" size={14} /></span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

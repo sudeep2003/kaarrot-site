@@ -1,0 +1,51 @@
+---
+import Mark from "./Mark.astro";
+
+const columns = [
+  {
+    heading: "Products",
+    links: [
+      { href: "/dev/", label: "Kaarrot Dev" },
+      { href: "/chat/", label: "Kaarrot Chat" },
+      { href: "/form/", label: "Kaarrot Form" },
+      { href: "/pricing/", label: "Pricing" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { href: "/docs/", label: "Docs" },
+      { href: "/blog/", label: "Blog" },
+      { href: "/changelog/", label: "Changelog" },
+      { href: "/github/", label: "GitHub" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { href: "/about/", label: "About" },
+      { href: "/contact/", label: "Contact" },
+      { href: "/privacy/", label: "Privacy" },
+      { href: "/terms/", label: "Terms" },
+    ],
+  },
+];
+---
+<footer class="ft">
+  <div class="w">
+    <div class="ftg">
+      <div class="fb">
+        <span class="logo"><Mark size={26} />kaarrot</span>
+        <p class="bd">Tools to build, run and grow on the web. Made in Kolkata.</p>
+      </div>
+      {columns.map((column) => (
+        <div class="fc">
+          <span class="fch">{column.heading}</span>
+          {column.links.map((link) => <a class="nl" href={link.href}>{link.label}</a>)}
+        </div>
+      ))}
+    </div>
+    <div class="wm" aria-hidden="true">kaarrot</div>
+    <div class="fbot"><span>© 2026 Kaarrot</span><span>Dev · Chat · Form</span></div>
+  </div>
+</footer>

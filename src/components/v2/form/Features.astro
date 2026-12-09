@@ -1,0 +1,82 @@
+---
+import FormCard from "../art/FormCard.astro";
+import EncryptedArt from "./EncryptedArt.astro";
+import SpamArt from "./SpamArt.astro";
+import EverywhereArt from "./EverywhereArt.astro";
+import DesignArt from "./DesignArt.astro";
+import GdprArt from "./GdprArt.astro";
+import RedirectArt from "./RedirectArt.astro";
+
+interface Feature {
+  Art: typeof EncryptedArt;
+  title: string;
+  body: string;
+  pro?: boolean;
+}
+
+const features: Feature[] = [
+  {
+    Art: EncryptedArt,
+    title: "Encrypted in transit",
+    body: "Every submission travels over HTTPS from the form to your inbox.",
+  },
+  {
+    Art: SpamArt,
+    title: "Spam protection",
+    body: "A honeypot and free hCaptcha block the bots before they reach you.",
+  },
+  {
+    Art: EverywhereArt,
+    title: "Works everywhere",
+    body: "HTML, React, Vue, Svelte, Astro, Framer, Webflow. If it can render a form, it works.",
+  },
+  {
+    Art: DesignArt,
+    title: "Design without limits",
+    body: "It’s an API, not a widget. Style every field exactly how you want.",
+  },
+  {
+    Art: GdprArt,
+    title: "GDPR friendly",
+    body: "Only what’s submitted, stored briefly, auto-deleted on schedule and never sold.",
+  },
+  {
+    Art: RedirectArt,
+    title: "Custom redirects",
+    body: "Send people to your own thank-you page after they submit.",
+    pro: true,
+  },
+];
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Why Kaarrot Form</span>
+      <h2 class="h2">A whole form backend you never have to build.</h2>
+    </div>
+    <div class="bf">
+      <div class="card ca big">
+        <div class="az">
+          <FormCard id="k44" label="A form submission travelling to an inbox with no server in between" maxWidth={420} />
+        </div>
+        <div class="ct">
+          <h3 class="h3 h3b">No backend code</h3>
+          <p class="bd">Forget servers, PHP and databases. Kaarrot Form is the backend. Just point your form at it and ship.</p>
+        </div>
+      </div>
+      {features.map(({ Art, title, body, pro }) => (
+        <div class="card ca cs">
+          <div class="az s">
+            <Art />
+          </div>
+          <div class="ct">
+            <h3 class="h3">
+              {title}{pro && " "}{pro && <span class="bdg" style="color:#f7944f">Pro</span>}
+            </h3>
+            <p class="bd">{body}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

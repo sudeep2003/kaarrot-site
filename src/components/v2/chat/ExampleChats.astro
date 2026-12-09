@@ -1,0 +1,45 @@
+---
+import Mark from "../Mark.astro";
+import HandoverIllustration from "./HandoverIllustration.astro";
+import { exampleChats } from "./data";
+---
+<section class="sec deep">
+  <div class="w">
+    <div class="hd" style="margin-bottom:28px">
+      <span class="kick">// Example chats</span>
+    </div>
+    <div class="g3" style="align-items:center">
+      {
+        exampleChats.map((chat) => (
+          <div class="chatp">
+            <div class="chath">
+              <Mark size={20} />
+              Chat
+              <em><span class="dot" style="background:#4ade80" aria-hidden="true" />Online</em>
+            </div>
+            <div class="chatb">
+              <div class="msg me">
+                <div class="msgw">Visitor · {chat.time}</div>
+                {chat.question}
+              </div>
+              <div class="msg">
+                <div class="msgw">
+                  Assistant · {chat.time}
+                  <span class:list={["bdg", { on: chat.badge.on }]}>{chat.badge.label}</span>
+                </div>
+                {chat.answer}
+                <div>
+                  <span class={chat.footer.kind === "source" ? "srcp" : "ptp"}>{chat.footer.label}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+      <div class="ctr pl">
+        <HandoverIllustration />
+      </div>
+    </div>
+    <p class="cap" style="margin-top:24px">Example chat with demo data. Noordzee Skin Clinic is a fictional clinic.</p>
+  </div>
+</section>

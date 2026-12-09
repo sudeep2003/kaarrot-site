@@ -1,0 +1,37 @@
+---
+import DesktopGuiArt from "./DesktopGuiArt.astro";
+import CliArt from "./CliArt.astro";
+import TuiArt from "./TuiArt.astro";
+import { downloads, downloadUrl } from "./data";
+
+const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
+---
+<section class="sec ln" id="downloads">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Downloads</span>
+      <h2 class="h2">GUI, CLI and TUI. Pick one or take all.</h2>
+      <p class="lede">One installer gives you all three, sharing the same PHP and service binaries.</p>
+    </div>
+    <div class="g3">
+      {downloads.map((d) => {
+        const Art = art[d.art];
+        return (
+          <div class="card ca cs">
+            <div class="az s">
+              <Art />
+            </div>
+            <div class="ct">
+              <span class="kick" style="font-size:11px">{d.kicker}</span>
+              <h3 class="h3 h3b" style="font-size:22px">{d.title}</h3>
+              <p class="bd">{d.body}</p>
+              <div style="margin-top:auto;padding-top:8px">
+                <a class="btn btn-g m-lift" href={downloadUrl}>Download .exe</a>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

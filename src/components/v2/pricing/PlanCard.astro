@@ -1,0 +1,27 @@
+---
+import Icon from "../Icon.astro";
+import type { Plan } from "./data";
+
+interface Props {
+  plan: Plan;
+}
+const { plan } = Astro.props;
+---
+<div class:list={["card plan", { hot: plan.hot }]}>
+  {plan.note && <span class="pnote">{plan.note}</span>}
+  <h3 class="h3">{plan.name}</h3>
+  <p class="pdesc">{plan.description}</p>
+  <div class="price">
+    <b>{plan.price}</b>
+    <span>{plan.period}</span>
+  </div>
+  <ul>
+    {plan.features.map((feature) => (
+      <li>
+        <Icon name="check" size={13} />
+        <span>{feature}</span>
+      </li>
+    ))}
+  </ul>
+  <a class={`btn ${plan.hot ? "btn-s" : "btn-g"} m-lift`} href={plan.cta.href}>{plan.cta.label}</a>
+</div>

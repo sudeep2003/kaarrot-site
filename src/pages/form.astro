@@ -1,0 +1,57 @@
+---
+import V2Layout from "../layouts/V2.astro";
+import Hero from "../components/v2/form/Hero.astro";
+import Marquee from "../components/v2/Marquee.astro";
+import Features from "../components/v2/form/Features.astro";
+import HowItWorks from "../components/v2/form/HowItWorks.astro";
+import Integrations from "../components/v2/form/Integrations.astro";
+import Faq from "../components/v2/Faq.astro";
+import Cta from "../components/v2/form/Cta.astro";
+import { faqs, worksWith } from "../components/v2/form/data";
+
+const title = "Kaarrot Form: form backend for static sites and HTML forms";
+const description =
+  "Kaarrot Form is the backend for your HTML form. Point your form at it and every submission lands in your inbox. No servers, PHP or databases.";
+const pageUrl = new URL("/form/", Astro.site).href;
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${pageUrl}#software`,
+    name: "Kaarrot Form",
+    url: pageUrl,
+    description,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web",
+    publisher: { "@type": "Organization", name: "Kaarrot", url: new URL("/", Astro.site).href },
+    offers: {
+      "@type": "Offer",
+      name: "Free",
+      price: "0",
+      priceCurrency: "USD",
+      description: "Free forever plan with 250 submissions a month and 3 forms. No credit card required.",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+<V2Layout title={title} description={description} active="form" schema={schema}>
+  <main id="main">
+    <Hero />
+    <Marquee label="Works with" items={worksWith} />
+    <Features />
+    <HowItWorks />
+    <Integrations />
+    <Faq kicker="// FAQ" title="Kaarrot Form questions, answered." items={faqs} ln={false} />
+    <Cta />
+  </main>
+</V2Layout>

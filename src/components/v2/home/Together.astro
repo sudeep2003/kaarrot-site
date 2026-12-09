@@ -1,0 +1,27 @@
+---
+import TogetherLineMobile from "./TogetherLineMobile.astro";
+import TogetherLineWide from "./TogetherLineWide.astro";
+import { together } from "./data";
+---
+<section class="sec deep">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Better together</span>
+      <h2 class="h2">Build the site. Capture the lead. Answer the question.</h2>
+    </div>
+    <div class="hide-m ctr">
+      <TogetherLineWide />
+    </div>
+    <div class="only-m ctr">
+      <TogetherLineMobile />
+    </div>
+    <div class="g3 caps">
+      {together.map((c) => (
+        <div class="capi">
+          <h3 class="h3">{c.title}</h3>
+          <p class="bd">{c.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

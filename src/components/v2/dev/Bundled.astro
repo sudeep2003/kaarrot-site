@@ -1,0 +1,84 @@
+---
+import Confirm from "../Confirm.astro";
+import LogLines from "./LogLines.astro";
+import PhpRack from "../art/PhpRack.astro";
+import ServicesArt from "./ServicesArt.astro";
+import ScaffoldArt from "./ScaffoldArt.astro";
+import TomlArt from "./TomlArt.astro";
+import DeployArt from "./DeployArt.astro";
+import { tuiLog } from "./data";
+---
+<section class="sec ln">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Everything bundled</span>
+      <h2 class="h2">Everything a PHP project needs on Windows.</h2>
+      <p class="lede">No installers to chain, no config files to hunt down. Kaarrot ships the whole stack and manages it from one window, the CLI or the TUI.</p>
+    </div>
+    <div class="g12">
+      <div class="card cb s8">
+        <div class="ct">
+          <h3 class="h3 h3b">PHP version switching</h3>
+          <p class="bd">PHP 7.4 through 8.4, pinned per project. Extensions and Xdebug toggled from the app or the CLI.</p>
+        </div>
+        <div class="ba">
+          <PhpRack id="k27" maxWidth={380} />
+        </div>
+      </div>
+
+      <div class="card ca cs s4 jc">
+        <div class="az s">
+          <ServicesArt />
+        </div>
+        <div class="ct">
+          <h3 class="h3">Local server, databases and mail</h3>
+          <p class="bd">Nginx with trusted SSL, MySQL, MariaDB, PostgreSQL, MongoDB, Redis and a mail catcher.</p>
+        </div>
+      </div>
+
+      <div class="card ca cs s3">
+        <div class="az s">
+          <ScaffoldArt />
+        </div>
+        <div class="ct">
+          <h3 class="h3">Laravel and WordPress scaffolding</h3>
+          <p class="bd">New project, database, .env and local domain in one step.</p>
+        </div>
+      </div>
+
+      <div class="card ca s3">
+        <div class="az s" style="align-items:center">
+          <div class="code" style="align-self:stretch">
+            <div class="codec" style="font-size:11.5px;padding:14px 16px;line-height:1.7;white-space:normal">
+              <LogLines lines={tuiLog} />
+            </div>
+          </div>
+        </div>
+        <div class="ct">
+          <h3 class="h3">TUI inspector</h3>
+          <p class="bd">Tail logs, watch SQL queries with timings, list routes and follow queue jobs.</p>
+        </div>
+      </div>
+
+      <div class="card ca cs s3">
+        <div class="az s">
+          <TomlArt />
+        </div>
+        <div class="ct">
+          <h3 class="h3">kaarrot.toml team config</h3>
+          <p class="bd">Commit one file. Every teammate gets the same PHP, services and domains with kaarrot up.</p>
+        </div>
+      </div>
+
+      <div class="card ca cs s3">
+        <div class="az s">
+          <DeployArt />
+        </div>
+        <div class="ct">
+          <h3 class="h3">Kaarrot Deploy</h3>
+          <p class="bd">Bring your own VPS. Zero-downtime releases, rollbacks and env sync over SSH.<Confirm block>[Confirm: shipped or planned]</Confirm></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
