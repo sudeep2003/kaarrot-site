@@ -155,6 +155,71 @@ body{margin:0;background:#0a0a0a}
 .m-flash{animation:k-flash var(--T) var(--e-out) infinite}
 .m-type{animation:k-type var(--T) var(--e-out) infinite;transform-box:fill-box;transform-origin:0 50%}
 .m-travel{animation:k-travel var(--T) var(--e-io) infinite}
+/* How it works: looped demo (create key → paste → submit → inbox), 10s CSS timeline */
+.hw-demo{background:#050505;border:1px solid #242424;border-radius:16px;overflow:hidden;width:100%;position:relative;z-index:1;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.hw-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #242424}
+.hw-bar>span{width:10px;height:10px;border-radius:50%;background:#2e2e2e}
+.hw-lbl{margin-left:auto;position:relative;height:14px;width:220px;font:400 11px 'Source Code Pro',monospace;letter-spacing:.1em;color:#8f8f8f;text-transform:uppercase}
+.hw-lbl b{position:absolute;right:0;top:0;font-weight:400;white-space:nowrap;opacity:0;animation-duration:10s;animation-timing-function:linear;animation-iteration-count:infinite}
+.hw-lbl b:nth-child(1){opacity:1;animation-name:hw-l1}.hw-lbl b:nth-child(2){animation-name:hw-l2}.hw-lbl b:nth-child(3){animation-name:hw-l3}.hw-lbl b:nth-child(4){animation-name:hw-l4}.hw-lbl b:nth-child(5){animation-name:hw-l5}
+.hw-stage{position:relative;height:312px}
+.hw-v{position:absolute;inset:0;opacity:0;animation-duration:10s;animation-timing-function:ease;animation-iteration-count:infinite}
+.hw-code{opacity:1;animation-name:hw-vc;padding:20px 22px;font-family:'Source Code Pro',monospace;font-size:13.5px;line-height:1.95;color:#b0b0b0;overflow:hidden;white-space:nowrap}
+.hw-code em{font-style:normal;color:#f26b21}
+.hw-code .hw-w{color:#f2f2f2}
+.hw-key{border-radius:3px;animation:hw-hl 10s ease infinite}
+.hw-typed{display:inline-block;vertical-align:bottom;overflow:hidden;width:15ch;color:#f7944f;animation:hw-type 10s steps(15,end) infinite}
+.hw-caret{display:inline-block;width:7px;height:15px;margin-left:1px;background:#f26b21;vertical-align:-2px;opacity:0;animation:hw-caret 10s linear infinite}
+.hw-form{animation-name:hw-vf;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.hw-f{display:flex;flex-direction:column;gap:6px}
+.hw-f small{font:600 10.5px 'Source Code Pro',monospace;letter-spacing:.08em;color:#8f8f8f;text-transform:uppercase}
+.hw-f div{background:#0f0f0f;border:1px solid #242424;border-radius:9px;padding:11px 13px;font-size:13.5px;color:#d9d9d9}
+.hw-btn{margin-top:4px;background:#f26b21;color:#0a0a0a;font:600 14.5px 'Sora',sans-serif;text-align:center;padding:13px;border-radius:9px;animation:hw-press 10s ease infinite}
+.hw-inbox{animation-name:hw-vi;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.hw-ih{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.hw-ih b{font:600 14px 'Sora',sans-serif;color:#f2f2f2}.hw-ih b span{color:#f26b21;margin-right:8px}
+.hw-ih small{font:400 10.5px 'Source Code Pro',monospace;letter-spacing:.08em;color:#8f8f8f;text-transform:uppercase}
+.hw-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid transparent;border-radius:10px}
+.hw-row i{flex:0 0 30px;height:30px;border-radius:8px;background:#1a1a1a;color:#8f8f8f;display:flex;align-items:center;justify-content:center;font:600 12px 'Source Code Pro',monospace;font-style:normal}
+.hw-row div{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.hw-row strong{font:600 12.5px 'Sora',sans-serif;color:#d9d9d9}
+.hw-row p{font-size:11.5px;color:#8f8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-row time{font:400 10px 'Source Code Pro',monospace;color:#5e5e5e}
+.hw-row.new{background:#121212;border-color:rgba(242,107,33,.4);animation:hw-land 10s cubic-bezier(.22,.61,.36,1) infinite}
+.hw-row.new i{background:#f26b21;color:#0a0a0a}.hw-row.new time{color:#f26b21}
+.hw-row.old{opacity:.55}.hw-row.older{opacity:.35}
+.hw-ptr{position:absolute;left:72%;top:40px;width:22px;height:22px;opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:hw-ptr 10s cubic-bezier(.5,.05,.3,1) infinite}
+.hw-toast{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;background:#121212;border:1px solid rgba(242,107,33,.4);border-radius:12px;padding:13px 15px;box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;transform:translateY(150%);z-index:5;animation:hw-toast 10s cubic-bezier(.22,.61,.36,1) infinite}
+.hw-toast i{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(242,107,33,.12);border:1px solid #f26b21;color:#f26b21;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px}
+.hw-toast b{display:block;font:600 13.5px 'Sora',sans-serif;color:#f2f2f2}.hw-toast small{font-size:12px;color:#8f8f8f}
+/* steps follow the demo */
+.hw-steps .step,.hw-steps .step i{animation-duration:10s;animation-timing-function:ease;animation-iteration-count:infinite}
+.hw-steps .step:nth-child(1){animation-name:hw-r1}.hw-steps .step:nth-child(1) i{animation-name:hw-n1}
+.hw-steps .step:nth-child(2){animation-name:hw-r2}.hw-steps .step:nth-child(2) i{animation-name:hw-n2}
+.hw-steps .step:nth-child(3){animation-name:hw-r3}.hw-steps .step:nth-child(3) i{animation-name:hw-n3}
+@keyframes hw-n1{0%,11%,99%,100%{background:#f26b21;color:#0a0a0a}13%,97%{background:#1a1a1a;color:#f26b21}}
+@keyframes hw-n2{0%,11%,35%,100%{background:#1a1a1a;color:#f26b21}13%,33%{background:#f26b21;color:#0a0a0a}}
+@keyframes hw-n3{0%,33%,98%,100%{background:#1a1a1a;color:#f26b21}35%,96%{background:#f26b21;color:#0a0a0a}}
+@keyframes hw-r1{0%,11%,99%,100%{opacity:1}13%,97%{opacity:.45}}
+@keyframes hw-r2{0%,11%,35%,100%{opacity:.45}13%,33%{opacity:1}}
+@keyframes hw-r3{0%,33%,98%,100%{opacity:.45}35%,96%{opacity:1}}
+@keyframes hw-l1{0%,11%{opacity:1}13%,98%{opacity:0}100%{opacity:1}}
+@keyframes hw-l2{0%,11%{opacity:0}13%,33%{opacity:1}35%,100%{opacity:0}}
+@keyframes hw-l3{0%,33%{opacity:0}35%,54%{opacity:1}56%,100%{opacity:0}}
+@keyframes hw-l4{0%,54%{opacity:0}56%,64%{opacity:1}66%,100%{opacity:0}}
+@keyframes hw-l5{0%,64%{opacity:0}66%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes hw-vc{0%,33%{opacity:1}37%,96%{opacity:0}100%{opacity:1}}
+@keyframes hw-vf{0%,33%{opacity:0}37%,63%{opacity:1}67%,100%{opacity:0}}
+@keyframes hw-vi{0%,63%{opacity:0}67%,95%{opacity:1}99%,100%{opacity:0}}
+@keyframes hw-type{0%,13%{width:0}28%,100%{width:15ch}}
+@keyframes hw-caret{0%,12%{opacity:0}13%,30%{opacity:1}31%,100%{opacity:0}}
+@keyframes hw-hl{0%,12%{background:transparent}13%,30%{background:rgba(242,107,33,.2)}33%,100%{background:transparent}}
+@keyframes hw-ptr{0%,38%{opacity:0;left:72%;top:40px;transform:scale(1)}40%{opacity:1;left:72%;top:40px;transform:scale(1)}46%,51%{opacity:1;left:52%;top:190px;transform:scale(1)}52.5%{opacity:1;left:52%;top:190px;transform:scale(.82)}54%{opacity:1;left:52%;top:190px;transform:scale(1)}56%,100%{opacity:0;left:52%;top:190px;transform:scale(1)}}
+@keyframes hw-press{0%,51%,54.5%,100%{transform:scale(1);box-shadow:none}52.5%{transform:scale(.96);box-shadow:0 0 30px rgba(242,107,33,.55)}}
+@keyframes hw-toast{0%,54%{opacity:0;transform:translateY(150%)}57%,63%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(150%)}}
+@keyframes hw-land{0%,68%{opacity:0;transform:translateY(-12px)}71.5%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){.hw-demo *,.hw-steps *,.hw-steps .step{animation:none!important}}
+@media (max-width:560px){.hw-code{font-size:12px}.hw-lbl{width:170px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.m-pkt,.m-ping{opacity:0!important}.xf-still{opacity:1!important} }
 @keyframes kx-run{0%{stroke-dashoffset:0;opacity:0}2%,12%{opacity:1}14%,100%{stroke-dashoffset:-100;opacity:0} }
 .mx-run{stroke-dasharray:.1 200;opacity:0;animation:kx-run var(--T) var(--e-io) infinite}
