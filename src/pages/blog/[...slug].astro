@@ -1,14 +1,23 @@
 ---
-import Base from "../../layouts/Base.astro";
-import { getCollection, render } from "astro:content";
+import "../../styles/v2-content.css";
+import V2Layout from "../../layouts/V2.astro";
+import ContentCta from "../../components/v2/docs/ContentCta.astro";
+import Icon from "../../components/v2/Icon.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import { SITE } from "../../consts";
+import { readingTime } from "../../lib/docs";
+
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, more: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
 }
-const { post } = Astro.props;
-const { Content } = await render(post);
-const { title, description, pubDate, updatedDate } = post.data;
+interface Props { post: CollectionEntry<"blog">; more: CollectionEntry<"blog">[] }
+const { post, more } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, updatedDate, tag } = post.data;
+const toc = headings.filter((h) => h.depth === 2);
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const url = new URL(Astro.url.pathname, Astro.site).toString();
 const schema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -18,22 +27,64 @@ const schema = {
   dateModified: (updatedDate ?? pubDate).toISOString(),
   author: { "@type": "Person", name: SITE.author, url: "https://sudeep.nl" },
   publisher: { "@type": "Organization", name: "Kaarrot", url: SITE.url },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+  mainEntityOfPage: url,
 };
 ---
-<Base title={title} description={description} type="article" schema={schema}>
-  <article class="mx-auto max-w-3xl px-5 py-16">
-    <a href="/blog/" class="text-sm text-muted hover:text-text">← Blog</a>
-    <h1 class="mt-6 text-4xl font-bold leading-tight tracking-[-0.03em] text-text sm:text-5xl">{title}</h1>
-    <p class="mt-5 text-sm text-faint">
-      By <a href="https://sudeep.nl" rel="author" class="text-muted hover:text-text">Sudeep Karmakar</a> ·
-      <time datetime={pubDate.toISOString()}>{pubDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
-    </p>
-    <div class="prose mt-10"><Content /></div>
-    <div class="mt-14 rounded-xl border border-line bg-surface p-6">
-      <p class="font-semibold text-text">Kaarrot is a free, open-source PHP environment for Windows.</p>
-      <p class="mt-1 text-sm text-muted">PHP versions, Nginx, databases, mail and HTTPS .test domains in one install.</p>
-      <a href={SITE.notifyHref} class="mt-4 inline-block rounded-lg bg-carrot px-4 py-2 text-sm font-semibold text-page hover:bg-carrot-hover">Get notified at launch</a>
+<V2Layout title={title} description={description} active="blog" schema={schema}>
+  <main id="main">
+    <section class="sec" style="padding-bottom:40px">
+      <div class="w">
+        <div class="col" style="gap:20px;max-width:860px">
+          <div class="crumb"><a href="/blog/">← Blog</a></div>
+          <div class="row" style="gap:10px">
+            <span class:list={["tag", { o: tag === "News" }]}>{tag}</span>
+            <time class="cap" datetime={pubDate.toISOString()}>{fmt(pubDate)}</time>
+            <span class="cap">· {readingTime(post.body ?? "")} min read</span>
+          </div>
+          <h1 class="h1">{title}</h1>
+          <p class="lede" style="max-width:700px">{description}</p>
+          <div class="by">
+            <span class="av" aria-hidden="true">S</span>
+            <div class="col" style="gap:2px">
+              <a href="https://sudeep.nl" rel="author" style="font-size:14px;font-weight:600;text-decoration:none">{SITE.author}</a>
+              <span class="cap">Founder, Kaarrot</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="w layout" style="border-top:1px solid #242424;padding-top:48px;justify-content:space-between">
+      <article class="main pr"><Content /></article>
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="On this page" style="padding-top:8px">
+          <span class="fch">On this page</span>
+          {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
+          <div style="height:20px" />
+          <span class="fch">Share</span>
+          <div class="row" style="gap:8px">
+            <a class="fl" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} rel="noopener">X</a>
+            <a class="fl" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener">LinkedIn</a>
+          </div>
+        </aside>
+      )}
     </div>
-  </article>
-</Base>
+    {more.length > 0 && (
+      <section class="sec ln deep">
+        <div class="w">
+          <div class="prh"><h2 class="h3b">Keep reading</h2><a class="tl" href="/blog/">All posts <Icon name="arrow" size={16} /></a></div>
+          <div class="g2" style="gap:24px">
+            {more.map((p) => (
+              <a class="card dc m-lift" href={`/blog/${p.id}/`}>
+                <div class="row" style="gap:10px"><span class:list={["tag", { o: p.data.tag === "News" }]}>{p.data.tag}</span><time class="cap" datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></div>
+                <h3 class="h3">{p.data.title}</h3>
+                <p class="bd">{p.data.description}</p>
+                <span class="tl">Read <Icon name="arrow" size={16} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    <ContentCta />
+  </main>
+</V2Layout>

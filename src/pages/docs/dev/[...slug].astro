@@ -1,0 +1,50 @@
+---
+import "../../../styles/v2-content.css";
+import V2Layout from "../../../layouts/V2.astro";
+import DocsShell from "../../../components/v2/docs/DocsShell.astro";
+import Icon from "../../../components/v2/Icon.astro";
+import { render } from "astro:content";
+import { getAppDocs, slugOf, docHref, readingTime, type Doc } from "../../../lib/docs";
+
+export async function getStaticPaths() {
+  const docs = await getAppDocs("dev");
+  return docs.map((doc, i) => ({
+    params: { slug: slugOf(doc) },
+    props: { doc, prev: docs[i - 1], next: docs[i + 1] },
+  }));
+}
+interface Props { doc: Doc; prev?: Doc; next?: Doc }
+const { doc, prev, next } = Astro.props;
+const { Content, headings } = await render(doc);
+const { title, description, group } = doc.data;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  about: { "@type": "SoftwareApplication", name: "Kaarrot Dev", operatingSystem: "Windows" },
+};
+---
+<V2Layout title={`${title} · Kaarrot Dev docs`} description={description} active="docs" schema={schema}>
+  <main id="main">
+    <DocsShell app="dev" current={doc.id} headings={headings} editHref={`https://github.com/sudeep2003/kaarrot-site/edit/main/src/content/docs/${doc.id}.md`}>
+      <div class="crumb"><a href="/docs/">Docs</a><span>/</span><a href="/docs/dev/">Dev</a><span>/</span><span>{group}</span></div>
+      <div class="col" style="gap:16px;margin:20px 0 36px">
+        <h1 class="h1" style="font-size:clamp(34px,3.6vw,48px)">{title}</h1>
+        <p class="lede" style="max-width:640px">{description}</p>
+        <div class="dmeta"><span class="apptag">DEV</span><span>Windows 10 and 11</span><span>·</span><span>{readingTime(doc.body ?? "")} min read</span></div>
+      </div>
+      <div class="pr"><Content /></div>
+      <div class="pager">
+        {prev ? (
+          <a class="card pg m-lift" href={docHref(prev)}><span class="cap">← Previous</span><span class="h3" style="font-size:17px">{prev.data.title}</span></a>
+        ) : (
+          <a class="card pg m-lift" href="/docs/dev/"><span class="cap">← Back</span><span class="h3" style="font-size:17px">Dev docs home</span></a>
+        )}
+        {next && (
+          <a class="card pg r m-lift" href={docHref(next)}><span class="cap">Next <Icon name="arrow" size={14} /></span><span class="h3" style="font-size:17px">{next.data.title}</span></a>
+        )}
+      </div>
+    </DocsShell>
+  </main>
+</V2Layout>

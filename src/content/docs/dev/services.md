@@ -1,6 +1,7 @@
 ---
 title: Databases and services
 description: Run Nginx, MySQL and other services locally on Windows with Kaarrot, with default database credentials and backups.
+group: Guides
 order: 4
 ---
 

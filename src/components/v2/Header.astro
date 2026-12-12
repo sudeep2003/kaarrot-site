@@ -1,5 +1,5 @@
 ---
-interface Props { active?: "home" | "dev" | "chat" | "form" | "pricing" }
+interface Props { active?: "home" | "dev" | "chat" | "form" | "pricing" | "docs" | "blog" | "none" }
 import { V2 } from "../../v2";
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
@@ -10,6 +10,8 @@ const links = [
   { key: "chat", href: "/chat/", label: "Chat" },
   { key: "form", href: "/form/", label: "Form" },
   { key: "pricing", href: "/pricing/", label: "Pricing" },
+  { key: "docs", href: "/docs/", label: "Docs" },
+  { key: "blog", href: "/blog/", label: "Blog" },
 ] as const;
 ---
 <header class="nav">
@@ -19,8 +21,6 @@ const links = [
       {links.map((link) => (
         <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
       ))}
-      <a class="nl" href="/docs/">Docs</a>
-      <a class="nl" href="/blog/">Blog</a>
       <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>
     </div>
     <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>

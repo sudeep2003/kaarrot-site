@@ -1,0 +1,35 @@
+---
+// Docs home for apps whose guides aren't written yet (Form, Chat). Remove an app from here once its `live` flag is true.
+import "../../../styles/v2-content.css";
+import V2Layout from "../../../layouts/V2.astro";
+import AppSwitch from "../../../components/v2/docs/AppSwitch.astro";
+import AppIcon from "../../../components/v2/docs/AppIcon.astro";
+import Icon from "../../../components/v2/Icon.astro";
+import { APPS } from "../../../lib/docs";
+
+export function getStaticPaths() {
+  return APPS.filter((app) => !app.live).map((app) => ({ params: { app: app.key }, props: { app } }));
+}
+const { app } = Astro.props;
+---
+<V2Layout title={`${app.name} docs`} description={`Docs for ${app.name} are on the way. ${app.description}`} active="docs">
+  <main id="main">
+    <section class="sec">
+      <div class="w" style="max-width:860px">
+        <div class="crumb" style="margin-bottom:24px"><a href="/docs/">Docs</a><span>/</span><span style="color:#f2f2f2">{app.label}</span></div>
+        <div style="max-width:360px;margin-bottom:40px"><AppSwitch active={app.key} /></div>
+        <div class="col" style="gap:20px">
+          <AppIcon app={app.key} />
+          <span class="kick">// {app.name} docs</span>
+          <h1 class="h1">Docs are on the way.</h1>
+          <p class="lede">{app.description} Guides for {app.name} are being written. Until then, see the product page or contact us with any question.</p>
+          <div class="row">
+            <a class="btn btn-s m-lift" href={`/${app.key}/`}>See {app.name} <Icon name="arrow" size={16} /></a>
+            <a class="btn btn-g m-lift" href="/contact/">Contact us</a>
+          </div>
+          <a class="tl" href="/docs/dev/">Browse the Kaarrot Dev docs <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</V2Layout>

@@ -1,0 +1,10 @@
+---
+import type { AppKey } from "../../../lib/docs";
+interface Props { app: AppKey }
+const paths: Record<AppKey, string> = {
+  dev: '<rect x="2" y="3" width="12" height="10" rx="2"/><path d="M5 7l2 1.5L5 10M8.5 10H11"/>',
+  chat: '<path d="M3 3.5h10v7H7l-3 2.5v-2.5H3z"/>',
+  form: '<rect x="3" y="2" width="10" height="12" rx="2"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>',
+};
+---
+<span class="appic"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[Astro.props.app]} /></span>

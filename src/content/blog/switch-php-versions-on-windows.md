@@ -35,7 +35,7 @@ PATH is global. Switching it for one project switches it for all of them, and yo
 
 ## The faster way: per-project versions
 
-A local environment manager can keep several versions installed and pick the right one per project. With [Kaarrot](/docs/php-versions/) it looks like this:
+A local environment manager can keep several versions installed and pick the right one per project. With [Kaarrot](/docs/dev/php-versions/) it looks like this:
 
 ```powershell
 kaarrot php use 8.4            # global default

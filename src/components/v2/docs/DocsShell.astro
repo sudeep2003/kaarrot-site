@@ -1,0 +1,36 @@
+---
+// Three-column docs page: app switcher + sidebar, article, "On this page".
+import AppSwitch from "./AppSwitch.astro";
+import { getAppDocs, groupDocs, docHref, type AppKey } from "../../../lib/docs";
+import type { MarkdownHeading } from "astro";
+interface Props { app: AppKey; current?: string; headings?: MarkdownHeading[]; editHref?: string }
+const { app, current, headings = [], editHref } = Astro.props;
+const groups = groupDocs(await getAppDocs(app));
+const toc = headings.filter((h) => h.depth === 2);
+---
+<div class="w layout">
+  <nav class="side" aria-label="Docs">
+    <AppSwitch active={app} />
+    {groups.map((group) => (
+      <div class="sideg">
+        <span class="fch" style="padding-left:12px">{group.name}</span>
+        {group.docs.map((doc) => (
+          <a class:list={["sl", { on: current === doc.id }]} href={docHref(doc)} aria-current={current === doc.id ? "page" : undefined}>{doc.data.title}</a>
+        ))}
+      </div>
+    ))}
+  </nav>
+  <article class="main"><slot /></article>
+  {toc.length > 0 && (
+    <aside class="toc" aria-label="On this page">
+      <span class="fch">On this page</span>
+      {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
+      {editHref && (
+        <>
+          <div style="height:20px" />
+          <a class="tl" style="font-size:13px" href={editHref}>Edit this page</a>
+        </>
+      )}
+    </aside>
+  )}
+</div>

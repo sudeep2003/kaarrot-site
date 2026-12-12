@@ -1,15 +1,82 @@
 ---
-import Docs from "../../layouts/Docs.astro";
-import { getCollection } from "astro:content";
-const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+import "../../styles/v2-content.css";
+import V2Layout from "../../layouts/V2.astro";
+import Search from "../../components/v2/docs/Search.astro";
+import AppIcon from "../../components/v2/docs/AppIcon.astro";
+import Icon from "../../components/v2/Icon.astro";
+import { APPS, getAppDocs, docHref } from "../../lib/docs";
+
+const apps = await Promise.all(
+  APPS.map(async (app) => ({ ...app, docs: (await getAppDocs(app.key)).slice(0, 4) })),
+);
 ---
-<Docs title="Kaarrot documentation" description="Short pages with real paths and copy-paste commands, from installing Kaarrot to sharing one config with your team.">
-  <div class="not-prose grid gap-3 sm:grid-cols-2">
-    {docs.map((d) => (
-      <a href={`/docs/${d.id}/`} class="rounded-xl border border-line bg-surface p-5 no-underline transition-colors hover:border-muted" style="text-decoration:none">
-        <span class="block font-semibold text-text">{d.data.title}</span>
-        <span class="mt-1.5 block text-sm leading-relaxed text-muted">{d.data.description}</span>
-      </a>
-    ))}
-  </div>
-</Docs>
+<V2Layout title="Kaarrot docs" description="Guides for Kaarrot Dev, Kaarrot Form and Kaarrot Chat. Pick an app, or search all of them at once." active="docs">
+  <main id="main">
+    <section class="sec" style="padding-bottom:64px">
+      <div class="w">
+        <div class="hd c" style="margin:0 auto;max-width:860px">
+          <span class="kick">// Docs</span>
+          <h1 class="h1 home">Kaarrot docs</h1>
+          <p class="lede" style="max-width:600px">Guides for every Kaarrot app. Pick an app, or search all of them at once.</p>
+          <div style="width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px">
+            <Search placeholder="Search Dev, Form and Chat docs" />
+            <div class="row jc" style="gap:8px">
+              <span class="cap">Try:</span>
+              <a class="fl" href="/docs/search/?q=php+version">php version</a>
+              <a class="fl" href="/docs/search/?q=https">https</a>
+              <a class="fl" href="/docs/search/?q=kaarrot.toml">kaarrot.toml</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec ln" style="padding-top:64px">
+      <div class="w">
+        <div class="prh">
+          <div class="hd"><span class="kick">// Choose an app</span><h2 class="h2">Three apps, one docs site</h2></div>
+        </div>
+        <div class="apps3">
+          {apps.map((app) => (
+            <div class:list={["card appc", { off: !app.live }]}>
+              <div class="row" style="justify-content:space-between">
+                <AppIcon app={app.key} />
+                <span class:list={["tag", { o: app.live }]}>{app.live ? app.tag : "Docs coming soon"}</span>
+              </div>
+              <div class="col" style="gap:8px">
+                <h2 class="h3b">{app.name}</h2>
+                <p class="bd">{app.description}</p>
+              </div>
+              {app.live ? (
+                <>
+                  <ul>
+                    {app.docs.map((doc) => (
+                      <li><a href={docHref(doc)}>{doc.data.title}<Icon name="arrow" size={16} /></a></li>
+                    ))}
+                  </ul>
+                  <a class="btn btn-g m-lift" style="justify-content:center;margin-top:auto" href={`/docs/${app.key}/`}>Open {app.name} docs <Icon name="arrow" size={16} /></a>
+                </>
+              ) : (
+                <a class="btn btn-g m-lift" style="justify-content:center;margin-top:auto" href={`/${app.key}/`}>See {app.name} <Icon name="arrow" size={16} /></a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="sec ln deep">
+      <div class="w">
+        <div class="sp">
+          <div class="col">
+            <span class="kick">// Need help?</span>
+            <h2 class="h2">Can't find an answer?</h2>
+            <p class="lede">Open an issue for Kaarrot Dev on GitHub, or contact us about Form and Chat.</p>
+          </div>
+          <div class="g2" style="gap:24px">
+            <a class="card dc m-lift" style="min-height:180px" href="/github/"><span class="dn">Kaarrot Dev</span><h3 class="h3">Open an issue</h3><p class="bd">Include your logs from <code style="color:#f7944f">%LOCALAPPDATA%\Kaarrot\logs\</code>.</p><span class="tl">GitHub <Icon name="arrow" size={16} /></span></a>
+            <a class="card dc m-lift" style="min-height:180px" href="/contact/"><span class="dn">Form and Chat</span><h3 class="h3">Contact us</h3><p class="bd">Tell us your site address so we can look into it.</p><span class="tl">Contact <Icon name="arrow" size={16} /></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</V2Layout>
