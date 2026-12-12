@@ -1,5 +1,4 @@
 ---
-import "../styles/v2-content.css";
 import V2Layout from "../layouts/V2.astro";
 import Icon from "../components/v2/Icon.astro";
 
@@ -30,9 +29,9 @@ const links = [
             <a class="btn btn-g m-lift" href="/docs/">Browse the docs</a>
           </div>
         </div>
-        <div class="g4" style="margin-top:72px">
+        <div class="g4 q404" style="margin-top:72px">
           {links.map((l) => (
-            <a class="card dc m-lift" style="min-height:170px" href={l.href}><span class="dn">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
+            <a class="card dc m-lift" href={l.href}><span class="dn">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
           ))}
         </div>
       </div>

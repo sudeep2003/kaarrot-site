@@ -6,4 +6,8 @@ export default defineConfig({
   site: "https://kaarrot.com",
 
   integrations: [sitemap()],
+
+  markdown: {
+    shikiConfig: { theme: "css-variables" },
+  },
 });

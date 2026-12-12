@@ -13,20 +13,20 @@ export const APPS: { key: AppKey; label: string; name: string; tag: string; live
     description: "The local PHP environment for Windows: projects, PHP versions, services and team setup.",
   },
   {
-    key: "form",
-    label: "Form",
-    name: "Kaarrot Form",
-    tag: "Self-serve",
-    live: false,
-    description: "A form backend: point an HTML form at Kaarrot Form and receive every submission without a server.",
-  },
-  {
     key: "chat",
     label: "Chat",
     name: "Kaarrot Chat",
     tag: "Request access",
     live: false,
     description: "A multilingual AI assistant for your website that answers from your own pages and documents.",
+  },
+  {
+    key: "form",
+    label: "Form",
+    name: "Kaarrot Form",
+    tag: "Self-serve",
+    live: false,
+    description: "A form backend: point an HTML form at Kaarrot Form and receive every submission without a server.",
   },
 ];
 

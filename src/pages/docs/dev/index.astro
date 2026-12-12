@@ -1,5 +1,4 @@
 ---
-import "../../../styles/v2-content.css";
 import V2Layout from "../../../layouts/V2.astro";
 import Search from "../../../components/v2/docs/Search.astro";
 import AppSwitch from "../../../components/v2/docs/AppSwitch.astro";
@@ -49,7 +48,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
               <span class="tl">Read <Icon name="arrow" size={16} /></span>
             </a>
           ))}
-          <div class="card dc" style="background:#050505;border-style:dashed">
+          <div class="card dc dcwide" style="background:#050505;border-style:dashed">
             <span class="dn">// CLI</span>
             <h3 class="h3">Prefer the terminal?</h3>
             <p class="bd">Every guide shows the app steps and the matching <code style="color:#f7944f">kaarrot</code> command.</p>

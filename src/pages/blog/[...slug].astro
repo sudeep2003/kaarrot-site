@@ -1,5 +1,4 @@
 ---
-import "../../styles/v2-content.css";
 import V2Layout from "../../layouts/V2.astro";
 import ContentCta from "../../components/v2/docs/ContentCta.astro";
 import Icon from "../../components/v2/Icon.astro";
@@ -53,7 +52,7 @@ const schema = {
         </div>
       </div>
     </section>
-    <div class="w layout" style="border-top:1px solid #242424;padding-top:48px;justify-content:space-between">
+    <div class="ln"><div class="w layout" style="padding-top:48px;justify-content:space-between">
       <article class="main pr"><Content /></article>
       {toc.length > 0 && (
         <aside class="toc" aria-label="On this page" style="padding-top:8px">
@@ -67,7 +66,7 @@ const schema = {
           </div>
         </aside>
       )}
-    </div>
+    </div></div>
     {more.length > 0 && (
       <section class="sec ln deep">
         <div class="w">

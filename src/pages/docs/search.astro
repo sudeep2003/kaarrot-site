@@ -1,5 +1,4 @@
 ---
-import "../../styles/v2-content.css";
 import V2Layout from "../../layouts/V2.astro";
 import Search from "../../components/v2/docs/Search.astro";
 import { APPS } from "../../lib/docs";
@@ -7,7 +6,7 @@ import { APPS } from "../../lib/docs";
 <V2Layout title="Search · Kaarrot docs" description="Search the Kaarrot docs for Dev, Form and Chat." active="docs">
   <main id="main">
     <section class="sec" style="padding-top:56px">
-      <div class="w" style="max-width:920px">
+      <div class="w"><div style="max-width:920px">
         <div class="crumb"><a href="/docs/">← Docs</a></div>
         <h1 class="vh">Search the docs</h1>
         <div class="col" style="gap:20px;margin-top:20px">
@@ -23,7 +22,7 @@ import { APPS } from "../../lib/docs";
           </div>
         </div>
         <div class="dlist" style="margin-top:28px" data-results></div>
-      </div>
+      </div></div>
     </section>
   </main>
 </V2Layout>
@@ -42,8 +41,8 @@ import { APPS } from "../../lib/docs";
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const terms = () => input.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const mark = (s: string, ts: string[]) =>
-    ts.reduce((out, t) => out.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>"), esc(s));
+  const reEsc = (t: string) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const mark = (s: string, ts: string[]) => esc(s).replace(new RegExp(`(${ts.map(reEsc).join("|")})`, "gi"), "<mark>$1</mark>");
 
   function snippet(e: Entry, ts: string[]) {
     const lower = e.text.toLowerCase();
