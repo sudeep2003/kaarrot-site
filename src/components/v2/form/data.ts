@@ -1,5 +1,6 @@
 import { SHOW_CONFIRM } from "../../../v2";
 import type { FaqItem } from "../types";
+import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS } from "../pricing/data";
 // Content for the Kaarrot Form page (/form/). Copy is verbatim from the v2 design.
 
 /** Tools shown in the "Works with" marquee. */
@@ -79,7 +80,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Is there a free form backend plan?",
-    a: "Yes. The free plan never expires and includes 250 submissions a month and 3 forms.",
+    a: `Yes. The free plan never expires and includes ${FORM_FREE_SUBMISSIONS} submissions a month and ${FORM_FREE_FORMS} forms.`,
   },
   {
     q: "Does it work with Astro, React or Webflow?",

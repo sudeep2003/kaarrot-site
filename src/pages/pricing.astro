@@ -8,8 +8,8 @@ import Cta from "../components/v2/pricing/Cta.astro";
 import { formGroup, chatGroup, faqs } from "../components/v2/pricing/data";
 
 const title = "Kaarrot pricing: Dev, Form and Chat plans";
-const [, pro, team] = formGroup.plans;
-const description = `Kaarrot pricing: Dev is free and open source. Form starts free, with ${pro.name} at ${pro.price}/mo and ${team.name} at ${team.price}/mo. Chat has a fixed number of answers and a hard cap.`;
+const [, pro, agency] = formGroup.plans;
+const description = `Kaarrot pricing: Dev is free and open source. Form starts free, with ${pro.name} at ${pro.price}/mo and ${agency.name} at ${agency.price}/mo. Chat has a fixed number of answers and a hard cap.`;
 const pageUrl = new URL("/pricing/", Astro.site).href;
 
 // Offers only for prices shown as real prices. Chat prices are labelled

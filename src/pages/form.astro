@@ -8,6 +8,7 @@ import Integrations from "../components/v2/form/Integrations.astro";
 import Faq from "../components/v2/Faq.astro";
 import Cta from "../components/v2/form/Cta.astro";
 import { faqs, worksWith } from "../components/v2/form/data";
+import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS } from "../components/v2/pricing/data";
 
 const title = "Kaarrot Form: form backend for static sites and HTML forms";
 const description =
@@ -30,7 +31,7 @@ const schema = [
       name: "Free",
       price: "0",
       priceCurrency: "USD",
-      description: "Free forever plan with 250 submissions a month and 3 forms. No credit card required.",
+      description: `Free forever plan with ${FORM_FREE_SUBMISSIONS} submissions a month and ${FORM_FREE_FORMS} forms. No credit card required.`,
     },
   },
   {
