@@ -220,6 +220,20 @@ body{margin:0;background:#0a0a0a}
 @keyframes hw-land{0%,68%{opacity:0;transform:translateY(-12px)}71.5%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
 @media (prefers-reduced-motion:reduce){.hw-demo *,.hw-steps *,.hw-steps .step{animation:none!important}}
 @media (max-width:560px){.hw-code{font-size:12px}.hw-lbl{width:170px}}
+/* Integrations art: submission form types and clicks Send, synced to each packet (28s/6) */
+.if-t{transform-box:fill-box;transform-origin:0 50%;animation-duration:4.6667s;animation-iteration-count:infinite;animation-timing-function:steps(7,end)}
+.if-t1{animation-name:if-t1}.if-t2{animation-name:if-t2}.if-t3{animation-name:if-t3}
+.if-btn{transform-box:fill-box;transform-origin:50% 50%;animation:if-btn 4.6667s ease infinite}
+.if-cur{opacity:0;animation:if-cur 4.6667s cubic-bezier(.5,.05,.3,1) infinite}
+.if-rip{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:if-rip 4.6667s ease-out infinite}
+.if-t,.if-btn,.if-cur,.if-rip{animation-delay:-4.5167s}
+.if-go{animation-timing-function:cubic-bezier(.15,.75,.35,1)!important}
+@keyframes if-t1{0%,14%{transform:scaleX(1);opacity:1}20%,26%{transform:scaleX(0);opacity:0}26.1%{opacity:1;transform:scaleX(0)}42%,100%{transform:scaleX(1);opacity:1}}
+@keyframes if-t2{0%,14%{transform:scaleX(1);opacity:1}20%,44%{transform:scaleX(0);opacity:0}44.1%{opacity:1;transform:scaleX(0)}58%,100%{transform:scaleX(1);opacity:1}}
+@keyframes if-t3{0%,14%{transform:scaleX(1);opacity:1}20%,60%{transform:scaleX(0);opacity:0}60.1%{opacity:1;transform:scaleX(0)}76%,100%{transform:scaleX(1);opacity:1}}
+@keyframes if-btn{0%,5%,10%,100%{transform:scale(1);fill:#f26b21}7.5%{transform:scale(.9);fill:#c9531a}}
+@keyframes if-cur{0%,5%{opacity:1;transform:translate(73px,226px) scale(1)}7.5%{opacity:1;transform:translate(73px,226px) scale(.82)}10%{opacity:1;transform:translate(73px,226px) scale(1)}22%{opacity:0;transform:translate(118px,250px) scale(1)}78%{opacity:0;transform:translate(118px,250px) scale(1)}81%{opacity:1;transform:translate(118px,250px) scale(1)}94%,100%{opacity:1;transform:translate(73px,226px) scale(1)}}
+@keyframes if-rip{0%,6.5%{opacity:0;transform:scale(.3)}8%{opacity:.9;transform:scale(.6)}16%,100%{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.m-pkt,.m-ping{opacity:0!important}.xf-still{opacity:1!important} }
 @keyframes kx-run{0%{stroke-dashoffset:0;opacity:0}2%,12%{opacity:1}14%,100%{stroke-dashoffset:-100;opacity:0} }
 .mx-run{stroke-dasharray:.1 200;opacity:0;animation:kx-run var(--T) var(--e-io) infinite}
