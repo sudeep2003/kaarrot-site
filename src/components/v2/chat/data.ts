@@ -71,8 +71,8 @@ export const steps: Step[] = [
 
 export const insideCards: { title: string; body: string }[] = [
   {
-    title: "Seven languages",
-    body: "Tested in seven languages, including Arabic written right to left.",
+    title: "Multilingual",
+    body: "Visitors write in their own language and get the answer in that language.",
   },
   {
     title: "Shared inbox",
@@ -121,6 +121,10 @@ export const faqs: FaqItem[] = [
       "No. When no source holds the answer, it says so and points the visitor to your contact page; plans with the shared inbox also offer a person.",
   },
   {
+    q: "Can visitors chat in their own language?",
+    a: "Yes. Kaarrot Chat is multilingual. A visitor writes in their own language and gets the answer in that language, with the source page shown.",
+  },
+  {
     q: "How do I add the chatbot to my website?",
     a:
       "One script tag puts the chat on every page, in your colours and with your greeting. It is on request; we set it up with you.",
@@ -134,4 +138,19 @@ export const faqs: FaqItem[] = [
     q: "Is there a free trial?",
     a: "Yes: 14 days or 100 answers, whichever comes first, with no card needed.",
   },
+];
+
+export interface LanguageChat {
+  name: string;
+  lang: string;
+  rtl?: boolean;
+  question: string;
+  answer: string;
+}
+
+/** Same demo question asked three ways (Multilingual.astro). Demo data. */
+export const languageChats: LanguageChat[] = [
+  { name: "Español", lang: "es", question: "¿Abren el sábado?", answer: "Sí. Utrecht Centrum abre el sábado de 09:00 a 13:00." },
+  { name: "العربية", lang: "ar", rtl: true, question: "هل العيادة مفتوحة يوم السبت؟", answer: "نعم، العيادة مفتوحة يوم السبت من 09:00 إلى 13:00." },
+  { name: "हिन्दी", lang: "hi", question: "क्या क्लिनिक शनिवार को खुला रहता है?", answer: "जी हाँ, क्लिनिक शनिवार को 09:00 से 13:00 तक खुला है।" },
 ];
