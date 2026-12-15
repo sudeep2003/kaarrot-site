@@ -1,12 +1,28 @@
 import type { FaqItem } from "../types";
 // Pricing page content. Every plan card, feature list and FAQ entry renders from here,
 // and the JSON-LD in src/pages/pricing.astro is built from the same arrays.
+// The Kaarrot Form app also reads the Form plans from here, via /pricing.json
+// (src/pages/pricing.json.ts), so this file is the one place to edit Form pricing.
+// Dodo (billing) is NOT updated from here: change the price there by hand too.
+// Limits are enforced by the app: change them in the app as well, or the page over-promises.
+
+/** Free-plan limits, shared by the pricing, Form page and FAQ copy. */
+export const FORM_FREE_SUBMISSIONS = 100;
+export const FORM_FREE_FORMS = 3;
 
 export interface Plan {
   name: string;
   description: string;
   /** Price exactly as shown on the card, e.g. "$12", "€19", "Free". */
   price: string;
+  /** Regular price shown struck through during a sale, e.g. "$9". Remove when the sale ends. */
+  regularPrice?: string;
+  /** Sale badge under the price, e.g. "Launch price". Only shown with regularPrice. */
+  saleLabel?: string;
+  /** Optional sale end date (YYYY-MM-DD), shown as "ends Jan 31". Display only. */
+  saleEndsAt?: string;
+  /** Kaarrot Form app plan this card is. Only these cards go into /pricing.json. */
+  appId?: "free" | "pro" | "agency";
   /** Text next to the price, e.g. "/ mo", "forever". */
   period: string;
   features: string[];
@@ -53,48 +69,47 @@ export const formGroup: PlanGroup = {
   explore: { label: "Explore Kaarrot Form", href: "/form/" },
   plans: [
     {
+      appId: "free",
       name: "Free",
-      description: "For side projects and simple static sites.",
+      description: "For side projects and trying things out.",
       price: "$0",
       period: "forever",
-      features: ["250 submissions / mo", "3 forms", "Email delivery", "Spam protection", "Community support"],
+      features: [
+        `${FORM_FREE_SUBMISSIONS} submissions / mo`,
+        `${FORM_FREE_FORMS} forms`,
+        "Email notifications",
+        "Spam protection",
+      ],
       cta: { label: "Start for free", href: FORM_SIGNUP },
     },
     {
+      appId: "pro",
       name: "Pro",
-      description: "For freelancers and growing products.",
-      price: "$12",
+      description: "For makers shipping real products.",
+      price: "$5",
       period: "/ mo",
       features: [
-        "5,000 submissions / mo",
+        "10,000 submissions / mo",
         "Unlimited forms",
         "Webhooks + Slack",
-        "File uploads",
-        "Custom redirects",
+        "CSV export",
         "Remove Kaarrot branding",
-        "Priority email support",
       ],
-      cta: { label: "Start free trial", href: FORM_SIGNUP },
+      cta: { label: "Get Pro", href: FORM_SIGNUP },
       hot: true,
       note: "Most popular",
     },
     {
-      name: "Team",
-      description: "For agencies and teams shipping at scale.",
-      price: "$39",
+      appId: "agency",
+      name: "Agency",
+      description: "For agencies running many client sites.",
+      price: "$10",
       period: "/ mo",
-      features: [
-        "25,000 submissions / mo",
-        "Everything in Pro",
-        "5 team members",
-        "Audit log",
-        "SSO / SAML",
-        "SLA + dedicated support",
-      ],
-      cta: { label: "Start free trial", href: FORM_SIGNUP },
+      features: ["Unlimited submissions", "Everything in Pro"],
+      cta: { label: "Get Agency", href: FORM_SIGNUP },
     },
   ],
-  caption: "Yearly billing saves 25% · need more than 25k a month? Talk to us.",
+  caption: "Billed monthly in USD · cancel anytime · upgrades are prorated",
 };
 
 // Chat prices are marked "Example prices, not final" on the page, so they are
@@ -153,7 +168,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: "Does the Form free plan expire?",
-    a: "No. The free plan never expires. Pay only when 250 submissions a month isn’t enough.",
+    a: `No. The free plan never expires. Pay only when ${FORM_FREE_SUBMISSIONS} submissions a month isn’t enough.`,
   },
   {
     q: "Are the Chat prices final?",

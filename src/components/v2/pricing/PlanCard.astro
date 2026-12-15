@@ -12,9 +12,16 @@ const { plan } = Astro.props;
   <h3 class="h3">{plan.name}</h3>
   <p class="pdesc">{plan.description}</p>
   <div class="price">
+    {plan.regularPrice && <s class="preg">{plan.regularPrice}</s>}
     <b>{plan.price}</b>
     <span>{plan.period}</span>
   </div>
+  {plan.regularPrice && plan.saleLabel && (
+    <p class="psale">
+      {plan.saleLabel}
+      {plan.saleEndsAt && ` · ends ${new Date(plan.saleEndsAt).toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })}`}
+    </p>
+  )}
   <ul>
     {plan.features.map((feature) => (
       <li>
