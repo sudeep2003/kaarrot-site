@@ -1,18 +1,22 @@
 ---
+// Pill marquee, run by marqy (https://marqy.party). marqy clones the group to fill the
+// width and hides the copies from assistive tech; it stops moving under reduced motion.
+import "marqy/dist/marqy.css";
+
 interface Props {
   label: string;
   items: string[];
 }
 const { label, items } = Astro.props;
 ---
-<section class="mqs m-marqw" aria-label={label}>
-  <div class="m-marq mqt">
+<section class="mqs" aria-label={label}>
+  <marqy-loop speed="0.35" direction="left" pause-on-hover>
     <div class="mqg">
       {items.map((item) => <span class="mq">{item}</span>)}
     </div>
-    {/* Duplicate group makes the marquee loop seamlessly; hidden from assistive tech. */}
-    <div class="mqg" aria-hidden="true">
-      {items.map((item) => <span class="mq">{item}</span>)}
-    </div>
-  </div>
+  </marqy-loop>
 </section>
+
+<script>
+  import "marqy/vanilla";
+</script>
