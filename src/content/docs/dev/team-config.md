@@ -1,6 +1,7 @@
 ---
 title: Team config with kaarrot.toml
 description: Share one kaarrot.toml file so every developer on the team gets the same PHP version, services and local domains.
+group: Teams
 order: 6
 ---
 

@@ -51,10 +51,11 @@ const ACCENT = "#f26b21";
 const BRIGHT = "#f2f2f2";
 
 export const formSnippet: CodeToken[][] = [
-  ["<form action=", { text: '"https://kaarrot.com/f/submit"', color: ACCENT }, ' method="POST">'],
+  ["<form action=", { text: '"https://form.kaarrot.com/submit"', color: ACCENT }, ' method="POST">'],
   [`${nbsp(2)}<input type="hidden" name="access_key"`],
-  [`${nbsp(8)} value=`, { text: '"YOUR-KEY"', color: ACCENT }, ">"],
-  [`${nbsp(2)}<input name=`, { text: '"email"', color: BRIGHT }, ">"],
+  [`${nbsp(9)}value=`, { text: '"YOUR_ACCESS_KEY"', color: ACCENT }, ">"],
+  [`${nbsp(2)}<input type="email" name=`, { text: '"email"', color: BRIGHT }, " required>"],
+  [`${nbsp(2)}<input type="checkbox" name="botcheck" hidden>`],
   [`${nbsp(2)}<button>`, { text: "Send", color: BRIGHT }, "</button>"],
   ["</form>"],
 ];

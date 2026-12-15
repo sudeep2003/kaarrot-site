@@ -1,0 +1,62 @@
+---
+// Three-column docs page: app switcher, search and page list; article; "On this page".
+import AppSwitch from "./AppSwitch.astro";
+import Search from "./Search.astro";
+import { getAppDocs, groupDocs, docHref, type AppKey } from "../../../lib/docs";
+import type { MarkdownHeading } from "astro";
+interface Props { app: AppKey; current?: string; headings?: MarkdownHeading[]; editHref?: string }
+const { app, current, headings = [], editHref } = Astro.props;
+const groups = groupDocs(await getAppDocs(app));
+const toc = headings.filter((h) => h.depth === 2);
+---
+<div class="w layout">
+  <nav class="side" aria-label="Docs">
+    <AppSwitch active={app} />
+    <Search id="docs-side-q" placeholder="Search docs" />
+    {groups.length > 0 && (
+      <details class="sidemenu" open data-sidemenu>
+        <summary>Pages</summary>
+        {groups.map((group) => (
+          <div class="sideg">
+            <span class="fch" style="padding-left:12px">{group.name}</span>
+            {group.docs.map((doc) => (
+              <a class:list={["sl", { on: current === doc.id }]} href={docHref(doc)} aria-current={current === doc.id ? "page" : undefined}>{doc.data.title}</a>
+            ))}
+          </div>
+        ))}
+      </details>
+    )}
+  </nav>
+  <article class="main"><slot /></article>
+  <aside class="toc" aria-label="On this page">
+    {toc.length > 0 && (
+      <>
+        <span class="fch">On this page</span>
+        {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
+        <div style="height:20px" />
+      </>
+    )}
+    {editHref && <a class="tl" style="font-size:13px" href={editHref}>Edit this page</a>}
+  </aside>
+</div>
+<script>
+  // Collapse the page list on phones so the article starts near the top.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-sidemenu]");
+  if (menu && matchMedia("(max-width: 720px)").matches) menu.open = false;
+
+  // Mark the "On this page" link for the section in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc .tc")];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  if (targets.length) {
+    const setOn = (id: string) => links.forEach((a) => a.classList.toggle("on", a.hash === `#${id}`));
+    setOn(targets[0].id);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setOn(visible[0].target.id);
+      },
+      { rootMargin: "-120px 0px -60% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

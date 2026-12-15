@@ -9,6 +9,7 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    tag: z.enum(["Guide", "News"]).default("Guide"),
   }),
 });
 
@@ -17,6 +18,7 @@ const docs = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    group: z.string(),
     order: z.number(),
   }),
 });

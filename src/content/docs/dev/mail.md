@@ -1,6 +1,7 @@
 ---
 title: Mail catcher
 description: Catch every email your local PHP app sends on Windows. Kaarrot's SMTP catcher keeps mail on your machine.
+group: Guides
 order: 5
 ---
 

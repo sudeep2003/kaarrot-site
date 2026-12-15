@@ -1,0 +1,23 @@
+---
+import CtaArt from "../art/CtaArt.astro";
+interface Props { title?: string; text?: string }
+const {
+  title = "Run PHP on Windows in minutes.",
+  text = "Kaarrot Dev is free and open source. One installer gives you Nginx, PHP and MySQL with HTTPS on .test domains.",
+} = Astro.props;
+---
+<section class="ctas">
+  <div class="w">
+    <div class="cta">
+      <div class="ctat">
+        <h2 class="ctah">{title}</h2>
+        <p class="ctap">{text}</p>
+        <div class="row">
+          <a class="btn btn-d m-lift" href="/dev/">Download Kaarrot Dev</a>
+          <a class="btn btn-l m-lift" href="/docs/dev/getting-started/">Read the quick start</a>
+        </div>
+      </div>
+      <div class="ctaa hide-m m-fs"><CtaArt id="kcc" /></div>
+    </div>
+  </div>
+</section>

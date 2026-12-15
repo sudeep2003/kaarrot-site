@@ -1,14 +1,44 @@
 ---
-import Base from "../layouts/Base.astro";
+import V2Layout from "../layouts/V2.astro";
+import Icon from "../components/v2/Icon.astro";
+
+const links = [
+  { kind: "Product", title: "Kaarrot Dev", href: "/dev/" },
+  { kind: "Product", title: "Kaarrot Chat", href: "/chat/" },
+  { kind: "Product", title: "Kaarrot Form", href: "/form/" },
+  { kind: "Read", title: "Blog", href: "/blog/" },
+];
 ---
-<Base title="Page not found" description="This page does not exist.">
-  <div class="mx-auto max-w-xl px-5 py-32 text-center">
-    <p class="font-mono text-sm text-carrot">404</p>
-    <h1 class="mt-3 text-4xl font-bold tracking-[-0.03em] text-text">Page not found</h1>
-    <p class="mt-4 text-muted">The page you are looking for does not exist or has moved.</p>
-    <div class="mt-8 flex justify-center gap-3">
-      <a href="/" class="rounded-lg bg-carrot px-5 py-2.5 font-semibold text-page hover:bg-carrot-hover">Home</a>
-      <a href="/docs/" class="rounded-lg border border-line px-5 py-2.5 font-semibold text-text hover:border-muted">Docs</a>
-    </div>
-  </div>
-</Base>
+<V2Layout title="Page not found · Kaarrot" description="This page does not exist." active="none">
+  <main id="main">
+    <section class="sec" style="padding-top:64px">
+      <div class="w">
+        <div class="col" style="align-items:center;gap:28px;text-align:center">
+          <div class="big404" aria-hidden="true">404</div>
+          <div class="col" style="align-items:center;gap:16px;margin-top:-24px">
+            <span class="kick">// Page not found</span>
+            <h1 class="h1">This page doesn't exist.</h1>
+            <p class="lede" style="max-width:520px">It may have moved, or the link has a typo. Try one of these instead.</p>
+          </div>
+          <div class="code" style="max-width:560px;text-align:left">
+            <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
+            <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot open <span data-path>/this-page</span></span><br /><span class="p">✗</span> 404: no route for <span data-path>/this-page</span><br /><span class="c"># try /docs or /blog</span></div>
+          </div>
+          <div class="row jc">
+            <a class="btn btn-s m-lift" href="/">Go home</a>
+            <a class="btn btn-g m-lift" href="/docs/">Browse the docs</a>
+          </div>
+        </div>
+        <div class="g4 q404" style="margin-top:72px">
+          {links.map((l) => (
+            <a class="card dc m-lift" href={l.href}><span class="dn">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</V2Layout>
+<script>
+  const path = location.pathname.length > 40 ? location.pathname.slice(0, 40) + "…" : location.pathname;
+  document.querySelectorAll("[data-path]").forEach((el) => (el.textContent = path));
+</script>

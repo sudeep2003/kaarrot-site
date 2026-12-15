@@ -2,6 +2,7 @@
 title: "Laragon is no longer free: what changed in version 7"
 description: "Laragon 7 brought in paid licences for commercial use. Here is what the unlicensed version still does, what it costs to license, and your options."
 pubDate: 2026-12-04
+tag: News
 ---
 
 For years, Laragon was the easy answer to “how do I run PHP on Windows?”. That changed with version 7. Laragon now needs a licence for commercial work.

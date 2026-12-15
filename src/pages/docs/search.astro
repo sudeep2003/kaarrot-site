@@ -1,0 +1,115 @@
+---
+import V2Layout from "../../layouts/V2.astro";
+import Search from "../../components/v2/docs/Search.astro";
+import { APPS } from "../../lib/docs";
+---
+<V2Layout title="Search · Kaarrot docs" description="Search the Kaarrot docs for Dev, Form and Chat." active="docs">
+  <main id="main">
+    <section class="sec" style="padding-top:56px">
+      <div class="w"><div style="max-width:920px">
+        <div class="crumb"><a href="/docs/">← Docs</a></div>
+        <h1 class="vh">Search the docs</h1>
+        <div class="col" style="gap:20px;margin-top:20px">
+          <Search id="docs-search-page" placeholder="Search Dev, Form and Chat docs" style="max-width:none" />
+          <div class="row" style="justify-content:space-between;width:100%">
+            <div class="filt" role="group" aria-label="Filter by app" data-filters>
+              <button type="button" class="fl on" data-app="all" aria-pressed="true">All<span class="cnt" data-count="all">0</span></button>
+              {APPS.map((app) => (
+                <button type="button" class="fl" data-app={app.key} aria-pressed="false">{app.label}<span class="cnt" data-count={app.key}>0</span></button>
+              ))}
+            </div>
+            <span class="cap" data-summary aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="dlist" style="margin-top:28px" data-results></div>
+      </div></div>
+    </section>
+  </main>
+</V2Layout>
+<style is:global>
+  .k button.fl{background:transparent;font:inherit;font-size:13px;cursor:pointer}
+  .k button.fl.on{background:#f2f2f2;color:#0a0a0a}
+</style>
+<script>
+  type Entry = { app: string; title: string; group: string; description: string; url: string; text: string };
+  const input = document.getElementById("docs-search-page") as HTMLInputElement;
+  const list = document.querySelector<HTMLElement>("[data-results]")!;
+  const summary = document.querySelector<HTMLElement>("[data-summary]")!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-filters] button")];
+  let app = "all";
+  let index: Entry[] = [];
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  const terms = () => input.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const reEsc = (t: string) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const mark = (s: string, ts: string[]) => esc(s).replace(new RegExp(`(${ts.map(reEsc).join("|")})`, "gi"), "<mark>$1</mark>");
+
+  function snippet(e: Entry, ts: string[]) {
+    const lower = e.text.toLowerCase();
+    const at = ts.map((t) => lower.indexOf(t)).filter((i) => i >= 0).sort((a, b) => a - b)[0];
+    if (at === undefined) return e.description;
+    const start = Math.max(0, at - 60);
+    return (start > 0 ? "…" : "") + e.text.slice(start, start + 180) + "…";
+  }
+
+  function score(e: Entry, ts: string[]) {
+    let s = 0;
+    for (const t of ts) {
+      const hit = (field: string, w: number) => (field.toLowerCase().includes(t) ? w : 0);
+      const one = hit(e.title, 5) + hit(e.description, 3) + hit(e.text, 1);
+      if (!one) return 0;
+      s += one;
+    }
+    return s;
+  }
+
+  function run() {
+    const ts = terms();
+    const url = new URL(location.href);
+    ts.length ? url.searchParams.set("q", input.value) : url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    const hits = ts.length ? index.map((e) => ({ e, s: score(e, ts) })).filter((h) => h.s > 0).sort((a, b) => b.s - a.s) : [];
+    const counts: Record<string, number> = { all: hits.length };
+    hits.forEach((h) => (counts[h.e.app] = (counts[h.e.app] ?? 0) + 1));
+    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => (el.textContent = String(counts[el.dataset.count!] ?? 0)));
+    const shown = app === "all" ? hits : hits.filter((h) => h.e.app === app);
+    summary.textContent = ts.length ? `${shown.length} result${shown.length === 1 ? "" : "s"} for “${input.value.trim()}”` : "";
+    if (!ts.length) {
+      list.innerHTML = `<p class="res-empty">Type to search every Kaarrot guide.</p>`;
+      return;
+    }
+    if (!shown.length) {
+      list.innerHTML = `<p class="res-empty">No results. Try fewer words, or <a href="/docs/">browse the docs</a>.</p>`;
+      return;
+    }
+    list.innerHTML = shown
+      .map(
+        ({ e }) =>
+          `<a class="res" href="${e.url}"><span><span class="apptag">${e.app.toUpperCase()}</span></span><div class="col" style="gap:6px"><span class="cap">${esc(e.app[0].toUpperCase() + e.app.slice(1))} / ${esc(e.group)}</span><h2 class="h3" style="font-size:18px">${mark(e.title, ts)}</h2><p class="bd">${mark(snippet(e, ts), ts)}</p></div></a>`,
+      )
+      .join("");
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      app = b.dataset.app!;
+      buttons.forEach((x) => {
+        x.classList.toggle("on", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      run();
+    }),
+  );
+  input.closest("form")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+    run();
+  });
+  input.addEventListener("input", run);
+  input.value = new URLSearchParams(location.search).get("q") ?? "";
+  fetch("/docs/search.json")
+    .then((r) => r.json())
+    .then((data: Entry[]) => {
+      index = data;
+      run();
+    });
+</script>

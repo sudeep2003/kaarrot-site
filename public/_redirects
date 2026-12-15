@@ -1,0 +1,18 @@
+# Docs moved under /docs/dev/ when Form and Chat docs were added (Dec 2026).
+/docs/getting-started/ /docs/dev/getting-started/ 301
+/docs/projects-and-https/ /docs/dev/projects-and-https/ 301
+/docs/php-versions/ /docs/dev/php-versions/ 301
+/docs/services/ /docs/dev/services/ 301
+/docs/mail/ /docs/dev/mail/ 301
+/docs/team-config/ /docs/dev/team-config/ 301
+/docs/troubleshooting/ /docs/dev/troubleshooting/ 301
+/docs/getting-started /docs/dev/getting-started/ 301
+/docs/projects-and-https /docs/dev/projects-and-https/ 301
+/docs/php-versions /docs/dev/php-versions/ 301
+/docs/services /docs/dev/services/ 301
+/docs/mail /docs/dev/mail/ 301
+/docs/team-config /docs/dev/team-config/ 301
+/docs/troubleshooting /docs/dev/troubleshooting/ 301
+# The v2 home page replaced /products.
+/products/ / 301
+/products / 301

@@ -44,4 +44,4 @@ If you use a library such as PHPMailer or Symfony Mailer, set the SMTP host to `
 
 ## With Kaarrot
 
-Kaarrot runs a mail catcher on port `1025` by default, and messages show up in its **Mail** screen. See the [mail catcher docs](/docs/mail/).
+Kaarrot runs a mail catcher on port `1025` by default, and messages show up in its **Mail** screen. See the [mail catcher docs](/docs/dev/mail/).

@@ -303,3 +303,42 @@ body{margin:0;background:#0a0a0a}
 .mx-tick6{animation:kx-tick6 var(--T) var(--e-spring) infinite}
 .skip{position:absolute;left:16px;top:-48px;z-index:100;padding:10px 14px;border-radius:8px;background:#f26b21;color:#0a0a0a!important;font-weight:600;text-decoration:none}.skip:focus{top:12px}
 .cap.cfn{margin-top:16px}
+/* PHP version switching card (art/PhpSwitch.astro) */
+.pv-svg{--pvT:6s}
+.pv-car,.pv-hot,.pv-pulse,.pv-flash,.pv-t84,.pv-t74,.pv-led{animation-duration:var(--pvT,6s);animation-iteration-count:infinite;animation-timing-function:linear}
+.pv-car{animation-name:pv-car}
+.pv-hot{opacity:0;animation-name:pv-hot}
+.pv-still{opacity:0}
+.pv-pulse{opacity:0;stroke-dasharray:11 200;stroke-dashoffset:11;animation-name:pv-pulse}
+.pv-flash{opacity:0;animation-name:pv-flash}
+.pv-t84{animation-name:pv-t84}
+.pv-t74{opacity:0;animation-name:pv-t74}
+.pv-led{animation-name:pv-led}
+@keyframes pv-car{
+0%,12%{transform:translate(0,0);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+18%{transform:translate(0,-3px);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+31.5%{transform:translate(-115.8px,-69.9px);animation-timing-function:ease-in-out}
+34%{transform:translate(-113.6px,-68.6px);animation-timing-function:ease-in}
+36%,70%{transform:translate(-113.6px,-65.6px);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+74%{transform:translate(-113.6px,-68.6px);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+82.5%{transform:translate(2.2px,-1.7px);animation-timing-function:ease-in-out}
+84%{transform:translate(0,-3px);animation-timing-function:ease-in}
+85.5%,100%{transform:translate(0,0)}}
+@keyframes pv-hot{0%,12%{opacity:0}15%,34%{opacity:1}36%,70%{opacity:0}72.5%,84%{opacity:1}85.5%,100%{opacity:0}}
+@keyframes pv-pulse{
+0%,38%{opacity:0;stroke-dashoffset:11}
+38.01%{opacity:1;stroke-dashoffset:11;animation-timing-function:cubic-bezier(.4,0,.6,1)}
+49.5%{opacity:1;stroke-dashoffset:-100}
+49.51%,86%{opacity:0;stroke-dashoffset:11}
+86.01%{opacity:1;stroke-dashoffset:11;animation-timing-function:cubic-bezier(.4,0,.6,1)}
+91.5%{opacity:1;stroke-dashoffset:-100}
+91.51%,100%{opacity:0;stroke-dashoffset:11}}
+@keyframes pv-flash{0%,50%{opacity:0}50.6%,52.6%{opacity:1}54%,92%{opacity:0}92.4%,93.4%{opacity:1}94.5%,100%{opacity:0}}
+@keyframes pv-t84{0%,51.99%{opacity:1}52%,92.99%{opacity:0}93%,100%{opacity:1}}
+@keyframes pv-t74{0%,51.99%{opacity:0}52%,92.99%{opacity:1}93%,100%{opacity:0}}
+@keyframes pv-led{0%,34%{opacity:1}35.5%,54%{opacity:0}56.5%,84%{opacity:1}85%,94.5%{opacity:0}96%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+.pv-car,.pv-hot,.pv-pulse,.pv-flash,.pv-t84,.pv-t74,.pv-led{animation:none}
+.pv-still{opacity:1}}
+/* Chat: multilingual section */
+.lng [dir=rtl] .msg{align-self:flex-end;border-radius:16px 16px 4px 16px}.lng [dir=rtl] .msg.me{align-self:flex-start;border-radius:16px 16px 16px 4px}

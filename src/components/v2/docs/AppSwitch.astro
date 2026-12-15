@@ -1,0 +1,14 @@
+---
+import { APPS, type AppKey } from "../../../lib/docs";
+interface Props { active: AppKey }
+const { active } = Astro.props;
+---
+<nav class="sw" aria-label="Choose app">
+  {APPS.map((app) =>
+    app.key === active ? (
+      <a class="swt on" href={`/docs/${app.key}/`} aria-current="page">{app.label}</a>
+    ) : (
+      <a class:list={["swt", { off: !app.live }]} href={`/docs/${app.key}/`}>{app.label}</a>
+    ),
+  )}
+</nav>

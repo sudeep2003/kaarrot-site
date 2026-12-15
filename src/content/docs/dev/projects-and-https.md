@@ -1,6 +1,7 @@
 ---
 title: Projects, .test domains and HTTPS
 description: How Kaarrot serves each project on its own .test domain with a locally trusted HTTPS certificate on Windows.
+group: Guides
 order: 2
 ---
 
@@ -11,7 +12,7 @@ Every folder you link gets a `.test` host. Kaarrot resolves these through a loca
 | Setting | What it does |
 |---|---|
 | Document root | Detected automatically (`public\`, `web\` or the folder itself). You can override it per project. |
-| PHP version | Uses the global version unless the project pins its own. See [PHP versions](/docs/php-versions/). |
+| PHP version | Uses the global version unless the project pins its own. See [PHP versions](/docs/dev/php-versions/). |
 | HTTPS | On by default, with a certificate signed by Kaarrot's local root. |
 | Aliases | Extra hosts, such as `admin.my-shop.test`, that point at the same root. |
 

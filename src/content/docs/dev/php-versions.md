@@ -1,6 +1,7 @@
 ---
 title: PHP versions
 description: Install several PHP versions on Windows with Kaarrot, set a global default and pin a different version per project.
+group: Guides
 order: 3
 ---
 

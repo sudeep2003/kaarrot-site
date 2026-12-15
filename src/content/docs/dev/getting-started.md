@@ -1,6 +1,7 @@
 ---
 title: Getting started
 description: Install Kaarrot on Windows, start the stack and open your first project on a .test domain with HTTPS.
+group: Get started
 order: 1
 ---
 
@@ -40,6 +41,6 @@ kaarrot link C:\dev\my-shop
 
 ## Next steps
 
-- [Pin a PHP version per project](/docs/php-versions/)
-- [Databases and services](/docs/services/)
-- [Catch outgoing mail](/docs/mail/)
+- [Pin a PHP version per project](/docs/dev/php-versions/)
+- [Databases and services](/docs/dev/services/)
+- [Catch outgoing mail](/docs/dev/mail/)

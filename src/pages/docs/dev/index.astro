@@ -1,0 +1,62 @@
+---
+import V2Layout from "../../../layouts/V2.astro";
+import Search from "../../../components/v2/docs/Search.astro";
+import AppSwitch from "../../../components/v2/docs/AppSwitch.astro";
+import ContentCta from "../../../components/v2/docs/ContentCta.astro";
+import Icon from "../../../components/v2/Icon.astro";
+import { getAppDocs, docHref } from "../../../lib/docs";
+
+const docs = await getAppDocs("dev");
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+<V2Layout title="Kaarrot Dev docs" description="Install Kaarrot Dev on Windows, run projects on .test domains with HTTPS, switch PHP versions, run databases and share one config with your team." active="docs">
+  <main id="main">
+    <section class="sec" style="padding-bottom:64px">
+      <div class="w">
+        <div class="crumb" style="margin-bottom:24px"><a href="/docs/">Docs</a><span>/</span><span style="color:#f2f2f2">Dev</span></div>
+        <div class="sp top" style="align-items:center">
+          <div class="col">
+            <span class="kick">// Kaarrot Dev docs</span>
+            <h1 class="h1">Run PHP on Windows</h1>
+            <p class="lede">Install, projects, PHP versions, services and team setup for Kaarrot Dev.</p>
+            <Search placeholder="Search the docs" style="margin-top:8px" />
+            <div style="width:100%;max-width:360px"><AppSwitch active="dev" /></div>
+          </div>
+          <div class="col st">
+            <span class="cap">// Quick start, three commands</span>
+            <div class="code">
+              <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
+              <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot start</span><br /><span class="p">PS&gt;</span> <span class="w2">kaarrot link C:\dev\my-shop</span><br /><span class="ok">✓</span> https://my-shop.test → C:\dev\my-shop\public</div>
+            </div>
+            <a class="tl" href="/docs/dev/getting-started/">Full getting started guide <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="sec ln" style="padding-top:72px">
+      <div class="w">
+        <div class="prh">
+          <div class="hd"><span class="kick">// Guides</span><h2 class="h2">Everything in Kaarrot Dev</h2></div>
+          <span class="cap">{docs.length} pages · Windows 10 and 11</span>
+        </div>
+        <div class="g3">
+          {docs.map((doc, i) => (
+            <a class="card dc m-lift" href={docHref(doc)}>
+              <span class="dn">{pad(i + 1)} · {doc.data.group}</span>
+              <h3 class="h3">{doc.data.title}</h3>
+              <p class="bd">{doc.data.description}</p>
+              <span class="tl">Read <Icon name="arrow" size={16} /></span>
+            </a>
+          ))}
+          <div class="card dc dcwide" style="background:#050505;border-style:dashed">
+            <span class="dn">// CLI</span>
+            <h3 class="h3">Prefer the terminal?</h3>
+            <p class="bd">Every guide shows the app steps and the matching <code style="color:#f7944f">kaarrot</code> command.</p>
+            <a class="tl" href="/github/">View the source on GitHub <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <ContentCta />
+  </main>
+</V2Layout>

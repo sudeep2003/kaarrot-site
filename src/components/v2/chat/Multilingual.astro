@@ -1,0 +1,34 @@
+---
+import Mark from "../Mark.astro";
+import { languageChats } from "./data";
+---
+<section class="sec ln" id="languages">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// Multilingual chat</span>
+      <h2 class="h2">Your customers ask in their own language.</h2>
+      <p class="lede">A visitor writes in their language and gets the answer in that language, with the source page shown.</p>
+    </div>
+    <div class="g3 lng">
+      {
+        languageChats.map((chat) => (
+          <div class="chatp">
+            <div class="chath">
+              <Mark size={20} />
+              Chat
+              <em lang={chat.lang} style="color:#cfcfcf">{chat.name}</em>
+            </div>
+            <div class="chatb" lang={chat.lang} dir={chat.rtl ? "rtl" : undefined}>
+              <div class="msg me">{chat.question}</div>
+              <div class="msg">
+                <div class="msgw"><span class="bdg on">Source found</span></div>
+                {chat.answer}
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="cap" style="margin-top:18px">Same question, asked three ways. Demo data.</p>
+  </div>
+</section>
