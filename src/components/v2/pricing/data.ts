@@ -42,7 +42,10 @@ export interface PlanGroup {
   caption: string;
 }
 
-const FORM_SIGNUP = "https://form.kaarrot.com/sign-up";
+// The app routes by session + plan: sign-up for new visitors, checkout/upgrade
+// or dashboard for signed-in ones (see the app's sign-up loader).
+const formPlan = (plan: "free" | "pro" | "agency") =>
+  `https://form.kaarrot.com/sign-up?plan=${plan}`;
 const CHAT_DEMO = "/chat/#demo";
 
 export const devPlan: Plan = {
@@ -80,7 +83,7 @@ export const formGroup: PlanGroup = {
         "Email notifications",
         "Spam protection",
       ],
-      cta: { label: "Start for free", href: FORM_SIGNUP },
+      cta: { label: "Start for free", href: formPlan("free") },
     },
     {
       appId: "pro",
@@ -95,7 +98,7 @@ export const formGroup: PlanGroup = {
         "CSV export",
         "Remove Kaarrot branding",
       ],
-      cta: { label: "Get Pro", href: FORM_SIGNUP },
+      cta: { label: "Get Pro", href: formPlan("pro") },
       hot: true,
       note: "Most popular",
     },
@@ -106,7 +109,7 @@ export const formGroup: PlanGroup = {
       price: "$10",
       period: "/ mo",
       features: ["Unlimited submissions", "Everything in Pro"],
-      cta: { label: "Get Agency", href: FORM_SIGNUP },
+      cta: { label: "Get Agency", href: formPlan("agency") },
     },
   ],
   caption: "Billed monthly in USD · cancel anytime · upgrades are prorated",
