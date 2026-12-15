@@ -21,8 +21,10 @@ const links = [
       {links.map((link) => (
         <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
       ))}
+      <a class="nl only-m" href="https://form.kaarrot.com/">Log in</a>
       <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>
     </div>
+    <a class="nl hide-m" href="https://form.kaarrot.com/">Log in</a>
     <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>
     <a class="btn btn-s m-lift nb" href="/pricing/">Get started</a>
   </nav>

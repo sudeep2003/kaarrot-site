@@ -42,7 +42,7 @@ export interface PlanGroup {
   caption: string;
 }
 
-const FORM_SIGNUP = "https://kaarrot.com/form/new";
+const FORM_SIGNUP = "https://form.kaarrot.com/sign-up";
 const CHAT_DEMO = "/chat/#demo";
 
 export const devPlan: Plan = {
