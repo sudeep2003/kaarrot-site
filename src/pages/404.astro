@@ -1,6 +1,6 @@
 ---
-import V2Layout from "../layouts/V2.astro";
-import Icon from "../components/v2/Icon.astro";
+import BaseLayout from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 
 const links = [
   { kind: "Product", title: "Kaarrot Dev", href: "/dev/" },
@@ -9,7 +9,7 @@ const links = [
   { kind: "Read", title: "Blog", href: "/blog/" },
 ];
 ---
-<V2Layout title="Page not found · Kaarrot" description="This page does not exist." active="none">
+<BaseLayout title="Page not found · Kaarrot" description="This page does not exist." active="none">
   <main id="main">
     <section class="sec" style="padding-top:64px">
       <div class="w">
@@ -37,7 +37,7 @@ const links = [
       </div>
     </section>
   </main>
-</V2Layout>
+</BaseLayout>
 <script>
   const path = location.pathname.length > 40 ? location.pathname.slice(0, 40) + "…" : location.pathname;
   document.querySelectorAll("[data-path]").forEach((el) => (el.textContent = path));

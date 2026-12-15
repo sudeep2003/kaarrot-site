@@ -1,4 +1,4 @@
-import { SHOW_CONFIRM } from "../../../v2";
+import { SHOW_CONFIRM } from "../../launch";
 import type { FaqItem } from "../types";
 import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS } from "../pricing/data";
 // Content for the Kaarrot Form page (/form/). Copy is verbatim from the v2 design.

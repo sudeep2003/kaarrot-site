@@ -1,4 +1,4 @@
-/* Docs, blog and content pages. Same tokens as v2.css. */
+/* Docs, blog and content pages. Same tokens as site.css. */
 .k .m-lift{transition:transform .2s,border-color .2s,color .2s}
 @media (hover:hover){.k .m-lift:hover{transform:translate3d(0,-3px,0)}}
 .k code,.k kbd{font-family:'Source Code Pro',monospace}

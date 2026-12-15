@@ -1,8 +1,8 @@
 // /pricing.json — the Kaarrot Form app (form.kaarrot.com) reads its plan prices,
 // sale labels and feature lists from here. Built from the same formGroup the
-// pricing page renders, so editing src/components/v2/pricing/data.ts updates both.
+// pricing page renders, so editing src/components/pricing/data.ts updates both.
 import type { APIRoute } from "astro";
-import { formGroup } from "../components/v2/pricing/data";
+import { formGroup } from "../components/pricing/data";
 
 /** "$5" → 5, "$4.99" → 4.99. */
 const amount = (price: string) => {

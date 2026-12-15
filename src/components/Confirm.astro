@@ -2,7 +2,7 @@
 // Open design question carried over from the v2 board ("[Confirm: …]" tags).
 // Shown in `astro dev` (and in builds with PUBLIC_SHOW_CONFIRM=1) so the page matches the design;
 // left out of production builds so it never ships to visitors.
-import { SHOW_CONFIRM } from "../../v2";
+import { SHOW_CONFIRM } from "../launch";
 interface Props { block?: boolean }
 const { block = false } = Astro.props;
 ---

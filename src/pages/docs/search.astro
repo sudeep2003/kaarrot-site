@@ -1,9 +1,9 @@
 ---
-import V2Layout from "../../layouts/V2.astro";
-import Search from "../../components/v2/docs/Search.astro";
+import BaseLayout from "../../layouts/Base.astro";
+import Search from "../../components/docs/Search.astro";
 import { APPS } from "../../lib/docs";
 ---
-<V2Layout title="Search · Kaarrot docs" description="Search the Kaarrot docs for Dev, Form and Chat." active="docs">
+<BaseLayout title="Search · Kaarrot docs" description="Search the Kaarrot docs for Dev, Form and Chat." active="docs">
   <main id="main">
     <section class="sec" style="padding-top:56px">
       <div class="w"><div style="max-width:920px">
@@ -25,7 +25,7 @@ import { APPS } from "../../lib/docs";
       </div></div>
     </section>
   </main>
-</V2Layout>
+</BaseLayout>
 <style is:global>
   .k button.fl{background:transparent;font:inherit;font-size:13px;cursor:pointer}
   .k button.fl.on{background:#f2f2f2;color:#0a0a0a}

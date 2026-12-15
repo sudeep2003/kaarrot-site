@@ -1,7 +1,7 @@
 ---
 import Confirm from "../Confirm.astro";
 import Icon from "../Icon.astro";
-import { V2, SHOW_CONFIRM } from "../../../v2";
+import { LAUNCH, SHOW_CONFIRM } from "../../launch";
 import { compareRows } from "./data";
 ---
 <section class="sec ln">
@@ -32,7 +32,7 @@ import { compareRows } from "./data";
         </tbody>
       </table>
     </div>
-    {SHOW_CONFIRM && <p class="cap cfn"><Confirm>[Confirm: each Laragon and Herd Pro cell; checked on {V2.laragonCheckedOn}]</Confirm></p>}
+    {SHOW_CONFIRM && <p class="cap cfn"><Confirm>[Confirm: each Laragon and Herd Pro cell; checked on {LAUNCH.laragonCheckedOn}]</Confirm></p>}
     <p class="bd" style="margin-top:24px">Site ready? <a class="tl" href="/form/">Add a contact form to the site you just built<Icon name="arrow" size={14} /></a></p>
   </div>
 </section>

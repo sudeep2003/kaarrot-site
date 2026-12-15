@@ -1,6 +1,6 @@
 ---
 interface Props { active?: "home" | "dev" | "chat" | "form" | "pricing" | "docs" | "blog" | "none" }
-import { V2 } from "../../v2";
+import { LAUNCH } from "../launch";
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 const { active = "home" } = Astro.props;
@@ -22,10 +22,10 @@ const links = [
         <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
       ))}
       <a class="nl only-m" href="https://form.kaarrot.com/">Log in</a>
-      <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>
+      <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
     </div>
     <a class="nl hide-m" href="https://form.kaarrot.com/">Log in</a>
-    <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{V2.stars}</span></a>
+    <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
     <a class="btn btn-s m-lift nb" href="/pricing/">Get started</a>
   </nav>
 </header>

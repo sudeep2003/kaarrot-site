@@ -1,14 +1,14 @@
 ---
-import V2Layout from "../layouts/V2.astro";
-import Cta from "../components/v2/home/Cta.astro";
-import Facts from "../components/v2/home/Facts.astro";
-import Hero from "../components/v2/home/Hero.astro";
-import InsideChat from "../components/v2/home/InsideChat.astro";
-import Marquee from "../components/v2/Marquee.astro";
-import OpenSource from "../components/v2/home/OpenSource.astro";
-import Products from "../components/v2/home/Products.astro";
-import Together from "../components/v2/home/Together.astro";
-import { worksWith } from "../components/v2/home/data";
+import BaseLayout from "../layouts/Base.astro";
+import Cta from "../components/home/Cta.astro";
+import Facts from "../components/home/Facts.astro";
+import Hero from "../components/home/Hero.astro";
+import InsideChat from "../components/home/InsideChat.astro";
+import Marquee from "../components/Marquee.astro";
+import OpenSource from "../components/home/OpenSource.astro";
+import Products from "../components/home/Products.astro";
+import Together from "../components/home/Together.astro";
+import { worksWith } from "../components/home/data";
 
 const site = Astro.site!.href;
 const title = "Kaarrot: PHP dev environment, form backend, AI chatbot";
@@ -36,7 +36,7 @@ const schema = [
   },
 ];
 ---
-<V2Layout title={title} description={description} active="home" schema={schema}>
+<BaseLayout title={title} description={description} active="home" schema={schema}>
   <main id="main">
     <Hero />
     <Marquee label="Works with" items={worksWith} />
@@ -47,4 +47,4 @@ const schema = [
     <OpenSource />
     <Cta />
   </main>
-</V2Layout>
+</BaseLayout>

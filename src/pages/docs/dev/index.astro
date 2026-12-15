@@ -1,15 +1,15 @@
 ---
-import V2Layout from "../../../layouts/V2.astro";
-import Search from "../../../components/v2/docs/Search.astro";
-import AppSwitch from "../../../components/v2/docs/AppSwitch.astro";
-import ContentCta from "../../../components/v2/docs/ContentCta.astro";
-import Icon from "../../../components/v2/Icon.astro";
+import BaseLayout from "../../../layouts/Base.astro";
+import Search from "../../../components/docs/Search.astro";
+import AppSwitch from "../../../components/docs/AppSwitch.astro";
+import ContentCta from "../../../components/docs/ContentCta.astro";
+import Icon from "../../../components/Icon.astro";
 import { getAppDocs, docHref } from "../../../lib/docs";
 
 const docs = await getAppDocs("dev");
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
-<V2Layout title="Kaarrot Dev docs" description="Install Kaarrot Dev on Windows, run projects on .test domains with HTTPS, switch PHP versions, run databases and share one config with your team." active="docs">
+<BaseLayout title="Kaarrot Dev docs" description="Install Kaarrot Dev on Windows, run projects on .test domains with HTTPS, switch PHP versions, run databases and share one config with your team." active="docs">
   <main id="main">
     <section class="sec" style="padding-bottom:64px">
       <div class="w">
@@ -59,4 +59,4 @@ const pad = (n: number) => String(n).padStart(2, "0");
     </section>
     <ContentCta />
   </main>
-</V2Layout>
+</BaseLayout>

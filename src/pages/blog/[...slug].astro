@@ -1,7 +1,7 @@
 ---
-import V2Layout from "../../layouts/V2.astro";
-import ContentCta from "../../components/v2/docs/ContentCta.astro";
-import Icon from "../../components/v2/Icon.astro";
+import BaseLayout from "../../layouts/Base.astro";
+import ContentCta from "../../components/docs/ContentCta.astro";
+import Icon from "../../components/Icon.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import { SITE } from "../../consts";
 import { readingTime } from "../../lib/docs";
@@ -29,7 +29,7 @@ const schema = {
   mainEntityOfPage: url,
 };
 ---
-<V2Layout title={title} description={description} active="blog" schema={schema}>
+<BaseLayout title={title} description={description} active="blog" schema={schema}>
   <main id="main">
     <section class="sec" style="padding-bottom:40px">
       <div class="w">
@@ -86,4 +86,4 @@ const schema = {
     )}
     <ContentCta />
   </main>
-</V2Layout>
+</BaseLayout>

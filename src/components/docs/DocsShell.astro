@@ -2,7 +2,7 @@
 // Three-column docs page: app switcher, search and page list; article; "On this page".
 import AppSwitch from "./AppSwitch.astro";
 import Search from "./Search.astro";
-import { getAppDocs, groupDocs, docHref, type AppKey } from "../../../lib/docs";
+import { getAppDocs, groupDocs, docHref, type AppKey } from "../../lib/docs";
 import type { MarkdownHeading } from "astro";
 interface Props { app: AppKey; current?: string; headings?: MarkdownHeading[]; editHref?: string }
 const { app, current, headings = [], editHref } = Astro.props;

@@ -1,5 +1,5 @@
 // Values the v2 design left as placeholders. Fill these in before launch.
-export const V2 = {
+export const LAUNCH = {
   stars: "[STARS]", // GitHub star count shown in the header
   version: "[VERSION]", // current Kaarrot Dev release, e.g. "v1.0.0"
   laragonCheckedOn: "[DATE]", // date the Laragon / Herd Pro comparison was checked

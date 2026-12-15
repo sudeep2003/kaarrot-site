@@ -1,7 +1,7 @@
 ---
-import V2Layout from "../../../layouts/V2.astro";
-import DocsShell from "../../../components/v2/docs/DocsShell.astro";
-import Icon from "../../../components/v2/Icon.astro";
+import BaseLayout from "../../../layouts/Base.astro";
+import DocsShell from "../../../components/docs/DocsShell.astro";
+import Icon from "../../../components/Icon.astro";
 import { render } from "astro:content";
 import { getAppDocs, slugOf, docHref, readingTime, type Doc } from "../../../lib/docs";
 
@@ -24,7 +24,7 @@ const schema = {
   about: { "@type": "SoftwareApplication", name: "Kaarrot Dev", operatingSystem: "Windows" },
 };
 ---
-<V2Layout title={`${title} · Kaarrot Dev docs`} description={description} active="docs" schema={schema}>
+<BaseLayout title={`${title} · Kaarrot Dev docs`} description={description} active="docs" schema={schema}>
   <main id="main">
     <DocsShell app="dev" current={doc.id} headings={headings} editHref={`https://github.com/sudeep2003/kaarrot-site/edit/main/src/content/docs/${doc.id}.md`}>
       <div class="crumb"><a href="/docs/">Docs</a><span>/</span><a href="/docs/dev/">Dev</a><span>/</span><span>{group}</span></div>
@@ -46,4 +46,4 @@ const schema = {
       </div>
     </DocsShell>
   </main>
-</V2Layout>
+</BaseLayout>
