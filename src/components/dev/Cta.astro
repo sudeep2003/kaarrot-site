@@ -1,17 +1,16 @@
 ---
 import CtaArt from "../art/CtaArt.astro";
-import { LAUNCH } from "../../launch";
 import { downloadUrl } from "./data";
 ---
 <section class="ctas">
   <div class="w">
     <div class="cta">
       <div class="ctat">
-        <h2 class="ctah">Download Kaarrot {LAUNCH.version} for Windows.</h2>
-        <p class="ctap">Windows 10 or 11, 64-bit. No account, no telemetry, no licence key.</p>
+        <h2 class="ctah">Download Kaarrot Dev for Windows.</h2>
+        <p class="ctap">Kaarrot Dev runs on Windows 10 (version 1903 or later) or 11, <span style="white-space:nowrap">64-bit</span>, and takes about 400 MB of disk space. It needs no account or licence key and sends no telemetry.</p>
         <div class="row">
-          <a class="btn btn-d m-lift" href={downloadUrl}>Download the bundle</a>
-          <a class="btn btn-l m-lift" href="/docs/dev/">Read the Kaarrot Dev docs</a>
+          <a class="btn btn-d m-lift" href={downloadUrl}>Download Kaarrot Dev</a>
+          <a class="btn btn-l m-lift" href="/docs/dev/getting-started/">Read the quick start</a>
         </div>
       </div>
       <div class="ctaa hide-m m-fs">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/Base.astro";
+import { plain } from "../lib/rich";
 import Hero from "../components/form/Hero.astro";
 import Marquee from "../components/Marquee.astro";
 import Features from "../components/form/Features.astro";
@@ -11,8 +12,7 @@ import { faqs, worksWith } from "../components/form/data";
 import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS } from "../components/pricing/data";
 
 const title = "Kaarrot Form: form backend for static sites and HTML forms";
-const description =
-  "Kaarrot Form is the backend for your HTML form. Point your form at it and every submission lands in your inbox. No servers, PHP or databases.";
+const description = `Kaarrot Form receives HTML form submissions at https://form.kaarrot.com/submit and emails them to you. Free for ${FORM_FREE_SUBMISSIONS} submissions a month.`;
 const pageUrl = new URL("/form/", Astro.site).href;
 
 const schema = [
@@ -40,7 +40,7 @@ const schema = [
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
+      acceptedAnswer: { "@type": "Answer", text: plain(faq.a) },
     })),
   },
 ];
@@ -52,7 +52,7 @@ const schema = [
     <Features />
     <HowItWorks />
     <Integrations />
-    <Faq kicker="// FAQ" title="Kaarrot Form questions, answered." items={faqs} ln={false} />
+    <Faq kicker="// FAQ" title="Kaarrot Form: common questions" items={faqs} ln={false} />
     <Cta />
   </main>
 </BaseLayout>

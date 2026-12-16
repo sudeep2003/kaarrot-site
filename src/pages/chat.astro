@@ -5,7 +5,6 @@ import Marquee from "../components/Marquee.astro";
 import ExampleChats from "../components/chat/ExampleChats.astro";
 import HowItWorks from "../components/chat/HowItWorks.astro";
 import Multilingual from "../components/chat/Multilingual.astro";
-import Inside from "../components/chat/Inside.astro";
 import AnswerCap from "../components/chat/AnswerCap.astro";
 import Audiences from "../components/chat/Audiences.astro";
 import Faq from "../components/Faq.astro";
@@ -46,10 +45,9 @@ const schema = [
     <ExampleChats />
     <HowItWorks />
     <Multilingual />
-    <Inside />
     <AnswerCap />
     <Audiences />
-    <Faq kicker="// Questions" title="Kaarrot Chat questions, answered." items={faqs} />
+    <Faq kicker="// FAQ" title="Kaarrot Chat: common questions" items={faqs} />
     <DemoCta />
   </main>
 </BaseLayout>

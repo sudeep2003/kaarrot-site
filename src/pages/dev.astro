@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/Base.astro";
+import { plain } from "../lib/rich";
 import Hero from "../components/dev/Hero.astro";
 import Marquee from "../components/Marquee.astro";
 import AppPreview from "../components/dev/AppPreview.astro";
@@ -10,14 +11,11 @@ import Import from "../components/dev/Import.astro";
 import Compare from "../components/dev/Compare.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/dev/Cta.astro";
-import { SHOW_CONFIRM } from "../launch";
-import { answeredFaqs, downloadUrl, faqs, worksWith } from "../components/dev/data";
+import { downloadUrl, faqs, worksWith } from "../components/dev/data";
 
-const shownFaqs = SHOW_CONFIRM ? faqs : answeredFaqs;
-
-const title = "Kaarrot Dev: free PHP dev environment for Windows";
+const title = "Kaarrot Dev: free PHP and Node.js environment for Windows";
 const description =
-  "Kaarrot Dev is a free, open-source local PHP development environment for Windows, with a desktop app, a CLI and a TUI. Import your Laragon setup in one click.";
+  "Kaarrot Dev is a free, open-source PHP and Node.js environment for Windows 10 and 11. It gives each project its own PHP version, 7.4 through 8.4, and an HTTPS .test domain, and includes a mail catcher and a Laragon importer.";
 
 const schema = [
   {
@@ -36,10 +34,10 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: answeredFaqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
     })),
   },
 ];
@@ -54,7 +52,7 @@ const schema = [
     <Versions />
     <Import />
     <Compare />
-    <Faq kicker="// FAQ" title="Kaarrot Dev questions, answered." items={shownFaqs} />
+    <Faq kicker="// FAQ" title="Kaarrot Dev: common questions" items={faqs} />
     <Cta />
   </main>
 </BaseLayout>

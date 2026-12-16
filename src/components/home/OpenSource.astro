@@ -1,18 +1,16 @@
 ---
-import { LAUNCH } from "../../launch";
-import DevCard from "../art/DevCard.astro";
 import Icon from "../Icon.astro";
-import { terminal } from "./data";
+import { principles, terminal } from "./data";
+import { rich } from "../../lib/rich";
 
 const prompt = "color:#f26b21";
 const cmd = "color:#f2f2f2";
 const ok = "color:#4ade80";
 ---
-<section class="sec ln">
+<section class="sec deep" id="how">
   <div class="w">
     <div class="sp h">
-      <div class="peek">
-        <DevCard id="k21" class="hide-m" maxWidth={200} />
+      <div>
         <div class="code">
           <div class="codeb" aria-hidden="true">
             <span></span>
@@ -21,24 +19,31 @@ const ok = "color:#4ade80";
             <b>WINDOWS TERMINAL</b>
           </div>
           <div class="codec">
-            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.install}</span></div>
-            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.create}</span></div>
-            <div><span style={ok}><Icon name="check" size={12} /></span> {terminal.created}</div>
-            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.up}</span></div>
-            <div>{terminal.services.map((s, i) => <><span class="dot sm" style="background:#4ade80" aria-hidden="true"></span>{s}{i < terminal.services.length - 1 && "  "}</>)}</div>
-            <div><span style={prompt}><Icon name="arrow" size={12} /></span> {terminal.url}</div>
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.start}</span></div>
+            <div>{terminal.services.map((s, i) => <><span class="dot sm" style="background:#4ade80" aria-hidden="true"></span>{s}{i < terminal.services.length - 1 && "  "}</>)}</div>
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.link}</span></div>
+            <div><span style={ok}><Icon name="check" size={12} /></span> {terminal.linked}</div>
+            <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.pin}</span></div>
+            <div><span style={ok}><Icon name="check" size={12} /></span> {terminal.pinned}</div>
           </div>
         </div>
       </div>
       <div class="col pf">
-        <span class="kick">// Open source</span>
-        <h2 class="h2">Kaarrot Dev is built in the open.</h2>
-        <p class="lede">Kaarrot Dev is written in Rust and released under Apache-2.0. Read the code, report a bug or send a pull request.</p>
+        <span class="kick">// Licence and data</span>
+        <h2 class="h2">Kaarrot Dev is open source under <span class="nw">Apache-2.0</span>.</h2>
+        <p class="lede">It is written in Rust. <code>kaarrot start</code> brings up Nginx, PHP and MySQL, and <code>kaarrot link</code> serves a folder at an HTTPS .test domain.</p>
         <div class="row">
-          <a class="btn btn-g m-lift" href="/github/">View Kaarrot Dev on GitHub</a>
-          <span class="cap"><Icon name="star" size={12} /> {LAUNCH.stars} · latest {LAUNCH.version}</span>
+          <a class="btn btn-g m-lift" href="/docs/dev/getting-started/">Read the quick start</a>
         </div>
       </div>
+    </div>
+    <div class="g3 caps">
+      {principles.map((p) => (
+        <div class="capi">
+          <h3 class="h3">{p.title}</h3>
+          <p class="bd" set:html={rich(p.body)} />
+        </div>
+      ))}
     </div>
   </div>
 </section>

@@ -1,5 +1,4 @@
 ---
-import ArrowIcon from "../Icon.astro";
 import ClinicIcon from "./ClinicIcon.astro";
 import RestaurantIcon from "./RestaurantIcon.astro";
 import ShopIcon from "./ShopIcon.astro";
@@ -13,7 +12,7 @@ const icons = [ClinicIcon, RestaurantIcon, ShopIcon, TradesIcon];
   <div class="w">
     <div class="hd">
       <span class="kick">// Who it is for</span>
-      <h2 class="h2">A chatbot for local businesses whose visitors ask the same questions every day.</h2>
+      <h2 class="h2">Example uses: clinics, restaurants, shops and trades.</h2>
     </div>
     <div class="g4">
       {
@@ -25,7 +24,7 @@ const icons = [ClinicIcon, RestaurantIcon, ShopIcon, TradesIcon];
                 <Icon />
               </div>
               <div class="ct">
-                <h3 class="kick" style="font-size:11px">{a.title}</h3>
+                <h3 class="kick">{a.title}</h3>
                 <p class="bd">{a.body}</p>
                 <span class="qchip">{a.question}</span>
               </div>
@@ -34,8 +33,5 @@ const icons = [ClinicIcon, RestaurantIcon, ShopIcon, TradesIcon];
         })
       }
     </div>
-    <p class="bd" style="margin-top:28px">
-      Need the contact page to work too? <a class="tl" href="/form/">Add a form backend for your contact page<ArrowIcon name="arrow" size={14} /></a>
-    </p>
   </div>
 </section>

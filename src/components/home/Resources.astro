@@ -1,0 +1,25 @@
+---
+import { resources } from "./data";
+---
+<section class="sec ln" id="resources">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// For developers</span>
+      <h2 class="h2">Documentation and source for Kaarrot Dev.</h2>
+    </div>
+    <div class="g3 caps">
+      {resources.map((r) => (
+        <a class="capi rlink" href={r.href}>
+          <span class="cap">{r.path}</span>
+          <h3 class="h3">{r.title}</h3>
+          <p class="bd">{r.body}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rlink{display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:inherit;text-decoration:none;transition:border-color .2s}
+  .rlink:hover{border-top-color:#f26b21}
+</style>

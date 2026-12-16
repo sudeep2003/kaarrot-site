@@ -1,0 +1,37 @@
+---
+// The Kaarrot Dev desktop app window mock (Overview screen), shared by /dev and the home page. Sample data.
+import Icon from "../Icon.astro";
+import Mark from "../Mark.astro";
+import LogLines from "./LogLines.astro";
+import { appNav, appStats, appServices, appLog } from "./data";
+---
+<div class="appw">
+  <div class="appi">
+    <div class="appt"><Mark size={18} />Kaarrot Dev<kbd>Ctrl K</kbd></div>
+    <div class="appb">
+      <div class="apps">{appNav.map((item) => <span class={item.active ? "on" : undefined}>{item.label}</span>)}</div>
+      <div class="appm">
+        <div class="row" style="justify-content:space-between">
+          <span style="font-weight:600">Overview</span>
+          <span class="sa"><Icon name="play" size={11} /> Start all</span>
+        </div>
+        <div class="appst">
+          {appStats.map((s) => (
+            <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
+          ))}
+        </div>
+        <div>
+          {appServices.map((svc) => (
+            <div class="svc">
+              <span><span class={svc.running ? "dot m-led" : "dot "} style={`background:${svc.running ? "#4ade80" : "#6e6e6e"}`} aria-hidden="true"></span> {svc.name}</span>
+              <code>{svc.detail}</code>
+            </div>
+          ))}
+        </div>
+        <div class="logl">
+          <LogLines lines={appLog} />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

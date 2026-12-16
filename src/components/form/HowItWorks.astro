@@ -1,19 +1,20 @@
 ---
 import { steps } from "./data";
+import { rich } from "../../lib/rich";
 ---
 <section class="sec ln">
   <div class="w">
     <div class="sp h top">
       <div class="col st">
         <span class="kick">// How it works</span>
-        <h2 class="h2">Add a form backend in three steps. No npm install.</h2>
+        <h2 class="h2">Set up a form in 3 steps, with no package to install.</h2>
         <div class="steps hw-steps">
           {steps.map((step) => (
             <div class="step">
               <i>{step.n}</i>
               <div>
                 <h3 class="h3" style="font-size:19px">{step.title}</h3>
-                <p class="bd">{step.body}</p>
+                <p class="bd" set:html={rich(step.body)} />
               </div>
             </div>
           ))}
@@ -26,18 +27,19 @@ import { steps } from "./data";
             <div class="hw-v hw-code">
               <div>&lt;form action=<em>"https://form.kaarrot.com/submit"</em> method="POST"&gt;</div>
               <div>&nbsp;&nbsp;&lt;input type="hidden" name="access_key"</div>
-              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; value=<em>"</em><span class="hw-key"><span class="hw-typed">kf_8f2a9c1e4b7d</span><span class="hw-caret"></span></span><em>"</em>&gt;</div>
-              <div>&nbsp;&nbsp;&lt;input name=<span class="hw-w">"email"</span>&gt;</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; value=<em>"</em><span class="hw-key"><span class="hw-typed">YOUR_ACCESS_KEY</span><span class="hw-caret"></span></span><em>"</em>&gt;</div>
+              <div>&nbsp;&nbsp;&lt;input type="email" name=<span class="hw-w">"email"</span> required&gt;</div>
+              <div>&nbsp;&nbsp;&lt;input type="checkbox" name="botcheck" hidden&gt;</div>
               <div>&nbsp;&nbsp;&lt;button&gt;<span class="hw-w">Send</span>&lt;/button&gt;</div>
               <div>&lt;/form&gt;</div>
             </div>
             <div class="hw-v hw-form">
               <div class="hw-f"><small>name</small><div>Riya Sen</div></div>
-              <div class="hw-f"><small>email</small><div>riya@studio.in</div></div>
+              <div class="hw-f"><small>email</small><div>riya@example.com</div></div>
               <div class="hw-btn">Send</div>
             </div>
             <div class="hw-v hw-inbox">
-              <div class="hw-ih"><b><span>✉</span>Inbox</b><small>Dashboard</small></div>
+              <div class="hw-ih"><b><span>✉</span>Inbox</b><small>Sample data</small></div>
               <div class="hw-row new"><i>RS</i><div><strong>Riya Sen</strong><p>Hi! Quick question about your pricing…</p></div><time>now</time></div>
               <div class="hw-row old"><i>AM</i><div><strong>Arjun Mehta</strong><p>Can we book a call next week?</p></div><time>2h</time></div>
               <div class="hw-row older"><i>ND</i><div><strong>Neha Das</strong><p>Demo request</p></div><time>1d</time></div>

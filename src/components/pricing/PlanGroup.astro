@@ -18,6 +18,7 @@ const { group } = Astro.props;
       </div>
       <ExploreLink href={group.explore.href} label={group.explore.label} />
     </div>
+    {group.label && <p class="kick" style="margin-bottom:20px">{group.label}</p>}
     <div class="g3">
       {group.plans.map((plan) => <PlanCard plan={plan} />)}
     </div>

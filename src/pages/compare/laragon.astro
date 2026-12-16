@@ -10,7 +10,7 @@ const rows = [
   ["Platform", "Windows 10/11", "Windows"],
   ["Pretty local URLs", ".test domains with trusted HTTPS", "Yes (app.test)"],
   ["PHP version per project", "Yes, pinned per project", "Switch from the menu"],
-  ["Mail catcher", "Built in", "Available"],
+  ["Mail catcher", "Built in, SMTP on port 1025", "Available"],
   ["Interfaces", "Desktop app, CLI and TUI", "Desktop app"],
   ["Shared team config", "kaarrot.toml", "No"],
 ];
@@ -27,18 +27,18 @@ const pick = [
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Kaarrot vs Laragon",
-  description: "A side-by-side look at Kaarrot and Laragon for local PHP development on Windows.",
+  name: "Kaarrot Dev vs Laragon",
+  description: "A side-by-side look at Kaarrot Dev and Laragon for local PHP development on Windows.",
 };
 ---
-<BaseLayout title="Kaarrot vs Laragon: a free Laragon alternative" description="Laragon needs a paid licence for commercial use since version 7. Compare it with Kaarrot, a free, open-source PHP environment for Windows." active="none" schema={schema}>
+<BaseLayout title="Kaarrot Dev vs Laragon: a free Laragon alternative" description="Laragon needs a paid licence for commercial use since version 7. Compare it with Kaarrot Dev, a free, open-source PHP environment for Windows." active="none" schema={schema}>
   <main id="main">
     <section class="sec" style="padding-bottom:56px">
       <div class="w">
         <div class="hd c" style="margin:0 auto;max-width:860px">
           <span class="kick">// Compare</span>
-          <h1 class="h1 home">Kaarrot vs Laragon</h1>
-          <p class="lede" style="max-width:660px">Laragon has been a favourite for PHP on Windows for years. From version 7 it needs a licence for commercial work. Kaarrot covers the same daily jobs and stays free and open source.</p>
+          <h1 class="h1 home">Kaarrot Dev vs Laragon</h1>
+          <p class="lede" style="max-width:660px">Laragon has been a favourite for PHP on Windows for years. From version 7 it needs a licence for commercial work. Kaarrot Dev covers the same daily jobs and stays free and open source.</p>
           <div class="row jc">
             <a class="btn btn-s m-lift" href="/dev/">Get Kaarrot Dev</a>
             <a class="btn btn-g m-lift" href="/blog/laragon-is-no-longer-free/">Read: what changed in Laragon 7</a>
@@ -54,11 +54,11 @@ const schema = {
         </div>
         <div class="tw">
           <table class="cmp">
-            <caption class="vh">Kaarrot compared with Laragon 7 and later</caption>
+            <caption class="vh">Kaarrot Dev compared with Laragon 7 and later</caption>
             <thead>
               <tr>
                 <th scope="col"><span class="vh">Feature</span></th>
-                <th scope="col" class="kc"><span class="row" style="gap:8px"><Mark size={20} />Kaarrot</span></th>
+                <th scope="col" class="kc"><span class="row" style="gap:8px"><Mark size={20} />Kaarrot Dev</span></th>
                 <th scope="col">Laragon 7+</th>
               </tr>
             </thead>
@@ -91,7 +91,7 @@ const schema = {
             <ul>{stay.map((s) => <li><Icon name="check" size={16} /><span>{s}</span></li>)}</ul>
           </div>
           <div class="card vsc hot">
-            <span class="dn">// Pick Kaarrot if</span>
+            <span class="dn">// Pick Kaarrot Dev if</span>
             <h2 class="h3b">You want it free and scriptable</h2>
             <ul>{pick.map((s) => <li><Icon name="check" size={16} /><span>{s}</span></li>)}</ul>
           </div>

@@ -1,25 +1,21 @@
 ---
-import Confirm from "../Confirm.astro";
-import LogLines from "./LogLines.astro";
 import PhpSwitch from "../art/PhpSwitch.astro";
 import ServicesArt from "./ServicesArt.astro";
 import ScaffoldArt from "./ScaffoldArt.astro";
 import TomlArt from "./TomlArt.astro";
-import DeployArt from "./DeployArt.astro";
-import { tuiLog } from "./data";
 ---
 <section class="sec ln">
   <div class="w">
     <div class="hd">
-      <span class="kick">// Everything bundled</span>
-      <h2 class="h2">Everything a PHP project needs on Windows.</h2>
-      <p class="lede">No installers to chain, no config files to hunt down. Kaarrot ships the whole stack and manages it from one window, the CLI or the TUI.</p>
+      <span class="kick">// What it runs</span>
+      <h2 class="h2">Nginx, PHP and MySQL are installed by default.</h2>
+      <p class="lede">MariaDB, PostgreSQL, MongoDB and Redis install from the Services screen the first time you start them. Every service runs as a background process under your Windows user and stops when you quit Kaarrot Dev from the tray.</p>
     </div>
     <div class="g12">
       <div class="card cb s8">
         <div class="ct">
-          <h3 class="h3 h3b">PHP version switching</h3>
-          <p class="bd">PHP 7.4 through 8.4, pinned per project. Extensions and Xdebug toggled from the app or the CLI.</p>
+          <h3 class="h3 h3b">Composer and Xdebug</h3>
+          <p class="bd">Composer is bundled and follows the active PHP version. Xdebug uses port <code>9003</code> and is off by default; <code>kaarrot php ext enable xdebug</code> turns it on.</p>
         </div>
         <div class="ba">
           <PhpSwitch />
@@ -31,52 +27,44 @@ import { tuiLog } from "./data";
           <ServicesArt />
         </div>
         <div class="ct">
-          <h3 class="h3">Local server, databases and mail</h3>
-          <p class="bd">Nginx with trusted SSL, MySQL, MariaDB, PostgreSQL, MongoDB, Redis and a mail catcher.</p>
+          <h3 class="h3">HTTPS, databases and mail</h3>
+          <p class="bd">Each project gets a certificate signed by a local CA, so Chrome and Edge show a padlock. Firefox shows it after one restart, because Kaarrot Dev sets <code>security.enterprise_roots.enabled</code>. Databases accept root on <code>127.0.0.1</code> with an empty password. Outgoing mail is caught by a local SMTP server on port <code>1025</code>.</p>
         </div>
       </div>
 
-      <div class="card ca cs s3">
+      <div class="card ca cs s4">
         <div class="az s">
           <ScaffoldArt />
         </div>
         <div class="ct">
-          <h3 class="h3">Laravel and WordPress scaffolding</h3>
-          <p class="bd">New project, database, .env and local domain in one step.</p>
+          <h3 class="h3">Project detection</h3>
+          <p class="bd">Link a folder and Kaarrot Dev detects Laravel, Symfony, WordPress or plain PHP and sets the document root. The folder <code>my-shop</code> is served at <code>https://my-shop.test</code>.</p>
         </div>
       </div>
 
-      <div class="card ca s3">
+      <div class="card ca s4">
         <div class="az s" style="align-items:center">
           <div class="code" style="align-self:stretch">
-            <div class="codec" style="font-size:11.5px;padding:14px 16px;line-height:1.7;white-space:normal">
-              <LogLines lines={tuiLog} />
+            <div class="codec" style="font-size:12px;padding:14px 16px;line-height:1.7;white-space:normal;overflow-wrap:anywhere">
+              <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">mysqldump</span></div>
+              <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">pg_dump</span></div>
+              <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">mongodump</span></div>
             </div>
           </div>
         </div>
         <div class="ct">
-          <h3 class="h3">TUI inspector</h3>
-          <p class="bd">Tail logs, watch SQL queries with timings, list routes and follow queue jobs.</p>
+          <h3 class="h3">Database backups</h3>
+          <p class="bd">Back up MySQL, PostgreSQL and MongoDB with <code>mysqldump</code>, <code>pg_dump</code> and <code>mongodump</code>. Backups are written to <code>%USERPROFILE%\Kaarrot\backups\</code>.</p>
         </div>
       </div>
 
-      <div class="card ca cs s3">
+      <div class="card ca cs s4">
         <div class="az s">
           <TomlArt />
         </div>
         <div class="ct">
-          <h3 class="h3">kaarrot.toml team config</h3>
-          <p class="bd">Commit one file. Every teammate gets the same PHP, services and domains with kaarrot up.</p>
-        </div>
-      </div>
-
-      <div class="card ca cs s3">
-        <div class="az s">
-          <DeployArt />
-        </div>
-        <div class="ct">
-          <h3 class="h3">Kaarrot Deploy</h3>
-          <p class="bd">Bring your own VPS. Zero-downtime releases, rollbacks and env sync over SSH.<Confirm block>[Confirm: shipped or planned]</Confirm></p>
+          <h3 class="h3"><code>kaarrot.toml</code> team config</h3>
+          <p class="bd">Commit <code>kaarrot.toml</code> to the repository. A teammate runs <code>kaarrot up</code> and gets the same PHP version, services and domains.</p>
         </div>
       </div>
     </div>

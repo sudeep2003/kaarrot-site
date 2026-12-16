@@ -1,6 +1,4 @@
 ---
-import Confirm from "../Confirm.astro";
-import Icon from "../Icon.astro";
 import IntegrationsWideArt from "./IntegrationsWideArt.astro";
 import IntegrationsTallArt from "./IntegrationsTallArt.astro";
 import { destinations } from "./data";
@@ -9,8 +7,8 @@ import { destinations } from "./data";
   <div class="w">
     <div class="hd">
       <span class="kick">// Integrations</span>
-      <h2 class="h2">Route form submissions anywhere.</h2>
-      <p class="lede">Email is just the start. Forward every response to the tools you already use, natively, by webhook, or through Zapier.</p>
+      <h2 class="h2">Send submissions to email, webhooks and Slack.</h2>
+      <p class="lede">Email delivery is built in on every plan. Webhooks and Slack are built in on Pro. Google Sheets and Notion connect through Zapier.</p>
     </div>
     <div class="hide-m ctr">
       <IntegrationsWideArt />
@@ -18,7 +16,7 @@ import { destinations } from "./data";
     <div class="only-m ctr">
       <IntegrationsTallArt />
     </div>
-    <div class="g6">
+    <div class="gd">
       {destinations.map((d) => (
         <div class="dest">
           <b>{d.name}</b>
@@ -26,14 +24,5 @@ import { destinations } from "./data";
         </div>
       ))}
     </div>
-    <p class="cap" style="margin-top:24px">
-      <Confirm>[Confirm: Webhooks and Slack are Pro-only, as the pricing page lists them]</Confirm>
-    </p>
-    <p class="bd" style="margin-top:24px">
-      Questions arriving along with the submissions? <a class="tl" href="/chat/">
-        Answer visitor questions with Kaarrot Chat
-        <Icon name="arrow" size={14} />
-      </a>
-    </p>
   </div>
 </section>

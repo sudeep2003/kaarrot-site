@@ -1,6 +1,5 @@
-import { SHOW_CONFIRM } from "../../launch";
 import type { FaqItem } from "../types";
-import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS } from "../pricing/data";
+import { FORM_FREE_FORMS, FORM_FREE_SUBMISSIONS, formFigures as f } from "../pricing/data";
 // Content for the Kaarrot Form page (/form/). Copy is verbatim from the v2 design.
 
 /** Tools shown in the "Works with" marquee. */
@@ -29,17 +28,17 @@ export const steps: Step[] = [
   {
     n: "01",
     title: "Create your access key",
-    body: "Sign up with your email and grab a free access key. No credit card, no dashboard to learn.",
+    body: "Sign up with your email, verify it and copy your access key. The free plan needs no credit card.",
   },
   {
     n: "02",
     title: "Paste it into your form",
-    body: "Point the form at our endpoint and drop in your key. Six lines and you have a working backend.",
+    body: "Set the form's action to `https://form.kaarrot.com/submit` and add the key as a hidden `access_key` field. The full snippet is 7 lines of HTML.",
   },
   {
     n: "03",
     title: "Receive submissions",
-    body: "Every submission lands in your inbox instantly and stays searchable in your dashboard.",
+    body: "The first submission arrives in your inbox and appears in your dashboard.",
   },
 ];
 
@@ -69,9 +68,7 @@ export const destinations: Destination[] = [
   { name: "Email", how: "BUILT-IN" },
   { name: "Webhooks", how: "BUILT-IN · PRO" },
   { name: "Slack", how: "BUILT-IN · PRO" },
-  { name: "Zapier", how: SHOW_CONFIRM ? "[CONFIRM: 5,000+ APPS]" : "ZAPIER APP" },
-  { name: "Google Sheets", how: "VIA ZAPIER" },
-  { name: "Notion", how: "VIA ZAPIER" },
+  { name: "Zapier", how: "FOR SHEETS AND NOTION" },
 ];
 
 export const faqs: FaqItem[] = [
@@ -80,20 +77,23 @@ export const faqs: FaqItem[] = [
     a: "No. Kaarrot Form is the backend, so the form can live on any static site.",
   },
   {
-    q: "Is there a free form backend plan?",
+    q: "Is Kaarrot Form free?",
     a: `Yes. The free plan never expires and includes ${FORM_FREE_SUBMISSIONS} submissions a month and ${FORM_FREE_FORMS} forms.`,
   },
   {
     q: "Does it work with Astro, React or Webflow?",
-    a: "Yes. Anything that can render an HTML form works: plain HTML, React, Vue, Svelte, Astro, Framer or Webflow.",
+    a: "Yes. Any page that renders an HTML form works: plain HTML, React, Vue, Svelte, Astro, Next.js, Framer or Webflow.",
   },
   {
     q: "How does Kaarrot Form stop spam?",
-    a: "A honeypot field and free hCaptcha block most bots before a submission is stored.",
+    a: "With a hidden honeypot field named `botcheck` and hCaptcha. Both are part of the free plan.",
   },
   {
     q: "Where do form submissions go?",
-    a: "To your inbox, and they stay searchable in your dashboard.",
-    confirm: "[Confirm: webhooks and Slack are Pro-only.]",
+    a: "To you by email and to your dashboard, where they stay searchable. Pro also sends each submission to a webhook or to Slack.",
+  },
+  {
+    q: "What do the paid plans cost?",
+    a: `Pro is ${f.proPrice} a month for ${f.proSubmissions} submissions a month, unlimited forms, webhooks, Slack and CSV export. Agency is ${f.agencyPrice} a month with unlimited submissions. Billing is monthly in USD, you can cancel anytime, and upgrades are prorated.`,
   },
 ];

@@ -2,20 +2,21 @@
 import DevCard from "../art/DevCard.astro";
 import FormCard from "../art/FormCard.astro";
 import ChatCard from "../art/ChatCard.astro";
+import { formFigures as f } from "./data";
 ---
 <section class="sec" style="padding-bottom:56px">
   <div class="w">
     <div class="hd c m-in" style="margin:0">
       <span class="kick">// Pricing</span>
-      <h1 class="h1 home" style="max-width:900px">Simple pricing for every Kaarrot tool.</h1>
+      <h1 class="h1" style="max-width:900px">Prices and limits for every Kaarrot product.</h1>
       <p class="lede" style="max-width:640px">
-        Dev is free. Form starts free. Chat has a fixed number of answers and a hard cap, so there is never a surprise bill.
+        Kaarrot Dev is free under <span class="nw">Apache-2.0</span>. Kaarrot Form costs {f.freePrice} a month for {f.freeSubmissions} submissions, {f.proPrice} for {f.proSubmissions} and {f.agencyPrice} for unlimited. Kaarrot Chat plans stop at a monthly answer cap, and the Kaarrot Chat prices below are examples.
       </p>
     </div>
     <div class="trio">
-      <DevCard id="k54" label="Kaarrot Dev" maxWidth={200} />
-      <FormCard id="k55" label="Kaarrot Form" maxWidth={200} />
-      <ChatCard id="k56" label="Kaarrot Chat" maxWidth={200} />
+      <a href="#dev"><DevCard id="k54" label="Kaarrot Dev" maxWidth={200} /><span><b>Kaarrot Dev</b>Free</span></a>
+      <a href="#form"><FormCard id="k55" label="Kaarrot Form" maxWidth={200} /><span><b>Kaarrot Form</b>from {f.freePrice}</span></a>
+      <a href="#chat"><ChatCard id="k56" label="Kaarrot Chat" maxWidth={200} /><span><b>Kaarrot Chat</b>example prices</span></a>
     </div>
   </div>
 </section>

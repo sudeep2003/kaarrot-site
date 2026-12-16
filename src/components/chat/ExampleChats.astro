@@ -1,14 +1,14 @@
 ---
 import Mark from "../Mark.astro";
-import HandoverIllustration from "./HandoverIllustration.astro";
 import { exampleChats } from "./data";
 ---
 <section class="sec deep">
   <div class="w">
     <div class="hd" style="margin-bottom:28px">
       <span class="kick">// Example chats</span>
+      <h2 class="h2">One answer with its source, and one question it declines.</h2>
     </div>
-    <div class="g3" style="align-items:center">
+    <div class="g2 ec">
       {
         exampleChats.map((chat) => (
           <div class="chatp">
@@ -36,10 +36,14 @@ import { exampleChats } from "./data";
           </div>
         ))
       }
-      <div class="ctr pl">
-        <HandoverIllustration />
-      </div>
     </div>
-    <p class="cap" style="margin-top:24px">Example chat with demo data. Noordzee Skin Clinic is a fictional clinic.</p>
+    <p class="cap" style="margin-top:24px">Example chats with demo data for a fictional clinic.</p>
   </div>
 </section>
+
+<style>
+  .ec{gap:24px;align-items:stretch}
+  .ec .chatp{display:flex;flex-direction:column}
+  .ec .chatb{flex:1 1 auto}
+  @media (max-width:720px){.ec{grid-template-columns:minmax(0,1fr)}}
+</style>

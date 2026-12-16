@@ -7,20 +7,19 @@ import PhpRack from "../art/PhpRack.astro";
     <div class="sp h">
       <div class="col st">
         <span class="kick">// Versions</span>
-        <h2 class="h2">Switch PHP like switching tabs.</h2>
-        <p class="lede">Each project pins its own version in kaarrot.toml. Your legacy 8.1 client work and your 8.4 side project run at the same time, on the same machine, without containers.</p>
+        <h2 class="h2">One PHP version per project, 7.4 through 8.4.</h2>
+        <p class="lede">Run <code>kaarrot php use 8.1 --project</code> in a project folder and that project runs PHP 8.1. Every other project keeps the global version. Both run at the same time.</p>
         <div class="code">
           <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>KAARROT PHP</b></div>
           <div class="codec">
-            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php use 8.3</span></div>
-            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> shop.test now runs PHP 8.3.11</div>
-            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">php -v</span></div>
-            <div>PHP 8.3.11 (cli), managed by kaarrot</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php use 8.4</span></div>
+            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> global PHP is now 8.4</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php use 8.1 --project</span></div>
+            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> my-shop.test now runs PHP 8.1</div>
             <div>&nbsp;</div>
-            <div><span style="color:#f2f2f2">8.4.1</span> &nbsp; installed</div>
-            <div><span style="color:#f2f2f2">8.3.11</span> &nbsp;<span style="color:#4ade80">active · default</span> · 12 projects</div>
-            <div><span style="color:#f2f2f2">8.2.23</span> &nbsp;installed · 3 projects</div>
-            <div><span style="color:#f2f2f2">8.1.29</span> &nbsp;available · 84 MB</div>
+            <div><span style="color:#f2f2f2">8.4</span> &nbsp; <span style="color:#4ade80">global default</span></div>
+            <div><span style="color:#f2f2f2">8.1</span> &nbsp; pinned · my-shop.test</div>
+            <div><span style="color:#f2f2f2">7.4</span> &nbsp; installed</div>
           </div>
         </div>
       </div>

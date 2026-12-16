@@ -13,7 +13,9 @@ export const worksWith: string[] = [
   "Redis",
   "Xdebug",
   "Node.js",
-  "Trusted SSL",
+  "Symfony",
+  "Composer",
+  "HTTPS on .test",
 ];
 
 export const appNav: { label: string; active?: boolean }[] = [
@@ -23,24 +25,24 @@ export const appNav: { label: string; active?: boolean }[] = [
   { label: "PHP" },
   { label: "Node.js" },
   { label: "Database" },
-  { label: "SSL" },
-  { label: "Mail · 3" },
+  { label: "HTTPS" },
+  { label: "Mail · 14" },
   { label: "Logs" },
 ];
 
 export const appStats: { value: string; label: string }[] = [
-  { value: "5 / 7", label: "services running" },
-  { value: "12", label: "projects · 8 ssl" },
-  { value: "8.3.11", label: "PHP · node 22.6" },
+  { value: "4 / 5", label: "services running" },
+  { value: "12", label: "projects · 12 https" },
+  { value: "8.4", label: "global PHP version" },
   { value: "14", label: "emails caught" },
 ];
 
 export const appServices: { name: string; detail: string; running: boolean }[] = [
-  { name: "nginx", detail: ":80 · 1.27", running: true },
-  { name: "PHP-FPM", detail: "8.3.11", running: true },
-  { name: "MySQL", detail: ":3306 · 8.4", running: true },
-  { name: "Redis", detail: ":6379 · 7.4", running: true },
-  { name: "Meilisearch", detail: "stopped", running: false },
+  { name: "nginx", detail: ":80", running: true },
+  { name: "PHP-FPM", detail: "8.4", running: true },
+  { name: "MySQL", detail: ":3306", running: true },
+  { name: "Redis", detail: ":6379", running: true },
+  { name: "PostgreSQL", detail: "stopped", running: false },
 ];
 
 export interface LogLine {
@@ -55,72 +57,72 @@ const green = "#4ade80";
 
 export const appLog: LogLine[] = [
   { time: "14:02:11", source: "nginx", color: orange, message: "GET /products 200 · 12 ms" },
-  { time: "14:01:56", source: "ssl", color: orange, message: "issued trusted cert for shop.test" },
-  { time: "14:01:55", source: "kaarrot", color: green, message: "all services up in 1.8 s" },
-];
-
-export const tuiLog: LogLine[] = [
-  { time: "14:02:11", source: "nginx", color: orange, message: "GET /products 200 · 12 ms" },
-  { time: "14:01:56", source: "ssl", color: orange, message: "issued trusted cert" },
-  { time: "14:01:55", source: "kaarrot", color: green, message: "all services up in 1.8 s" },
+  { time: "14:01:56", source: "https", color: orange, message: "issued trusted cert for shop.test" },
+  { time: "14:01:55", source: "kaarrot", color: green, message: "all services up" },
 ];
 
 export const downloadUrl = "https://kaarrot.com/dev/download";
 
-export const downloads: { kicker: string; title: string; body: string; art: "gui" | "cli" | "tui" }[] = [
+export const downloads: { kicker: string; title: string; body: string; art: "gui" | "cli" | "tui"; doc?: { href: string; label: string } }[] = [
   {
     kicker: "DESKTOP GUI",
-    title: "Kaarrot",
-    body: "Services, projects, PHP versions, databases and mail in one window.",
+    title: "Kaarrot Dev desktop app",
+    body: "The desktop app shows services, projects, PHP versions, databases and mail in one window.",
     art: "gui",
+    doc: { href: "/docs/dev/getting-started/", label: "Read the quick start" },
   },
   {
     kicker: "TERMINAL",
-    title: "Kaarrot CLI",
-    body: "Scaffold, switch PHP, start services and run kaarrot.toml from scripts and CI.",
+    title: "Kaarrot Dev CLI",
+    body: "Start services, link a folder, switch PHP versions and apply `kaarrot.toml`: `kaarrot start`, `kaarrot link`, `kaarrot php use`, `kaarrot up`.",
     art: "cli",
+    doc: { href: "/docs/dev/php-versions/", label: "Read the PHP versions guide" },
   },
   {
     kicker: "TERMINAL INSPECTOR",
-    title: "Kaarrot TUI",
-    body: "Logs, SQL queries, routes and queue jobs, live, without leaving the terminal.",
+    title: "Kaarrot Dev TUI",
+    body: "The TUI tails logs, shows SQL queries with timings, lists routes and follows queue jobs.",
     art: "tui",
   },
 ];
 
-export const importedItems: string[] = ["12 projects", "virtual hosts and SSL", "PHP versions", "databases"];
+export const importedItems: string[] = ["projects", "virtual hosts", "PHP versions", "databases"];
 
-export const compareRows: { feature: string; kaarrot: string; laragon: string; herdPro: string }[] = [
-  { feature: "Price", kaarrot: "Free", laragon: "Paid licence", herdPro: "Paid subscription" },
-  { feature: "Open source", kaarrot: "Apache-2.0", laragon: "No", herdPro: "No" },
-  { feature: "Databases and mail included", kaarrot: "Yes", laragon: "Partial", herdPro: "Pro only" },
-  { feature: "CLI / TUI", kaarrot: "CLI + TUI", laragon: "None", herdPro: "CLI" },
-  { feature: "Team config", kaarrot: "kaarrot.toml", laragon: "None", herdPro: "None" },
+export const compareRows: { feature: string; kaarrot: string; laragon: string }[] = [
+  { feature: "Price", kaarrot: "Free for everyone", laragon: "Free for non-commercial use without a licence; paid licence for commercial work" },
+  { feature: "Licence", kaarrot: "Open source, Apache-2.0", laragon: "Proprietary licence from version 7" },
+  { feature: "Mail catcher", kaarrot: "Built in, SMTP on port `1025`", laragon: "Available" },
+  { feature: "Interfaces", kaarrot: "Desktop app, CLI and TUI", laragon: "Desktop app" },
+  { feature: "Shared team config", kaarrot: "`kaarrot.toml`", laragon: "No" },
 ];
 
 export const faqs: FaqItem[] = [
   {
     q: "Is Kaarrot Dev free?",
-    a: "Yes. It is open source under Apache-2.0, with no account, no telemetry and no licence key.",
+    a: "Yes. It is open source under Apache-2.0. It needs no account or licence key and sends no telemetry.",
   },
   {
     q: "Does Kaarrot Dev work on macOS or Linux?",
-    a: "No. It runs on Windows 10 and 11, 64-bit.",
+    a: "No. It runs on Windows 10 (version 1903 or later) or 11, 64-bit only.",
   },
   {
-    q: "Can I move from Laragon to Kaarrot?",
-    a: "Yes. One click imports your projects, virtual hosts, PHP versions and databases, and Laragon stays untouched until you remove it.",
+    q: "Can I move from Laragon to Kaarrot Dev?",
+    a: "Yes. The command `kaarrot import laragon` imports your projects, virtual hosts, PHP versions and databases, and Laragon stays untouched until you remove it.",
   },
   {
     q: "Which PHP versions does it support?",
-    a: "PHP 7.4 through 8.4. Each project pins its own version in kaarrot.toml.",
+    a: "PHP 7.4 through 8.4, installed side by side, each with its own `php.ini` and extensions. Set the global version with `kaarrot php use 8.4` and pin one project with `kaarrot php use 8.1 --project`. The project pin wins.",
   },
   {
-    // Open question from the design board: answer still to be written.
-    q: "Does it need Docker or WSL?",
-    a: '[Confirm: the copy only says projects run "without containers".]',
+    q: "Does it use containers?",
+    a: "No. Kaarrot Dev runs PHP, Nginx and databases as native Windows processes.",
+  },
+  {
+    q: "Does the installer need admin rights?",
+    a: "No. Kaarrot Dev installs per user to `%LOCALAPPDATA%\\Kaarrot\\`. On first launch, Windows asks you to trust the local root certificate and to allow ports `80` and `443` through the firewall.",
+  },
+  {
+    q: "Does it edit my Windows hosts file?",
+    a: "No. The .test domains resolve through a local DNS responder. Each project gets a certificate signed by a local CA stored under Current User, Trusted Root, and removing Kaarrot Dev removes that root certificate.",
   },
 ];
-
-/** FAQ entries with a real answer (placeholders are left out of structured data). */
-export const answeredFaqs = faqs.filter((f) => !f.a.startsWith("[Confirm"));

@@ -1,6 +1,5 @@
-/** One FAQ entry. `confirm` is an open design note shown only when SHOW_CONFIRM is on. */
+/** One FAQ entry. */
 export interface FaqItem {
   q: string;
   a: string;
-  confirm?: string;
 }

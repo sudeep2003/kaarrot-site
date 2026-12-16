@@ -5,7 +5,7 @@ import type { FaqItem } from "../types";
 export const marqueeQuestions: string[] = [
   "Are you open on Saturday?",
   "Do you have vegetarian dishes?",
-  "Do you ship to Belgium?",
+  "Do you ship abroad?",
   "Do you work in my area?",
   "Do I need a referral?",
   "Can I book a table for six?",
@@ -18,24 +18,24 @@ export interface ExampleChat {
   question: string;
   answer: string;
   badge: { label: string; on: boolean };
-  /** "source" renders a source chip, "person" a talk-to-a-person button. */
-  footer: { kind: "source" | "person"; label: string };
+  /** "source" renders a source chip, "contact" a button to the contact page. */
+  footer: { kind: "source" | "contact"; label: string };
 }
 
 export const exampleChats: ExampleChat[] = [
   {
     time: "10:24",
     question: "Are you open on Saturday?",
-    answer: "Yes. The Utrecht Centrum location is open on Saturday from 09:00 to 13:00.",
+    answer: "Yes. The clinic is open on Saturday from 09:00 to 13:00.",
     badge: { label: "Source found", on: true },
-    footer: { kind: "source", label: "Source /en/locations/utrecht/" },
+    footer: { kind: "source", label: "Source /opening-hours/" },
   },
   {
     time: "10:32",
     question: "Can you diagnose this mole from a photo?",
-    answer: "I can't answer that from the clinic's website. You can book a mole check or speak to the team.",
+    answer: "I can't answer that from the clinic's website. Please use the clinic's contact page.",
     badge: { label: "Refused", on: false },
-    footer: { kind: "person", label: "Talk to a person" },
+    footer: { kind: "contact", label: "Go to the contact page" },
   },
 ];
 
@@ -48,14 +48,14 @@ export interface Step {
 /** "How it works" captions; each step's highlight is delayed by 3s. */
 export const steps: Step[] = [
   {
-    label: "01 · YOUR WEBSITE",
-    title: "It starts with your website",
-    body: "Kaarrot Chat reads your whole site and reads it again on a schedule.",
+    label: "01 · YOUR CONTENT",
+    title: "It reads your website",
+    body: "Kaarrot Chat reads your website pages and FAQ, plus the PDF, DOCX or XLSX files you add. It re-reads your website on a schedule.",
   },
   {
     label: "02 · THE CHAT",
-    title: "A chat on every page",
-    body: "One script tag puts the chat on your site, in your colours, with your greeting.",
+    title: "One script tag",
+    body: "One script tag adds the chat to your site, in your colours and with your greeting.",
   },
   {
     label: "03 · THE SOURCE",
@@ -63,20 +63,9 @@ export const steps: Step[] = [
     body: "Under each answer is the page it came from, so the visitor can check it.",
   },
   {
-    label: "04 · AN HONEST NO",
-    title: "No guess, then your team",
-    body: "When no source has the answer, it says so and points the visitor to your contact page; plans with the shared inbox also offer a person.",
-  },
-];
-
-export const insideCards: { title: string; body: string }[] = [
-  {
-    title: "Multilingual",
-    body: "Visitors write in their own language and get the answer in that language.",
-  },
-  {
-    title: "Shared inbox",
-    body: "Website chat, WhatsApp and Instagram handovers in one place.",
+    label: "04 · NO SOURCE",
+    title: "When no source has the answer",
+    body: "Kaarrot Chat says so and points the visitor to your contact page.",
   },
 ];
 
@@ -90,22 +79,22 @@ export interface Audience {
 export const audiences: Audience[] = [
   {
     title: "Clinics",
-    body: "Answers about opening hours, referrals and prices. Never a diagnosis.",
+    body: "Answers questions about opening hours, referrals and prices, and declines to diagnose.",
     question: "Are you open on Saturday?",
   },
   {
     title: "Restaurants",
-    body: "Questions about the menu and bookings, answered from your own pages.",
+    body: "Answers menu and booking questions from your own pages.",
     question: "Do you have vegetarian dishes?",
   },
   {
     title: "Shops",
-    body: "Delivery, returns and product questions, answered from your shop’s pages.",
-    question: "Do you ship to Belgium?",
+    body: "Answers delivery, returns and product questions from your shop’s pages.",
+    question: "Do you ship abroad?",
   },
   {
     title: "Trades",
-    body: "Service and area questions answered while you are on the job.",
+    body: "Answers service and area questions from your pages while you are on a job.",
     question: "Do you work in my area?",
   },
 ];
@@ -116,9 +105,9 @@ export const faqs: FaqItem[] = [
     a: "Only your own content: website pages, your FAQ, and PDF, DOCX or XLSX files you add.",
   },
   {
-    q: "Does the chatbot make up answers?",
+    q: "How does Kaarrot Chat avoid made-up answers?",
     a:
-      "No. When no source holds the answer, it says so and points the visitor to your contact page; plans with the shared inbox also offer a person.",
+      "It is restricted to your content and shows the source page under each answer. When no source holds the answer, it says so.",
   },
   {
     q: "Can visitors chat in their own language?",
@@ -127,12 +116,12 @@ export const faqs: FaqItem[] = [
   {
     q: "How do I add the chatbot to my website?",
     a:
-      "One script tag puts the chat on every page, in your colours and with your greeting. It is on request; we set it up with you.",
+      "One script tag adds the chat to your site, in your colours and with your greeting. Kaarrot Chat is available by request and is set up with you.",
   },
   {
     q: "What happens when the monthly answers run out?",
     a:
-      "The chatbot stops answering and points visitors to your team until the next month or a plan change. You never pay for extra answers.",
+      "The chatbot stops answering and points the visitor to your contact page until the next month or a plan change. You never pay for extra answers.",
   },
   {
     q: "Is there a free trial?",
@@ -148,9 +137,9 @@ export interface LanguageChat {
   answer: string;
 }
 
-/** Same demo question asked three ways (Multilingual.astro). Demo data. */
+/** Same demo question in three demo chats (Multilingual.astro). Demo data. */
 export const languageChats: LanguageChat[] = [
-  { name: "Español", lang: "es", question: "¿Abren el sábado?", answer: "Sí. Utrecht Centrum abre el sábado de 09:00 a 13:00." },
+  { name: "Español", lang: "es", question: "¿Abren el sábado?", answer: "Sí. La clínica abre el sábado de 09:00 a 13:00." },
   { name: "العربية", lang: "ar", rtl: true, question: "هل العيادة مفتوحة يوم السبت؟", answer: "نعم، العيادة مفتوحة يوم السبت من 09:00 إلى 13:00." },
   { name: "हिन्दी", lang: "hi", question: "क्या क्लिनिक शनिवार को खुला रहता है?", answer: "जी हाँ, क्लिनिक शनिवार को 09:00 से 13:00 तक खुला है।" },
 ];

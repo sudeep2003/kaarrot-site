@@ -10,7 +10,7 @@ const { plan } = Astro.props;
 <div class:list={["card plan", { hot: plan.hot }]}>
   {plan.note && <span class="pnote">{plan.note}</span>}
   <h3 class="h3">{plan.name}</h3>
-  <p class="pdesc">{plan.description}</p>
+  <p class="pdesc">{plan.pageDescription ?? plan.description}</p>
   <div class="price">
     {plan.regularPrice && <s class="preg">{plan.regularPrice}</s>}
     <b>{plan.price}</b>
@@ -30,5 +30,6 @@ const { plan } = Astro.props;
       </li>
     ))}
   </ul>
+  {plan.pageNote && <p class="pfoot">{plan.pageNote}</p>}
   <a class={`btn ${plan.hot ? "btn-s" : "btn-g"} m-lift`} href={plan.cta.href}>{plan.cta.label}</a>
 </div>

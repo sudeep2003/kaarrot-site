@@ -1,9 +1,10 @@
 ---
-import FormCard from "../art/FormCard.astro";
+import { formSnippet } from "./data";
 import EncryptedArt from "./EncryptedArt.astro";
 import SpamArt from "./SpamArt.astro";
 import EverywhereArt from "./EverywhereArt.astro";
 import DesignArt from "./DesignArt.astro";
+import { rich } from "../../lib/rich";
 import GdprArt from "./GdprArt.astro";
 import RedirectArt from "./RedirectArt.astro";
 
@@ -11,40 +12,38 @@ interface Feature {
   Art: typeof EncryptedArt;
   title: string;
   body: string;
-  pro?: boolean;
 }
 
 const features: Feature[] = [
   {
     Art: EncryptedArt,
     title: "Encrypted in transit",
-    body: "Every submission travels over HTTPS from the form to your inbox.",
+    body: "Every submission is sent over HTTPS from the form to Kaarrot Form.",
   },
   {
     Art: SpamArt,
     title: "Spam protection",
-    body: "A honeypot and free hCaptcha block the bots before they reach you.",
+    body: "A hidden honeypot field named `botcheck` and hCaptcha filter bot submissions. Spam protection is part of the free plan.",
   },
   {
     Art: EverywhereArt,
-    title: "Works everywhere",
-    body: "HTML, React, Vue, Svelte, Astro, Framer, Webflow. If it can render a form, it works.",
+    title: "Framework support",
+    body: "Plain HTML, React, Vue, Svelte, Astro, Next.js, Framer and Webflow. Any page that renders a form and sends a POST request works.",
   },
   {
     Art: DesignArt,
-    title: "Design without limits",
-    body: "It’s an API, not a widget. Style every field exactly how you want.",
+    title: "No embedded widget",
+    body: "Kaarrot Form is an endpoint. The form stays in your own HTML and CSS.",
   },
   {
     Art: GdprArt,
-    title: "GDPR friendly",
-    body: "Only what’s submitted, stored briefly, auto-deleted on schedule and never sold.",
+    title: "Searchable dashboard",
+    body: "Every submission is stored in your dashboard, where you can search it. Pro adds CSV export.",
   },
   {
     Art: RedirectArt,
     title: "Custom redirects",
     body: "Send people to your own thank-you page after they submit.",
-    pro: true,
   },
 ];
 ---
@@ -52,28 +51,33 @@ const features: Feature[] = [
   <div class="w">
     <div class="hd">
       <span class="kick">// Why Kaarrot Form</span>
-      <h2 class="h2">A whole form backend you never have to build.</h2>
+      <h2 class="h2">Storage, email delivery and spam filtering are built in.</h2>
     </div>
     <div class="bf">
       <div class="card ca big">
         <div class="az">
-          <FormCard id="k44" label="A form submission travelling to an inbox with no server in between" maxWidth={420} />
+          <div class="code">
+            <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>HTML</b></div>
+            <div class="codec snip">
+              {formSnippet.map((line) => (
+                <div>{line.map((tok) => (typeof tok === "string" ? <Fragment>{tok}</Fragment> : <span style={`color:${tok.color}`}>{tok.text}</span>))}</div>
+              ))}
+            </div>
+          </div>
         </div>
         <div class="ct">
           <h3 class="h3 h3b">No backend code</h3>
-          <p class="bd">Forget servers, PHP and databases. Kaarrot Form is the backend. Just point your form at it and ship.</p>
+          <p class="bd">The form posts to <code>https://form.kaarrot.com/submit</code>. You write no server code and run no database.</p>
         </div>
       </div>
-      {features.map(({ Art, title, body, pro }) => (
+      {features.map(({ Art, title, body }) => (
         <div class="card ca cs">
           <div class="az s">
             <Art />
           </div>
           <div class="ct">
-            <h3 class="h3">
-              {title}{pro && " "}{pro && <span class="bdg" style="color:#f7944f">Pro</span>}
-            </h3>
-            <p class="bd">{body}</p>
+            <h3 class="h3">{title}</h3>
+            <p class="bd" set:html={rich(body)} />
           </div>
         </div>
       ))}

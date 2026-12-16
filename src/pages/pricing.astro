@@ -19,7 +19,7 @@ const formOffers = formGroup.plans.map((plan) => {
   return {
     "@type": "Offer",
     name: `Kaarrot Form ${plan.name}`,
-    description: plan.description,
+    description: plan.pageDescription ?? plan.description,
     price,
     priceCurrency: "USD",
     url: `${pageUrl}#${formGroup.id}`,
@@ -60,7 +60,7 @@ const schema = [
     <DevPlan />
     <PlanGroup group={formGroup} />
     <PlanGroup group={chatGroup} />
-    <Faq kicker="// Billing" title="Questions about pricing." items={faqs} />
+    <Faq kicker="// FAQ" title="Pricing: common questions" items={faqs} />
     <Cta />
   </main>
 </BaseLayout>

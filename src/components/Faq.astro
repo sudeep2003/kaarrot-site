@@ -1,6 +1,6 @@
 ---
-import { SHOW_CONFIRM } from "../launch";
 import type { FaqItem } from "./types";
+import { rich } from "../lib/rich";
 
 interface Props {
   kicker: string;
@@ -13,20 +13,22 @@ const { kicker, title, items, ln = true } = Astro.props;
 ---
 <section class={ln ? "sec ln" : "sec"}>
   <div class="w">
-    <div class="hd c">
-      <span class="kick">{kicker}</span>
-      <h2 class="h2">{title}</h2>
-    </div>
-    <div class="fqs">
-      {items.map((item) => (
-        <details class="fq">
-          <summary>
-            <h3 class="fqh">{item.q}</h3>
-            <span class="plus" aria-hidden="true"></span>
-          </summary>
-          <p class="bd">{item.a}{SHOW_CONFIRM && item.confirm && ` ${item.confirm}`}</p>
-        </details>
-      ))}
+    <div class="sp top">
+      <div class="hd">
+        <span class="kick">{kicker}</span>
+        <h2 class="h2">{title}</h2>
+      </div>
+      <div class="fqs">
+        {items.map((item) => (
+          <details class="fq">
+            <summary>
+              <h3 class="fqh">{item.q}</h3>
+              <span class="plus" aria-hidden="true"></span>
+            </summary>
+            <p class="bd" set:html={rich(item.a)} />
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>

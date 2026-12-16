@@ -3,6 +3,7 @@ import DesktopGuiArt from "./DesktopGuiArt.astro";
 import CliArt from "./CliArt.astro";
 import TuiArt from "./TuiArt.astro";
 import { downloads, downloadUrl } from "./data";
+import { rich } from "../../lib/rich";
 
 const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
 ---
@@ -10,8 +11,9 @@ const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
   <div class="w">
     <div class="hd">
       <span class="kick">// Downloads</span>
-      <h2 class="h2">GUI, CLI and TUI. Pick one or take all.</h2>
-      <p class="lede">One installer gives you all three, sharing the same PHP and service binaries.</p>
+      <h2 class="h2">Desktop app, CLI and TUI in one installer.</h2>
+      <p class="lede">One installer puts all 3 in <code>%LOCALAPPDATA%\Kaarrot\</code>.</p>
+      <a class="btn btn-s m-lift" href={downloadUrl}>Download Kaarrot Dev</a>
     </div>
     <div class="g3">
       {downloads.map((d) => {
@@ -22,12 +24,9 @@ const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
               <Art />
             </div>
             <div class="ct">
-              <span class="kick" style="font-size:11px">{d.kicker}</span>
+              <span class="kick">{d.kicker}</span>
               <h3 class="h3 h3b" style="font-size:22px">{d.title}</h3>
-              <p class="bd">{d.body}</p>
-              <div style="margin-top:auto;padding-top:8px">
-                <a class="btn btn-g m-lift" href={downloadUrl}>Download .exe</a>
-              </div>
+              <p class="bd" set:html={rich(d.body)} />
             </div>
           </div>
         );
