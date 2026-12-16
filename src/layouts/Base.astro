@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
 import "../styles/content.css";
+import "../styles/home.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -27,7 +28,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Kaarrot blog" href="/rss.xml" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content={active === "home" ? "#f4f1eb" : "#0a0a0a"} />
     <meta property="og:site_name" content="Kaarrot" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -38,7 +39,7 @@ const ogImage = new URL(image, Astro.site);
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
-    <div class="k" style="background: #0a0a0a; color: #f2f2f2; font-family: Sora, sans-serif; min-height: 100vh">
+    <div class:list={["k", { "k-home": active === "home" }]}>
       <a class="skip" href="#main">Skip to content</a>
       <Header active={active} />
       <slot />

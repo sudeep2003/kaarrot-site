@@ -1,0 +1,35 @@
+/* Homepage-only visual theme. Product and documentation pages retain the existing dark system. */
+.k-home {
+  min-height: 100vh;
+  background: #f4f1eb !important;
+  color: #24231f !important;
+  font-family: 'Sora', sans-serif;
+}
+.k-home a { color: inherit; }
+.k-home a:hover { color: #a45535; }
+.k-home .nav {
+  background: rgba(244, 241, 235, .9);
+  border-bottom: 1px solid #e1dcd2;
+  backdrop-filter: blur(16px);
+}
+.k-home .logo { color: #24231f !important; }
+.k-home .nl { color: #69655d !important; }
+.k-home .nl:hover, .k-home .nl.on { color: #24231f !important; }
+.k-home .nl.on { background: #e8e3d9; }
+.k-home .btn-s {
+  background: #282722 !important;
+  border-color: #282722 !important;
+  color: #fff !important;
+}
+.k-home .btn-s:hover { background: #a45535 !important; border-color: #a45535 !important; color: #fff !important; }
+.k-home .ft { border-top: 1px solid #e1dcd2; background: #f4f1eb; }
+.k-home .ft .bd { color: #777168; }
+.k-home .fch { color: #898379; }
+.k-home .ft .nl { color: #69655d !important; }
+.k-home .ft .nl:hover { color: #a45535 !important; }
+.k-home .wm { color: #eae6dd; }
+.k-home .fbot { color: #898379; }
+.k-home .skip { background: #282722; color: #fff !important; }
+@media (prefers-reduced-motion: reduce) {
+  .k-home * { scroll-behavior: auto !important; }
+}

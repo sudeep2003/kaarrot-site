@@ -1,19 +1,11 @@
 ---
 import BaseLayout from "../layouts/Base.astro";
-import Cta from "../components/home/Cta.astro";
-import Facts from "../components/home/Facts.astro";
-import Hero from "../components/home/Hero.astro";
-import InsideChat from "../components/home/InsideChat.astro";
-import Marquee from "../components/Marquee.astro";
-import OpenSource from "../components/home/OpenSource.astro";
-import Products from "../components/home/Products.astro";
-import Together from "../components/home/Together.astro";
-import { worksWith } from "../components/home/data";
+import HomeExperience from "../components/home/Experience.astro";
 
 const site = Astro.site!.href;
-const title = "Kaarrot: PHP dev environment, form backend, AI chatbot";
+const title = "Kaarrot — Independent software, carefully engineered";
 const description =
-  "Kaarrot is one brand with three tools: a free PHP dev environment for Windows, a form backend for HTML forms, and an AI chatbot that shows its sources.";
+  "Kaarrot builds focused software for developers and businesses. Explore Kaarrot Dev, Kaarrot Form and Kaarrot Chat.";
 
 const schema = [
   {
@@ -31,20 +23,13 @@ const schema = [
     "@id": `${site}#website`,
     name: "Kaarrot",
     url: site,
-    description: "Tools to build, run and grow on the web.",
+    description,
     publisher: { "@id": `${site}#organization` },
   },
 ];
 ---
 <BaseLayout title={title} description={description} active="home" schema={schema}>
   <main id="main">
-    <Hero />
-    <Marquee label="Works with" items={worksWith} />
-    <Products />
-    <Facts />
-    <Together />
-    <InsideChat />
-    <OpenSource />
-    <Cta />
+    <HomeExperience />
   </main>
 </BaseLayout>

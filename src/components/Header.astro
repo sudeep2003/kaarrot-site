@@ -18,14 +18,29 @@ const links = [
   <nav aria-label="Main" class="w navi">
     <a class="logo" href="/"><Mark size={26} />kaarrot</a>
     <div class="nls">
-      {links.map((link) => (
-        <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
-      ))}
-      <a class="nl only-m" href="https://form.kaarrot.com/">Log in</a>
-      <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
+      {active === "home" ? (
+        <>
+          <a class="nl" href="#products">Products</a>
+          <a class="nl" href="/docs/">Developers</a>
+          <a class="nl" href="/blog/">Journal</a>
+          <a class="nl" href="/github/">GitHub</a>
+        </>
+      ) : (
+        <>
+          {links.map((link) => (
+            <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
+          ))}
+          <a class="nl only-m" href="https://form.kaarrot.com/">Log in</a>
+          <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
+        </>
+      )}
     </div>
-    <a class="nl hide-m" href="https://form.kaarrot.com/">Log in</a>
-    <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
-    <a class="btn btn-s m-lift nb" href="/pricing/">Get started</a>
+    {active !== "home" && (
+      <>
+        <a class="nl hide-m" href="https://form.kaarrot.com/">Log in</a>
+        <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
+      </>
+    )}
+    <a class="btn btn-s m-lift nb" href={active === "home" ? "/dev/" : "/pricing/"}>{active === "home" ? "Explore Dev" : "Get started"}</a>
   </nav>
 </header>
