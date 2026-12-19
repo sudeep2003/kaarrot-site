@@ -46,7 +46,7 @@ export const products: ProductCard[] = [
     label: "02 / FOR BUSINESSES",
     badge: "On request",
     title: "Kaarrot Chat",
-    body: "A multilingual chatbot that answers only from your website, and shows its source.",
+    body: "A multilingual chatbot that answers using only your website's content, and cites every source.",
   },
   {
     key: "form",
