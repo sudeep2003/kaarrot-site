@@ -1,0 +1,32 @@
+---
+import FormCard from "../art/FormCard.astro";
+import { formSnippet } from "../form/data";
+---
+<section class="sec">
+  <div class="w">
+    <div class="sp h">
+      <div class="peek">
+        <FormCard id="k70" class="hide-m" maxWidth={200} />
+        <div class="code">
+          <div class="codeb" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <b>YOUR CONTACT FORM</b>
+          </div>
+          <div class="codec">
+            {formSnippet.map((line) => (
+              <div>{line.map((token) => typeof token === "string" ? token : <span style={`color:${token.color}`}>{token.text}</span>)}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="col pf">
+        <span class="kick">// Inside Form</span>
+        <h2 class="h2">From your form to your CRM.</h2>
+        <p class="lede">Point any HTML form at Kaarrot Form. Submissions reach your inbox and dashboard. On paid plans they also go to Slack, and to your CRM through webhooks.</p>
+        <a class="btn btn-g m-lift" href="/form/">See how Kaarrot Form works</a>
+      </div>
+    </div>
+  </div>
+</section>
