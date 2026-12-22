@@ -78,7 +78,7 @@
 @media (max-width:720px){.k a.res{grid-template-columns:minmax(0,1fr);gap:8px}}
 /* Rendered Markdown inside .pr */
 .pr>:first-child{margin-top:0}
-.pr h2,.pr h3{scroll-margin-top:120px}
+.pr h2,.pr h3{scroll-margin-top:56px}
 .pr pre{margin:4px 0;background:#050505!important;border:1px solid #242424;border-radius:16px;padding:20px 22px;font-family:'Source Code Pro',monospace;font-size:13.5px;line-height:1.85;overflow-x:auto}
 .pr pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
 .pr blockquote{margin:0;display:flex;gap:16px;align-items:flex-start;background:#121212;border:1px solid #2e2e2e;border-radius:14px;padding:18px 20px}

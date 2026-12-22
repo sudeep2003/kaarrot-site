@@ -2,6 +2,8 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin.woff2) format('woff2')}
 @font-face{font-family:'Source Code Pro';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-code-pro-latin.woff2) format('woff2')}
 body{margin:0;background:#0a0a0a}
+/* Links to a section glide there and stop below the sticky menu. */
+html{scroll-padding-top:64px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth} }
 .k{overflow-x:clip}.k *{box-sizing:border-box}.k h1,.k h2,.k h3,.k p{margin:0}
 .k a{color:#f2f2f2}.k a:hover{color:#f7944f}.k a:focus-visible,.k summary:focus-visible,.hs:focus-visible,.tw:focus-visible{outline:2px solid #f7944f;outline-offset:2px;border-radius:6px}
 .w{max-width:1264px;margin:0 auto;padding:0 32px}
