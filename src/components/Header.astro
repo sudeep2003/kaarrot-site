@@ -1,5 +1,8 @@
 ---
 interface Props { active?: "home" | "dev" | "chat" | "form" | "pricing" | "docs" | "blog" | "none" }
+import ChatCard from "./art/ChatCard.astro";
+import DevCard from "./art/DevCard.astro";
+import FormCard from "./art/FormCard.astro";
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 const { active = "home" } = Astro.props;
@@ -34,13 +37,21 @@ const onProduct = products.some((p) => p.key === active);
     <div class="nls">
       <details class="nd">
         <summary class:list={["nl", { on: onProduct }]}>Products <Icon name="down" size={12} /></summary>
-        <div class="ndp">
-          {products.map((p) => (
-            <a class:list={["npi", { on: active === p.key }]} href={p.href} aria-current={current(p.key)}>
-              <i><Icon name={p.icon} size={18} /></i>
-              <span><b>{p.name}</b>{p.text}</span>
-            </a>
-          ))}
+        {/* data-show picks the picture: the current product page, otherwise Dev. */}
+        <div class="ndp" data-show={onProduct ? active : "dev"}>
+          <div class="npl">
+            {products.map((p) => (
+              <a class:list={["npi", { on: active === p.key }]} href={p.href} aria-current={current(p.key)} data-product={p.key}>
+                <i><Icon name={p.icon} size={18} /></i>
+                <span><b>{p.name}</b>{p.text}</span>
+              </a>
+            ))}
+          </div>
+          <div class="npa" aria-hidden="true">
+            <div data-art="dev"><DevCard id="k80" maxWidth={250} /></div>
+            <div data-art="form"><FormCard id="k81" maxWidth={250} /></div>
+            <div data-art="chat"><ChatCard id="k82" maxWidth={250} /></div>
+          </div>
         </div>
       </details>
       {links.map((l) => (
@@ -74,8 +85,33 @@ const onProduct = products.some((p) => p.key === active);
 
 <script>
   const drop = document.querySelector<HTMLDetailsElement>(".nd")!;
+  const panel = document.querySelector<HTMLElement>(".ndp")!;
   const button = document.querySelector<HTMLButtonElement>(".nbt")!;
   const menu = document.querySelector<HTMLElement>(".mnav")!;
+
+  // With a mouse the panel opens on hover. The short delay lets the pointer cross the gap below "Products".
+  let closing: ReturnType<typeof setTimeout> | undefined;
+  drop.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(closing);
+    drop.open = true;
+  });
+  drop.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    closing = setTimeout(() => (drop.open = false), 180);
+  });
+  // A mouse click would otherwise close the panel that hover just opened. Touch and keyboard still toggle it.
+  drop.querySelector("summary")!.addEventListener("click", (e) => {
+    if ((e as PointerEvent).pointerType === "mouse") e.preventDefault();
+  });
+
+  // Hovering or tabbing to a product shows its picture.
+  const showArt = (e: Event) => {
+    const product = (e.target as Element).closest<HTMLElement>("[data-product]")?.dataset.product;
+    if (product) panel.dataset.show = product;
+  };
+  panel.addEventListener("pointerover", showArt);
+  panel.addEventListener("focusin", showArt);
 
   const setMenu = (open: boolean) => {
     menu.hidden = !open;
