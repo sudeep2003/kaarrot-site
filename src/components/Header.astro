@@ -1,31 +1,109 @@
 ---
 interface Props { active?: "home" | "dev" | "chat" | "form" | "pricing" | "docs" | "blog" | "none" }
-import { LAUNCH } from "../launch";
 import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 const { active = "home" } = Astro.props;
 
+const products = [
+  { key: "dev", href: "/dev/", icon: "terminal", name: "Kaarrot Dev", text: "Free PHP dev environment for Windows" },
+  { key: "form", href: "/form/", icon: "mail", name: "Kaarrot Form", text: "Form backend for static sites" },
+  { key: "chat", href: "/chat/", icon: "chat", name: "Kaarrot Chat", text: "AI chatbot for your business" },
+] as const;
+
 const links = [
-  { key: "dev", href: "/dev/", label: "Dev" },
-  { key: "chat", href: "/chat/", label: "Chat" },
-  { key: "form", href: "/form/", label: "Form" },
   { key: "pricing", href: "/pricing/", label: "Pricing" },
   { key: "docs", href: "/docs/", label: "Docs" },
   { key: "blog", href: "/blog/", label: "Blog" },
 ] as const;
+
+const LOGIN = "https://form.kaarrot.com/";
+const GITHUB = "https://github.com/sudeep2003/kaarrot";
+// The button follows the product page you are on; everywhere else it leads to the product cards.
+const actions: Partial<Record<typeof active, { label: string; href: string }>> = {
+  dev: { label: "Download", href: "#downloads" },
+  form: { label: "Create a form", href: "https://form.kaarrot.com/sign-up" },
+  chat: { label: "Request a demo", href: "#demo" },
+};
+const action = actions[active] ?? { label: "Get started", href: "/#products" };
+const current = (key: string) => (active === key ? "page" : undefined);
+const onProduct = products.some((p) => p.key === active);
 ---
 <header class="nav">
   <nav aria-label="Main" class="w navi">
     <a class="logo" href="/"><Mark size={26} />kaarrot</a>
     <div class="nls">
-      {links.map((link) => (
-        <a class:list={["nl", { on: active === link.key }]} href={link.href} aria-current={active === link.key ? "page" : undefined}>{link.label}</a>
+      <details class="nd">
+        <summary class:list={["nl", { on: onProduct }]}>Products <Icon name="down" size={12} /></summary>
+        <div class="ndp">
+          {products.map((p) => (
+            <a class:list={["npi", { on: active === p.key }]} href={p.href} aria-current={current(p.key)}>
+              <i><Icon name={p.icon} size={18} /></i>
+              <span><b>{p.name}</b>{p.text}</span>
+            </a>
+          ))}
+        </div>
+      </details>
+      {links.map((l) => (
+        <a class:list={["nl", { on: active === l.key }]} href={l.href} aria-current={current(l.key)}>{l.label}</a>
       ))}
-      <a class="nl only-m" href="https://form.kaarrot.com/">Log in</a>
-      <a class="nl gh only-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
     </div>
-    <a class="nl hide-m" href="https://form.kaarrot.com/">Log in</a>
-    <a class="nl gh hide-m" href="/github/">GitHub <Icon name="star" size={13} /><span>{LAUNCH.stars}</span></a>
-    <a class="btn btn-s m-lift nb" href="/pricing/">Get started</a>
+    <div class="nrs">
+      <a class="nl" href={GITHUB}>GitHub</a>
+      <a class="nl" href={LOGIN}>Form login</a>
+    </div>
+    <a class="btn btn-s m-lift nb" href={action.href}>{action.label}</a>
+    <button class="nbt" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <nav class="mnav" id="mobile-menu" aria-label="Mobile" hidden>
+    <p class="cap">Products</p>
+    {products.map((p) => (
+      <a class:list={["npi", { on: active === p.key }]} href={p.href} aria-current={current(p.key)}>
+        <i><Icon name={p.icon} size={18} /></i>
+        <span><b>{p.name}</b>{p.text}</span>
+      </a>
+    ))}
+    <div class="mnl">
+      {links.map((l) => (
+        <a class:list={[{ on: active === l.key }]} href={l.href} aria-current={current(l.key)}>{l.label}</a>
+      ))}
+      <a href={GITHUB}>GitHub</a>
+      <a href={LOGIN}>Form login</a>
+    </div>
   </nav>
 </header>
+
+<script>
+  const drop = document.querySelector<HTMLDetailsElement>(".nd")!;
+  const button = document.querySelector<HTMLButtonElement>(".nbt")!;
+  const menu = document.querySelector<HTMLElement>(".mnav")!;
+
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    document.documentElement.classList.toggle("menu-open", open);
+  };
+
+  button.addEventListener("click", () => setMenu(menu.hidden));
+  // The button can point at the page we are already on, so close the menu on any link.
+  document.querySelector(".nav")!.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) setMenu(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (!drop.contains(e.target as Node)) drop.open = false;
+  });
+  drop.addEventListener("focusout", (e) => {
+    if (e.relatedTarget && !drop.contains(e.relatedTarget as Node)) drop.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (drop.open) {
+      drop.open = false;
+      drop.querySelector("summary")!.focus();
+    }
+    if (!menu.hidden) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  matchMedia("(min-width:901px)").addEventListener("change", (e) => e.matches && setMenu(false));
+</script>
