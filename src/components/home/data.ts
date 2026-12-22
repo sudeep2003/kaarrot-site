@@ -81,11 +81,11 @@ export const together: { title: string; body: string }[] = [
   },
   {
     title: "Capture leads with Form",
-    body: "Point your contact form at Kaarrot Form and every submission lands in your inbox.",
+    body: "Every submission lands in your inbox, and in your CRM through webhooks.",
   },
   {
     title: "Win customers with Chat",
-    body: "Visitors get answers from your own pages, day and night, with the source shown.",
+    body: "Reply to every visitor in seconds, day or night, in their own language.",
   },
 ];
 
