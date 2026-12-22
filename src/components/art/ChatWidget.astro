@@ -1,19 +1,21 @@
 ---
 // Chat widget on a laptop pointing to its sources: pages, FAQ and files (animated).
 // Props: id = unique SVG id prefix (gradients become `${id}s` / `${id}g`), label = accessible name
-// (omit for decorative use), maxWidth = px cap, class = extra class on the <svg>.
+// (omit for decorative use), maxWidth = px cap, class = extra class on the <svg>,
+// sources = false draws only the laptop: no pages, no source link in the chat.
 // Classes and style="--i:..." vars on the inner elements drive the CSS animations: keep them as they are.
 interface Props {
   id: string;
   label?: string;
   maxWidth?: number;
+  sources?: boolean;
   class?: string;
 }
-const { id, label, maxWidth = 680, class: className } = Astro.props;
+const { id, label, maxWidth = 680, sources = true, class: className } = Astro.props;
 ---
 <svg
   class={className}
-  viewBox="0 0 720 620"
+  viewBox={sources ? "0 0 720 620" : "-30 0 650 550"}
   role={label ? "img" : undefined}
   aria-label={label}
   aria-hidden={label ? undefined : "true"}
@@ -73,7 +75,7 @@ const { id, label, maxWidth = 680, class: className } = Astro.props;
     <rect x="106" y="114" width="86" height="69.8" rx="4" fill="#1b1b1b" stroke="#2c2c2c"/>
     <rect x="112" y="120" width="74" height="24" rx="2.5" fill="#262626"/>
     <path d="M114 152h60M114 159h68M114 166h40" stroke="#4a4a4a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <rect class="m-p2 m-o" x="104" y="148" width="78" height="22" rx="3" fill="none" stroke="#f26b21" stroke-width="1.4"/>
+    {sources && <rect class="m-p2 m-o" x="104" y="148" width="78" height="22" rx="3" fill="none" stroke="#f26b21" stroke-width="1.4"/>}
     <g transform="translate(194.6 24)">
       <rect x="0" y="0" width="116" height="141.8" rx="7" fill="#171717" stroke="#555"/>
       <path d="M0 7a7 7 0 0 1 7 -7h102a7 7 0 0 1 7 7v13h-116z" fill="#f2f2f2"/>
@@ -90,8 +92,8 @@ const { id, label, maxWidth = 680, class: className } = Astro.props;
         <rect class="m-type" x="15" y="73.9" width="46" height="2.2" rx="1.1" fill="#bdbdbd" style="animation-delay:-6.24s"/>
       </g>
       <g class="m-p4 m-o">
-        <rect x="8" y="92" width="74" height="16" rx="8" fill="#f26b21"/>
-        <text x="16" y="103.8" font-size="11" font-weight="600" fill="#0a0a0a">/prices/</text>
+        <rect x="8" y="92" width={sources ? 74 : 84} height="16" rx="8" fill="#f26b21"/>
+        <text x="16" y="103.8" font-size="11" font-weight="600" fill="#0a0a0a">{sources ? "/prices/" : "Contact us"}</text>
       </g>
       <rect x="8" y="119.8" width="100" height="15" rx="7.5" fill="#0c0c0c" stroke="#3a3a3a" stroke-width=".8"/>
       <rect class="m-cur" x="15" y="123.3" width="1.6" height="8" fill="#cfcfcf"/>
@@ -100,6 +102,7 @@ const { id, label, maxWidth = 680, class: className } = Astro.props;
     <circle cx="302.6" cy="177.8" r="10" fill="#f26b21"/>
     <path d="M297.6 173.3h10v7h-5.5l-2.5 2.5v-2.5h-2z" fill="#fff"/>
   </g>
+  {sources && <Fragment>
   <path d="M477.8 303.8 L527.1 332.3 L512.7 418.7 L437.8 472.1 L446.3 477" fill="none" stroke="#5a5a5a" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="mx-on53-92" d="M477.8 303.8 L527.1 332.3 L512.7 418.7 L437.8 472.1 L446.3 477" fill="none" stroke="#f26b21" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" stroke-linejoin="round"/>
   <path class="mx-run" d="M446.3 477 L437.8 472.1 L512.7 418.7 L527.1 332.3 L477.8 303.8" pathLength="100" fill="none" stroke="#f26b21" stroke-width="7.0" stroke-linecap="round" style="animation-delay:-9.12s"/>
@@ -181,4 +184,5 @@ const { id, label, maxWidth = 680, class: className } = Astro.props;
   <path d="M619.1 467.2v16" stroke="#4a4a4a" stroke-width="1"/>
   <rect x="572.9" y="445.2" width="92.4" height="22" rx="6" fill="#121212" stroke="#3d3d3d"/>
   <text x="619.1" y="460.2" font-size="11" font-weight="600" fill="#f2f2f2" text-anchor="middle">YOUR CONTENT</text>
+  </Fragment>}
 </svg>

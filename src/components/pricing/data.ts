@@ -128,7 +128,7 @@ export const chatGroup: PlanGroup = {
       description: "One website, a handful of questions a day.",
       price: "€19",
       period: "/ month",
-      features: ["300 answers a month", "Website chat", "Hard cap", "Free trial first"],
+      features: ["300 answers a month", "Website chat", "Hard cap"],
       cta: { label: "Request a demo", href: CHAT_DEMO },
     },
     {
@@ -136,7 +136,7 @@ export const chatGroup: PlanGroup = {
       description: "Website and WhatsApp, a steady flow of questions.",
       price: "€29",
       period: "/ month",
-      features: ["500 answers a month", "Website chat", "WhatsApp", "Hard cap", "Free trial first"],
+      features: ["500 answers a month", "Website chat", "WhatsApp", "Hard cap"],
       cta: { label: "Request a demo", href: CHAT_DEMO },
       hot: true,
       note: "Example prices",
@@ -151,12 +151,11 @@ export const chatGroup: PlanGroup = {
         "Website chat · WhatsApp · Instagram",
         "Shared inbox",
         "Hard cap",
-        "Free trial first",
       ],
       cta: { label: "Request a demo", href: CHAT_DEMO },
     },
   ],
-  caption: "Example prices, not final · trial: 14 days or 100 answers, no card · you never pay for extra answers",
+  caption: "Example prices, not final · you never pay for extra answers",
 };
 
 export const faqs: FaqItem[] = [

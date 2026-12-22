@@ -135,8 +135,8 @@ export const faqs: FaqItem[] = [
       "The chatbot stops answering and points visitors to your team until the next month or a plan change. You never pay for extra answers.",
   },
   {
-    q: "Is there a free trial?",
-    a: "Yes: 14 days or 100 answers, whichever comes first, with no card needed.",
+    q: "Can I see it before I pay?",
+    a: "Yes. Request a demo and we will show you how Kaarrot Chat works for your business. There is no free trial.",
   },
 ];
 
