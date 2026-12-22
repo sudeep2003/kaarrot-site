@@ -67,14 +67,10 @@ export interface Fact {
 }
 
 export const facts: Fact[] = [
-  { value: "Apache-2.0", text: "Kaarrot Dev is free and open source. No account, no telemetry." },
-  { value: "6 lines", text: "of HTML is all a working Kaarrot Form needs." },
-  { value: "0 guesses", text: "Kaarrot Chat says so when your content has no answer." },
-  {
-    value: "1 brand",
-    text: "One look, one login and one set of docs for all three.",
-    confirm: "[Confirm: login scope]",
-  },
+  { value: "Build", text: "PHP projects on Windows, free and open source." },
+  { value: "Capture", text: "Leads from your static site, straight to your inbox." },
+  { value: "Answer", text: "Visitors in their own language, from your own content." },
+  { value: "Grow", text: "Start with one tool and add the rest when you need them." },
 ];
 
 /** "Better together" captions under the station line. */
