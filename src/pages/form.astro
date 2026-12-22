@@ -5,6 +5,7 @@ import Marquee from "../components/Marquee.astro";
 import Features from "../components/form/Features.astro";
 import HowItWorks from "../components/form/HowItWorks.astro";
 import Integrations from "../components/form/Integrations.astro";
+import PricingStrip from "../components/form/PricingStrip.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/form/Cta.astro";
 import { faqs, worksWith } from "../components/form/data";
@@ -52,7 +53,8 @@ const schema = [
     <Features />
     <HowItWorks />
     <Integrations />
-    <Faq kicker="// FAQ" title="Kaarrot Form questions, answered." items={faqs} ln={false} />
+    <PricingStrip />
+    <Faq kicker="// FAQ" title="Kaarrot Form questions, answered." items={faqs} />
     <Cta />
   </main>
 </BaseLayout>

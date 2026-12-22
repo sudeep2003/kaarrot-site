@@ -29,7 +29,7 @@ export const steps: Step[] = [
   {
     n: "01",
     title: "Create your access key",
-    body: "Sign up with your email and grab a free access key. No credit card, no dashboard to learn.",
+    body: "Sign up with your email and grab a free access key. No credit card.",
   },
   {
     n: "02",

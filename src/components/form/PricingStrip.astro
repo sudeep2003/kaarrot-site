@@ -1,0 +1,39 @@
+---
+// Short version of the Form plans. Prices and limits come from the pricing data, so edit them there.
+import ExploreLink from "../pricing/ExploreLink.astro";
+import { formGroup } from "../pricing/data";
+---
+<section class="sec">
+  <div class="w">
+    <div class="prh">
+      <div class="hd">
+        <span class="kick">// Pricing</span>
+        <h2 class="h2">Start free. Upgrade to grow faster.</h2>
+      </div>
+      <ExploreLink href="/pricing/#form" label="Compare all plans" />
+    </div>
+    <div class="strip">
+      {formGroup.plans.map((plan) => (
+        <div class="plan">
+          <h3>{plan.name}</h3>
+          <p class="amount"><b>{plan.price}</b> <span>{plan.period}</span></p>
+          <p class="bd">{plan.features.slice(0, 3).join(" · ")}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #242424;border-radius:16px;background:#111}
+  .plan{padding:28px;border-left:1px solid #242424}
+  .plan:first-child{border-left:0}
+  h3{margin:0;font-size:16px;font-weight:600;color:#f2f2f2}
+  .amount{margin:12px 0;color:#b0b0b0;font-size:15px}
+  .amount b{font-size:40px;font-weight:800;letter-spacing:-.04em;color:#f2f2f2}
+  @media (max-width:720px){
+    .strip{grid-template-columns:minmax(0,1fr)}
+    .plan{padding:22px 20px;border-left:0;border-top:1px solid #242424}
+    .plan:first-child{border-top:0}
+  }
+</style>
