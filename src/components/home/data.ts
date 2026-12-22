@@ -55,7 +55,7 @@ export const products: ProductCard[] = [
     badge: "Live",
     live: true,
     title: "Kaarrot Form",
-    body: "A form backend you never have to build. Six lines of HTML and it works.",
+    body: "A form backend for static sites. Turn every visitor's message into a lead.",
   },
 ];
 
