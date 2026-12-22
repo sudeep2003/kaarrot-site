@@ -76,15 +76,15 @@ export const facts: Fact[] = [
 /** "Better together" captions under the station line. */
 export const together: { title: string; body: string }[] = [
   {
-    title: "Build it with Dev",
+    title: "Build projects with Dev",
     body: "Run Laravel or WordPress locally, with PHP versions, databases and mail in one install.",
   },
   {
-    title: "Capture it with Form",
+    title: "Capture leads with Form",
     body: "Point your contact form at Kaarrot Form and every submission lands in your inbox.",
   },
   {
-    title: "Answer it with Chat",
+    title: "Win customers with Chat",
     body: "Visitors get answers from your own pages, day and night, with the source shown.",
   },
 ];
