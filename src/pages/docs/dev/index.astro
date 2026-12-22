@@ -23,10 +23,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
             <div style="width:100%;max-width:360px"><AppSwitch active="dev" /></div>
           </div>
           <div class="col st">
-            <span class="cap">// Quick start, three commands</span>
+            <span class="cap">// Quick start, two commands</span>
             <div class="code">
               <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
-              <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot start</span><br /><span class="p">PS&gt;</span> <span class="w2">kaarrot link C:\dev\my-shop</span><br /><span class="ok">✓</span> https://my-shop.test → C:\dev\my-shop\public</div>
+              <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot start-all</span><br /><span class="p">PS&gt;</span> <span class="w2">kaarrot site add shop --php 8.4 --ssl</span><br />Created shop → https://shop.test</div>
             </div>
             <a class="tl" href="/docs/dev/getting-started/">Full getting started guide <Icon name="arrow" size={16} /></a>
           </div>

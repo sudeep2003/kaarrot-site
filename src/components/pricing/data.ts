@@ -50,15 +50,15 @@ const CHAT_DEMO = "/chat/#demo";
 
 export const devPlan: Plan = {
   name: "Kaarrot Dev",
-  description: "The full desktop app, CLI and TUI.",
+  description: "The full desktop app and CLI.",
   price: "Free",
   period: "forever",
   features: [
-    "GUI + CLI + TUI bundle",
-    "PHP 7.4 through 8.4",
+    "Desktop app and CLI",
+    "PHP 8.2 through 8.5",
     "Databases, SSL and mail",
-    "kaarrot.toml team config",
-    "Apache-2.0 licence",
+    "Share a site on a public link",
+    "AGPL-3.0 licence",
   ],
   cta: { label: "Download for Windows", href: "/dev/#downloads" },
   hot: true,
@@ -162,7 +162,7 @@ export const chatGroup: PlanGroup = {
 export const faqs: FaqItem[] = [
   {
     q: "Is Kaarrot Dev really free?",
-    a: "Yes. It is open source under Apache-2.0, with no account and no licence key.",
+    a: "Yes. It is open source under AGPL-3.0, with no account and no licence key.",
   },
   {
     q: "What happens when a Chat plan’s answers run out?",

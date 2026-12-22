@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install Kaarrot on Windows, start the stack and open your first project on a .test domain with HTTPS.
+description: Install Kaarrot on Windows, start the services and open your first project on a .test domain with HTTPS.
 group: Get started
 order: 1
 ---
@@ -15,32 +15,48 @@ Kaarrot takes you from download to a running `.test` site with HTTPS in a few mi
 
 ## Install
 
-Run the installer. No admin rights are needed, because Kaarrot installs per user:
+Download the installer from the [Releases page](https://github.com/sudeep2003/kaarrot/releases) and run it. Windows asks for administrator approval, because Kaarrot installs for the whole computer. The main installer includes the desktop app and the `kaarrot` command.
+
+Early releases are not code-signed yet, so Windows SmartScreen may warn about an unknown publisher.
+
+PHP, databases and the other tools are downloaded when you first need them. They are kept, with your settings, in:
 
 ```text
-%LOCALAPPDATA%\Kaarrot\
+%LOCALAPPDATA%\com.kaarrot.app\
 ```
-
-PHP builds and services live under `bin\` inside that folder.
-
-> On first launch, Windows asks you to trust Kaarrot's local root certificate and to allow ports 80 and 443 through the firewall. Both prompts come from Windows itself.
 
 ## Quick start
 
-1. **Start the stack.** Open Kaarrot and click **Start all**. Nginx, PHP and MySQL come up and the tray icon turns green.
-2. **Add a project.** Go to **Projects → New project** and pick a folder. Kaarrot detects Laravel, Symfony, WordPress and plain PHP and sets the document root for you.
-3. **Open it.** The folder name becomes the host, so `my-shop` is served at `https://my-shop.test`.
+1. **Install what you need.** Pick a PHP version, a web server and a database.
+2. **Create a project.** Go to **Projects → New project** and choose Laravel, WordPress or plain PHP.
+3. **Open it.** The project name becomes the address, so `my-shop` is served at `my-shop.test`.
 
 The same steps from a terminal:
 
 ```powershell
-kaarrot start
-kaarrot link C:\dev\my-shop
-# ✓ https://my-shop.test → C:\dev\my-shop\public
+kaarrot binary install php-8.4
+kaarrot binary install apache
+kaarrot binary install mysql
+kaarrot start-all
+kaarrot site add my-shop --type laravel --php 8.4 --ssl
 ```
+
+If something looks wrong, run `kaarrot doctor`. It checks the setup and tells you what to run next.
+
+## Use a project you already have
+
+Your files stay in their folder. Add the site and point it there:
+
+```powershell
+kaarrot site add shop --php 8.4 --ssl --path D:\work\shop
+```
+
+For Laravel, point to the project's `public` folder, for example `--path D:\work\shop\public`.
+
+Then update the database settings in your project. See [Databases and services](/docs/dev/services/).
 
 ## Next steps
 
-- [Pin a PHP version per project](/docs/dev/php-versions/)
+- [Set a PHP version per project](/docs/dev/php-versions/)
 - [Databases and services](/docs/dev/services/)
 - [Catch outgoing mail](/docs/dev/mail/)

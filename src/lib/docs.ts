@@ -10,7 +10,7 @@ export const APPS: { key: AppKey; label: string; name: string; tag: string; live
     name: "Kaarrot Dev",
     tag: "Open source",
     live: true,
-    description: "The local PHP environment for Windows: projects, PHP versions, services and team setup.",
+    description: "The local PHP environment for Windows: projects, PHP versions, services and mail.",
   },
   {
     key: "chat",

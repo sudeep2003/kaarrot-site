@@ -38,11 +38,11 @@ PATH is global. Switching it for one project switches it for all of them, and yo
 A local environment manager can keep several versions installed and pick the right one per project. With [Kaarrot](/docs/dev/php-versions/) it looks like this:
 
 ```powershell
-kaarrot php use 8.4            # global default
-kaarrot php use 8.1 --project  # only this project
+kaarrot php use 8.4                 # global default
+kaarrot site update shop --php 8.2  # only this site
 ```
 
-The project's `.test` site and any terminal opened in its folder use the pinned version, while everything else keeps the global one. Composer follows the active version automatically.
+The site's `.test` address uses its own version, while everything else keeps the global one. Kaarrot installs PHP 8.2 through 8.5, so for an 8.1 project you still need the manual way. To run Composer with a site's version, use `kaarrot run shop composer install`.
 
 ## Quick checklist
 

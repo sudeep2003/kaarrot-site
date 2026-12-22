@@ -8,24 +8,23 @@ import PhpRack from "../art/PhpRack.astro";
       <div class="col st">
         <span class="kick">// Versions</span>
         <h2 class="h2">Switch PHP like switching tabs.</h2>
-        <p class="lede">Each project pins its own version in kaarrot.toml. Your legacy 8.1 client work and your 8.4 side project run at the same time, on the same machine, without containers.</p>
+        <p class="lede">Each project can run its own version. Your older 8.2 client work and your new 8.5 side project run at the same time, on the same machine, without containers.</p>
         <div class="code">
-          <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>KAARROT PHP</b></div>
+          <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>KAARROT CLI</b></div>
           <div class="codec">
-            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php use 8.3</span></div>
-            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> shop.test now runs PHP 8.3.11</div>
-            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">php -v</span></div>
-            <div>PHP 8.3.11 (cli), managed by kaarrot</div>
-            <div>&nbsp;</div>
-            <div><span style="color:#f2f2f2">8.4.1</span> &nbsp; installed</div>
-            <div><span style="color:#f2f2f2">8.3.11</span> &nbsp;<span style="color:#4ade80">active · default</span> · 12 projects</div>
-            <div><span style="color:#f2f2f2">8.2.23</span> &nbsp;installed · 3 projects</div>
-            <div><span style="color:#f2f2f2">8.1.29</span> &nbsp;available · 84 MB</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot site update shop --php 8.4</span></div>
+            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> Updated shop → https://shop.test</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php use 8.5</span></div>
+            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> PHP switched to 8.5</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot php ls</span></div>
+            <div><span style="color:#4ade80">*</span> 8.5</div>
+            <div>&nbsp; 8.4</div>
+            <div>&nbsp; 8.2</div>
           </div>
         </div>
       </div>
       <div class="ctr">
-        <PhpRack id="k32" label="A rack of PHP versions 8.4 to 8.1 with 8.3 active, and two projects wired to different versions" />
+        <PhpRack id="k32" label="A rack of PHP versions 8.5 to 8.2 with 8.4 active, and two projects wired to different versions" />
       </div>
     </div>
   </div>

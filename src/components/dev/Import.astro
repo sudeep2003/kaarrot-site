@@ -1,26 +1,22 @@
 ---
 import Icon from "../Icon.astro";
-import LaragonImport from "./LaragonImport.astro";
-import { importedItems } from "./data";
+import InPlaceArt from "./InPlaceArt.astro";
 ---
 <section class="sec ln">
   <div class="w">
     <div class="sp h">
       <div class="ctr">
-        <LaragonImport />
+        <InPlaceArt />
       </div>
       <div class="col st pf">
-        <span class="kick">// Import</span>
-        <h2 class="h2">Coming from Laragon? Bring everything with you.</h2>
-        <p class="lede">One click imports your projects, virtual hosts, PHP versions and databases.</p>
+        <span class="kick">// No import needed</span>
+        <h2 class="h2">Your projects stay where they are.</h2>
+        <p class="lede">Point Kaarrot at your project folder, update the database settings, and keep working. Nothing to move, nothing to convert.</p>
         <div class="code">
-          <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>IMPORT</b></div>
+          <div class="codeb" aria-hidden="true"><span></span><span></span><span></span><b>KAARROT CLI</b></div>
           <div class="codec">
-            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot import laragon</span></div>
-            {importedItems.map((item) => (
-              <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> {item}</div>
-            ))}
-            <div>Laragon stays untouched until you remove it.</div>
+            <div><span style="color:#f26b21">&gt;</span> <span style="color:#f2f2f2">kaarrot site add shop --php 8.4 --ssl --path D:\work\shop</span></div>
+            <div><span style="color:#4ade80"><Icon name="check" size={12} /></span> Created shop → https://shop.test</div>
           </div>
         </div>
         <div>

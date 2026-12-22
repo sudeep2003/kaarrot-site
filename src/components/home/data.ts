@@ -4,7 +4,7 @@
 export const worksWith: string[] = [
   "Laravel",
   "WordPress",
-  "PHP 7.4–8.4",
+  "PHP 8.2–8.5",
   "Nginx",
   "MySQL",
   "PostgreSQL",
@@ -38,7 +38,7 @@ export const products: ProductCard[] = [
     label: "01 / FOR DEVELOPERS",
     badge: "Beta",
     title: "Kaarrot Dev",
-    body: "A free, open-source PHP dev environment for Windows. GUI, CLI and TUI.",
+    body: "A free, open-source PHP dev environment for Windows. Desktop app and CLI.",
   },
   {
     key: "chat",
@@ -91,10 +91,9 @@ export const together: { title: string; body: string }[] = [
 
 /** Commands shown in the open-source terminal mock. */
 export const terminal = {
-  install: "winget install Wingflows.Kaarrot",
-  create: "kaarrot new shop --laravel",
-  created: "project, database, .env and shop.test created",
-  up: "kaarrot up",
-  services: ["nginx", "php 8.3", "mysql", "mail"],
+  create: "kaarrot site add shop --type laravel --php 8.4 --ssl",
+  created: "Created shop → https://shop.test",
+  up: "kaarrot start-all",
+  services: ["apache", "nginx", "mysql", "mailpit"],
   url: "https://shop.test",
 };

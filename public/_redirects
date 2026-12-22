@@ -4,15 +4,20 @@
 /docs/php-versions/ /docs/dev/php-versions/ 301
 /docs/services/ /docs/dev/services/ 301
 /docs/mail/ /docs/dev/mail/ 301
-/docs/team-config/ /docs/dev/team-config/ 301
+/docs/team-config/ /docs/dev/share-a-site/ 301
 /docs/troubleshooting/ /docs/dev/troubleshooting/ 301
 /docs/getting-started /docs/dev/getting-started/ 301
 /docs/projects-and-https /docs/dev/projects-and-https/ 301
 /docs/php-versions /docs/dev/php-versions/ 301
 /docs/services /docs/dev/services/ 301
 /docs/mail /docs/dev/mail/ 301
-/docs/team-config /docs/dev/team-config/ 301
+/docs/team-config /docs/dev/share-a-site/ 301
 /docs/troubleshooting /docs/dev/troubleshooting/ 301
 # The v2 home page replaced /products.
 /products/ / 301
 /products / 301
+/docs/dev/team-config/ /docs/dev/share-a-site/ 301
+/docs/dev/team-config /docs/dev/share-a-site/ 301
+# Buttons across the site link to /github/.
+/github/ https://github.com/sudeep2003/kaarrot 302
+/github https://github.com/sudeep2003/kaarrot 302

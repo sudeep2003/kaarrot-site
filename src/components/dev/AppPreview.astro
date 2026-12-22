@@ -1,41 +1,129 @@
 ---
 import Icon from "../Icon.astro";
-import Mark from "../Mark.astro";
-import LogLines from "./LogLines.astro";
-import { appNav, appStats, appServices, appLog } from "./data";
+// Captures of the real app on sample data (public/images/app/). The demo in public/demo/dev/ is
+// the same app build with a stand-in backend; it is only downloaded when someone starts it.
+const screens = [
+  { id: "overview", label: "Overview", text: "See every service, project and warning at a glance." },
+  { id: "projects", label: "Projects", text: "Every project gets its own .test address, PHP version and HTTPS." },
+  { id: "php", label: "PHP", text: "Switch versions and turn extensions on or off." },
+  { id: "database", label: "Database", text: "Create databases, open phpMyAdmin or your own client, and make backups." },
+  { id: "mail", label: "Mail", text: "Every email your app sends lands here, never in a real inbox." },
+  { id: "logs", label: "Logs", text: "All your services in one live log." },
+];
 ---
-<section class="sec deep">
+<section class="sec deep" id="app">
   <div class="w">
-    <div class="appw">
-      <div class="appi">
-        <div class="appt"><Mark size={18} />Kaarrot · Fresh PHP Development<kbd>Ctrl K</kbd></div>
-        <div class="appb">
-          <div class="apps">{appNav.map((item) => <span class={item.active ? "on" : undefined}>{item.label}</span>)}</div>
-          <div class="appm">
-            <div class="row" style="justify-content:space-between">
-              <span style="font-weight:600">Overview</span>
-              <span class="sa"><Icon name="play" size={11} /> Start all</span>
-            </div>
-            <div class="row" style="gap:10px;align-items:stretch">
-              {appStats.map((s) => (
-                <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
-              ))}
-            </div>
-            <div>
-              {appServices.map((svc) => (
-                <div class="svc">
-                  <span><span class={svc.running ? "dot m-led" : "dot "} style={`background:${svc.running ? "#4ade80" : "#6e6e6e"}`} aria-hidden="true"></span> {svc.name}</span>
-                  <code>{svc.detail}</code>
-                </div>
-              ))}
-            </div>
-            <div class="logl">
-              <LogLines lines={appLog} />
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="hd c">
+      <span class="kick">// The app</span>
+      <h2 class="h2">Your whole PHP setup in one window.</h2>
     </div>
-    <p class="cap" style="text-align:center;margin-top:20px">Kaarrot · Fresh PHP Development</p>
+    <div class="ap" data-app>
+      <div class="aptabs" role="tablist" aria-label="Kaarrot Dev screens">
+        {screens.map((s, i) => (
+          <button type="button" role="tab" id={`ap-t-${s.id}`} aria-controls={`ap-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{s.label}</button>
+        ))}
+      </div>
+      <div class="apwin">
+        {screens.map((s, i) => (
+          <div role="tabpanel" id={`ap-${s.id}`} aria-labelledby={`ap-t-${s.id}`} hidden={i !== 0}>
+            <img
+              src={`/images/app/${s.id}-1180.webp`}
+              srcset={`/images/app/${s.id}-1180.webp 1180w, /images/app/${s.id}-2360.webp 2360w`}
+              sizes="(max-width:720px) 680px, (max-width:1264px) 92vw, 1100px"
+              width="1180" height="760" loading="lazy" decoding="async"
+              alt={`Kaarrot Dev, ${s.label} screen. ${s.text}`} />
+          </div>
+        ))}
+      </div>
+      <p class="bd aptext" aria-live="polite">{screens[0].text}</p>
+      <div class="row jc apgo">
+        <button type="button" class="btn btn-g m-lift" data-demo><Icon name="play" size={12} /> <span>Try the demo</span></button>
+      </div>
+      <p class="cap apnote">Sample data. The demo runs in your browser, nothing is installed.</p>
+    </div>
   </div>
 </section>
+
+<style>
+  .ap{max-width:1100px;margin:0 auto}
+  .aptabs{display:flex;justify-content:center;gap:4px;margin:0 auto 20px;padding:4px;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;background:#111;border:1px solid #242424;border-radius:14px}
+  .aptabs button{min-height:40px;padding:0 18px;border:0;border-radius:10px;background:none;color:#b0b0b0;font:500 14px Sora,sans-serif;white-space:nowrap;cursor:pointer;transition:color .2s,background .2s}
+  .aptabs button:hover{color:#f2f2f2}
+  .aptabs button[aria-selected="true"]{background:#242424;color:#f2f2f2}
+  .aptabs button:focus-visible{outline:2px solid #f7944f;outline-offset:-2px}
+  .apwin{overflow:hidden;border:1px solid #2e2e2e;border-radius:14px;background:#15181e;box-shadow:0 40px 90px rgba(0,0,0,.6);aspect-ratio:1180/760}
+  .apwin [role="tabpanel"]{height:100%}
+  .apwin [role="tabpanel"][hidden]{display:none}
+  .apwin img{display:block;width:100%;height:100%;object-fit:cover}
+  .apwin :global(iframe){display:block;width:1180px;height:760px;border:0;transform-origin:0 0}
+  .aptext{text-align:center;margin-top:22px!important;font-size:16px}
+  .apgo{margin-top:20px}
+  .apgo button{font-family:inherit;cursor:pointer}
+  .apgo button[data-open] :global(svg){display:none}
+  .apnote{text-align:center;margin-top:14px!important;color:#8f8f8f}
+  @media (max-width:900px){.apgo,.apnote{display:none}}
+  @media (max-width:720px){
+    .aptabs{justify-content:flex-start}
+    .aptabs button{padding:0 14px}
+    .apwin{overflow-x:auto;aspect-ratio:auto}
+    .apwin img{width:680px;height:auto}
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-app]")!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  const win = root.querySelector<HTMLElement>(".apwin")!;
+  const text = root.querySelector<HTMLElement>(".aptext")!;
+  const demo = root.querySelector<HTMLButtonElement>("[data-demo]")!;
+  const texts = panels.map((p) => p.querySelector("img")!.alt.split("screen. ")[1]);
+  let frame: HTMLIFrameElement | undefined;
+
+  const stopDemo = () => {
+    frame?.remove();
+    frame = undefined;
+    demo.removeAttribute("data-open");
+    demo.querySelector("span")!.textContent = "Try the demo";
+  };
+
+  const show = (n: number, focus = false) => {
+    stopDemo();
+    tabs.forEach((t, i) => {
+      t.setAttribute("aria-selected", String(i === n));
+      t.tabIndex = i === n ? 0 : -1;
+      panels[i].hidden = i !== n;
+    });
+    text.textContent = texts[n];
+    win.scrollLeft = 0;
+    if (focus) tabs[n].focus();
+  };
+
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(i));
+    t.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) show((i + step + tabs.length) % tabs.length, true);
+    });
+  });
+
+  // The app is laid out for 1180×760, so it is scaled to the window around it.
+  const fit = () => {
+    if (frame) frame.style.transform = `scale(${win.clientWidth / 1180})`;
+  };
+  addEventListener("resize", fit);
+
+  demo.addEventListener("click", () => {
+    if (frame) return show(0);
+    panels.forEach((p) => (p.hidden = true));
+    tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+    frame = document.createElement("iframe");
+    frame.src = "/demo/dev/";
+    frame.title = "Kaarrot Dev demo on sample data";
+    win.append(frame);
+    fit();
+    text.textContent = "This is the real app on sample data. Click around.";
+    demo.setAttribute("data-open", "");
+    demo.querySelector("span")!.textContent = "Close the demo";
+  });
+</script>

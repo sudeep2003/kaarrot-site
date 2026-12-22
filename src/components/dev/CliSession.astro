@@ -1,0 +1,138 @@
+---
+// A session of the real `kaarrot` command. Every output line follows the CLI's own print code.
+const pad = (s: string | number, n: number) => String(s).padEnd(n);
+const num = (s: string | number, n: number) => String(s).padStart(n);
+const service = (a: string, b: string, c: string | number, d: string | number) => `${pad(a, 12)} ${pad(b, 9)} ${num(c, 6)} ${num(d, 9)}`;
+const site = (a: string, b: string, c: string, d: string, e: string) => `${pad(a, 20)} ${pad(b, 26)} ${pad(c, 5)} ${pad(d, 7)} ${e}`;
+
+const steps: { cmd: string; out: string[] }[] = [
+  {
+    cmd: "kaarrot start-all",
+    out: [
+      "  mysql      running (:3306)",
+      "  mailpit    running (:1025)",
+      "  php        running (:9000)",
+      "  apache     running (:80)",
+      "  nginx      running (:8080)",
+      "5 service(s) running, 0 error(s)",
+    ],
+  },
+  { cmd: "kaarrot site add shop --php 8.4 --type laravel --ssl", out: ["Created shop → https://shop.test"] },
+  {
+    cmd: "kaarrot site ls",
+    out: [
+      site("NAME", "DOMAIN", "PHP", "NODE", "SSL"),
+      site("shop", "shop.test", "8.4", "global", "on"),
+      site("api", "api.test", "8.4", "global", "off"),
+      site("blog", "blog.test", "8.3", "global", "off"),
+    ],
+  },
+  { cmd: "kaarrot php use 8.4", out: ["PHP switched to 8.4"] },
+  { cmd: "kaarrot db create shop_testing", out: ["Created database shop_testing on MySQL"] },
+  {
+    cmd: "kaarrot status",
+    out: [
+      service("SERVICE", "STATE", "PORT", "MEM (MB)"),
+      service("apache", "running", 80, 12),
+      service("nginx", "running", 8080, 7),
+      service("mysql", "running", 3306, 214),
+      service("php", "running", 9000, 18),
+      service("mailpit", "running", 1025, "-"),
+    ],
+  },
+  {
+    cmd: "kaarrot tunnel start shop",
+    out: ["Starting a tunnel for shop.test via cloudflare…", "shop.test → https://amber-falcon-harbor-glide.trycloudflare.com"],
+  },
+];
+---
+<section class="sec ln" id="cli">
+  <div class="w">
+    <div class="hd">
+      <span class="kick">// The CLI</span>
+      <h2 class="h2">Prefer the terminal? Everything works there too.</h2>
+      <p class="lede">Start your services, add a site, switch PHP and share your work without opening the app.</p>
+    </div>
+    <div class="code" role="img" aria-label="A terminal running kaarrot commands: starting services, adding a Laravel site, switching PHP, creating a database and sharing the site on a public link">
+      <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
+      <div class="codec clit" data-cli>
+        {steps.map((s) => (
+          <div data-step>
+            <div class="cmd"><i>PS&gt; </i><span>{s.cmd}</span></div>
+            {s.out.map((line) => <div class="out">{line}</div>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .clit{height:430px;overflow:hidden auto;white-space:pre;line-height:1.75;scrollbar-width:none;scroll-behavior:auto}
+  .cmd{color:#f2f2f2}
+  .cmd i{font-style:normal;color:#f26b21}
+  .cmd.typing::after{content:"";display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:-.2em;background:#f2f2f2}
+  .out{min-height:1.75em}
+  [data-hide]{display:none}
+  @media (max-width:720px){.clit{height:340px;font-size:11.5px;padding:16px;overflow:auto}}
+</style>
+
+<script>
+  // Without JavaScript, or with reduced motion, the finished session above simply stays on screen.
+  const term = document.querySelector<HTMLElement>("[data-cli]")!;
+  const steps = [...term.querySelectorAll<HTMLElement>("[data-step]")].map((el) => ({
+    el,
+    cmd: el.querySelector<HTMLElement>(".cmd")!,
+    typed: el.querySelector<HTMLElement>(".cmd span")!,
+    text: el.querySelector(".cmd span")!.textContent!,
+    out: [...el.querySelectorAll<HTMLElement>(".out")],
+  }));
+  let visible = false;
+
+  // Waits, and holds still while the terminal is off screen.
+  const wait = async (ms: number) => {
+    do await new Promise((r) => setTimeout(r, ms));
+    while (!visible);
+  };
+  const down = () => (term.scrollTop = term.scrollHeight);
+
+  const play = async () => {
+    for (;;) {
+      for (const s of steps) {
+        s.el.toggleAttribute("data-hide", true);
+        s.typed.textContent = "";
+        s.out.forEach((o) => o.toggleAttribute("data-hide", true));
+      }
+      for (const s of steps) {
+        s.el.toggleAttribute("data-hide", false);
+        s.cmd.classList.add("typing");
+        down();
+        await wait(500);
+        for (let i = 1; i <= s.text.length; i++) {
+          s.typed.textContent = s.text.slice(0, i);
+          await wait(32);
+        }
+        await wait(350);
+        s.cmd.classList.remove("typing");
+        for (const o of s.out) {
+          o.toggleAttribute("data-hide", false);
+          down();
+          await wait(70);
+        }
+        await wait(900);
+      }
+      await wait(5000);
+    }
+  };
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let started = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !started) {
+        started = true;
+        play();
+      }
+    }, { threshold: 0.3 }).observe(term);
+  }
+</script>

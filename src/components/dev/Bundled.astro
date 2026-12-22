@@ -1,11 +1,10 @@
 ---
-import Confirm from "../Confirm.astro";
 import LogLines from "./LogLines.astro";
 import PhpSwitch from "../art/PhpSwitch.astro";
 import ServicesArt from "./ServicesArt.astro";
 import ScaffoldArt from "./ScaffoldArt.astro";
-import TomlArt from "./TomlArt.astro";
-import DeployArt from "./DeployArt.astro";
+import ShareArt from "./ShareArt.astro";
+import PortableArt from "./PortableArt.astro";
 import { tuiLog } from "./data";
 ---
 <section class="sec ln">
@@ -13,13 +12,13 @@ import { tuiLog } from "./data";
     <div class="hd">
       <span class="kick">// Everything bundled</span>
       <h2 class="h2">Everything a PHP project needs on Windows.</h2>
-      <p class="lede">No installers to chain, no config files to hunt down. Kaarrot ships the whole stack and manages it from one window, the CLI or the TUI.</p>
+      <p class="lede">No installers to chain, no config files to hunt down. Kaarrot ships the whole stack and manages it from one window or the CLI.</p>
     </div>
     <div class="g12">
       <div class="card cb s8">
         <div class="ct">
           <h3 class="h3 h3b">PHP version switching</h3>
-          <p class="bd">PHP 7.4 through 8.4, pinned per project. Extensions and Xdebug toggled from the app or the CLI.</p>
+          <p class="bd">PHP 8.2 through 8.5, pinned per project. Extensions and Xdebug toggled from the app or the CLI.</p>
         </div>
         <div class="ba">
           <PhpSwitch />
@@ -32,7 +31,7 @@ import { tuiLog } from "./data";
         </div>
         <div class="ct">
           <h3 class="h3">Local server, databases and mail</h3>
-          <p class="bd">Nginx with trusted SSL, MySQL, MariaDB, PostgreSQL, MongoDB, Redis and a mail catcher.</p>
+          <p class="bd">Apache and Nginx with trusted SSL, MySQL, MariaDB, PostgreSQL (preview), Redis and a mail catcher.</p>
         </div>
       </div>
 
@@ -56,27 +55,28 @@ import { tuiLog } from "./data";
         </div>
         <div class="ct">
           <h3 class="h3">TUI inspector</h3>
+          <span class="bdg" style="align-self:flex-start">Coming soon</span>
           <p class="bd">Tail logs, watch SQL queries with timings, list routes and follow queue jobs.</p>
         </div>
       </div>
 
       <div class="card ca cs s3">
         <div class="az s">
-          <TomlArt />
+          <ShareArt />
         </div>
         <div class="ct">
-          <h3 class="h3">kaarrot.toml team config</h3>
-          <p class="bd">Commit one file. Every teammate gets the same PHP, services and domains with kaarrot up.</p>
+          <h3 class="h3">Share a site</h3>
+          <p class="bd">Put a local project on a public link through Cloudflare or ngrok, so a client can open it.</p>
         </div>
       </div>
 
       <div class="card ca cs s3">
         <div class="az s">
-          <DeployArt />
+          <PortableArt />
         </div>
         <div class="ct">
-          <h3 class="h3">Kaarrot Deploy</h3>
-          <p class="bd">Bring your own VPS. Zero-downtime releases, rollbacks and env sync over SSH.<Confirm block>[Confirm: shipped or planned]</Confirm></p>
+          <h3 class="h3">Portable mode</h3>
+          <p class="bd">Keep Kaarrot, its settings and your databases in one folder, on any drive you like.</p>
         </div>
       </div>
     </div>

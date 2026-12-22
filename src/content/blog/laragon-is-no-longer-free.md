@@ -29,6 +29,6 @@ If you build sites for clients, work at an agency or use Laragon at your job, th
 
 ## Where Kaarrot fits
 
-We built Kaarrot as a free, open-source (Apache-2.0) PHP environment for Windows. It runs PHP, Nginx, databases and a mail catcher as native processes, gives every project a `.test` domain with trusted HTTPS, and lets each project pin its own PHP version. It comes as a desktop app, a CLI and a terminal UI.
+We built Kaarrot as a free, open-source (AGPL-3.0) PHP environment for Windows. It runs PHP, Apache, Nginx, databases and a mail catcher as native processes, gives every project a `.test` domain with trusted HTTPS, and lets each project pin its own PHP version. It comes as a desktop app and a CLI.
 
 See the full [Kaarrot vs Laragon comparison](/compare/laragon/).

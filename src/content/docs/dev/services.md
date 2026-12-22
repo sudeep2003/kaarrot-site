@@ -1,17 +1,23 @@
 ---
 title: Databases and services
-description: Run Nginx, MySQL and other services locally on Windows with Kaarrot, with default database credentials and backups.
+description: Run Apache, Nginx, MySQL and other services locally on Windows with Kaarrot, with default database credentials and backups.
 group: Guides
 order: 4
 ---
 
-Nginx, PHP and MySQL are installed by default. Other services install from the **Services** screen when you first start them, so the base install stays small.
+Kaarrot runs Apache on ports 80 and 443 and Nginx on 8080 and 8443, side by side. It also runs MySQL, MariaDB, Redis and the Mailpit mail catcher. PostgreSQL is in preview.
 
-Services run as background processes under your user account, not as Windows services, so they stop when you quit Kaarrot from the tray.
+Each service is downloaded when you first install it, so the base install stays small.
+
+```powershell
+kaarrot status
+kaarrot start-all
+kaarrot stop-all
+```
 
 ## Database credentials
 
-The **Database** screen lists databases per engine, lets you create and drop them, and copies a connection string for your framework. The default credentials are the same for every engine:
+The **Database** screen lists your databases and lets you create and drop them. The default login for MySQL and MariaDB is:
 
 ```ini
 DB_HOST=127.0.0.1
@@ -19,12 +25,16 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-The password is empty by default.
+The password is empty by default. The **Database** screen shows each server's port.
+
+## Bring data from another tool
+
+Changing the settings only connects your project to Kaarrot's database. Data that lives in another tool's MySQL stays there. Export it from that tool, create a database in Kaarrot and load the export into it.
 
 ## Backups
 
-Backups use each engine's own dump tool (`mysqldump`, `pg_dump`, `mongodump`) and are saved to:
+Start a backup from the **Database** screen. Unless you choose another folder, backups are saved to:
 
 ```text
-%USERPROFILE%\Kaarrot\backups\
+%LOCALAPPDATA%\com.kaarrot.app\backups\
 ```

@@ -6,13 +6,12 @@ import Icon from "../../components/Icon.astro";
 
 const rows = [
   ["Price", "Free for everyone", "Free for non-commercial use without a licence; paid licence for commercial work"],
-  ["Licence", "Open source, Apache-2.0", "Proprietary licence from version 7"],
+  ["Licence", "Open source, AGPL-3.0", "Proprietary licence from version 7"],
   ["Platform", "Windows 10/11", "Windows"],
   ["Pretty local URLs", ".test domains with trusted HTTPS", "Yes (app.test)"],
   ["PHP version per project", "Yes, pinned per project", "Switch from the menu"],
   ["Mail catcher", "Built in", "Available"],
-  ["Interfaces", "Desktop app, CLI and TUI", "Desktop app"],
-  ["Shared team config", "kaarrot.toml", "No"],
+  ["Interfaces", "Desktop app and CLI", "Desktop app"],
 ];
 const stay = [
   "You already own a Laragon licence and your setup works. There is no rush to move.",
@@ -21,8 +20,8 @@ const stay = [
 const pick = [
   "You do client or company work and want a tool with no licence cost.",
   "You want the source code and an open-source licence.",
-  "You prefer to script your setup from a CLI or watch logs and queries in a terminal UI.",
-  "Your team wants one committed config file so every machine matches.",
+  "You prefer to script your setup from a CLI.",
+  "You want to keep your projects in the folders they are in now.",
 ];
 const schema = {
   "@context": "https://schema.org",
@@ -98,6 +97,6 @@ const schema = {
         </div>
       </div>
     </section>
-    <ContentCta title="Switch from Laragon in an afternoon." text="Install Kaarrot Dev, link your project folders and keep your .test URLs. No licence, no popup." />
+    <ContentCta title="Switch from Laragon in an afternoon." text="Install Kaarrot Dev, add your project folders and keep your .test URLs. No licence, no popup." />
   </main>
 </BaseLayout>

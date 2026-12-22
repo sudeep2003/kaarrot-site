@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/Base.astro";
 import Hero from "../components/dev/Hero.astro";
 import Marquee from "../components/Marquee.astro";
 import AppPreview from "../components/dev/AppPreview.astro";
+import CliSession from "../components/dev/CliSession.astro";
 import Downloads from "../components/dev/Downloads.astro";
 import Bundled from "../components/dev/Bundled.astro";
 import Versions from "../components/dev/Versions.astro";
@@ -17,7 +18,7 @@ const shownFaqs = SHOW_CONFIRM ? faqs : answeredFaqs;
 
 const title = "Kaarrot Dev: free PHP dev environment for Windows";
 const description =
-  "Kaarrot Dev is a free, open-source local PHP development environment for Windows, with a desktop app, a CLI and a TUI. Import your Laragon setup in one click.";
+  "Kaarrot Dev is a free, open-source local PHP development environment for Windows, with a desktop app and a CLI. Your projects stay in the folders they are in now.";
 
 const schema = [
   {
@@ -29,7 +30,7 @@ const schema = [
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Windows 10, Windows 11 (64-bit)",
     downloadUrl,
-    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    license: "https://www.gnu.org/licenses/agpl-3.0.html",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   },
@@ -50,6 +51,7 @@ const schema = [
     <Marquee label="Works with" items={worksWith} />
     <AppPreview />
     <Downloads />
+    <CliSession />
     <Bundled />
     <Versions />
     <Import />

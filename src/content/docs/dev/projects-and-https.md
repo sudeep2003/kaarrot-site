@@ -5,23 +5,29 @@ group: Guides
 order: 2
 ---
 
-Every folder you link gets a `.test` host. Kaarrot resolves these through a local DNS responder, so it never edits your Windows `hosts` file.
+Every project gets a `.test` address. Kaarrot adds it to your Windows `hosts` file, so Windows asks for administrator approval when you add or remove a site.
 
 ## Project settings
 
 | Setting | What it does |
 |---|---|
-| Document root | Detected automatically (`public\`, `web\` or the folder itself). You can override it per project. |
-| PHP version | Uses the global version unless the project pins its own. See [PHP versions](/docs/dev/php-versions/). |
-| HTTPS | On by default, with a certificate signed by Kaarrot's local root. |
-| Aliases | Extra hosts, such as `admin.my-shop.test`, that point at the same root. |
+| Document root | Set when you create the project: `public\` for a new Laravel app, or the folder itself for WordPress and plain PHP. |
+| PHP version | Chosen when you add the project. You can change it later. See [PHP versions](/docs/dev/php-versions/). |
+| HTTPS | Turn it on per project. The certificate is signed by Kaarrot's local authority. |
+| Domains | Extra addresses, such as `admin.my-shop.test`, that open the same project. |
 
 ## How HTTPS works
 
-On first run Kaarrot creates a local certificate authority and adds it to **Current User → Trusted Root** in the Windows certificate store. Each project then gets a certificate signed by that authority, so Chrome and Edge show a padlock with no warning.
+Kaarrot creates a certificate authority on your computer and signs a certificate for each project with it. Trust it once, and `https://` sites open without a warning:
+
+```powershell
+kaarrot ssl trust
+```
+
+Windows asks you to approve the change. Restart your browser afterwards.
 
 ### Firefox
 
-Firefox keeps its own trust store. It uses the Windows store only when `security.enterprise_roots.enabled` is `true`. Kaarrot sets this for you, but Firefox needs a restart afterwards.
+If Firefox still shows a warning, open `about:config`, set `security.enterprise_roots.enabled` to `true` and restart it. Firefox then uses the certificates Windows trusts.
 
-Removing Kaarrot also removes the root certificate.
+Uninstalling Kaarrot also removes that trust.

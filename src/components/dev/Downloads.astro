@@ -10,8 +10,8 @@ const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
   <div class="w">
     <div class="hd">
       <span class="kick">// Downloads</span>
-      <h2 class="h2">GUI, CLI and TUI. Pick one or take all.</h2>
-      <p class="lede">One installer gives you all three, sharing the same PHP and service binaries.</p>
+      <h2 class="h2">Desktop app and CLI. Pick one or take both.</h2>
+      <p class="lede">The main installer includes both. Prefer the terminal? The CLI also comes on its own.</p>
     </div>
     <div class="g3">
       {downloads.map((d) => {
@@ -26,7 +26,7 @@ const art = { gui: DesktopGuiArt, cli: CliArt, tui: TuiArt };
               <h3 class="h3 h3b" style="font-size:22px">{d.title}</h3>
               <p class="bd">{d.body}</p>
               <div style="margin-top:auto;padding-top:8px">
-                <a class="btn btn-g m-lift" href={downloadUrl}>Download .exe</a>
+                {d.soon ? <span class="bdg">Coming soon</span> : <a class="btn btn-g m-lift" href={downloadUrl}>Download .exe</a>}
               </div>
             </div>
           </div>
