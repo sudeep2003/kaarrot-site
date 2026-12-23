@@ -4,16 +4,28 @@ import "../styles/content.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
+// Social preview images (1200×630) in public/og. Give a file a new name when it changes: social apps cache the old one.
+const OG_ALT = {
+  home: "Kaarrot: Tools to build, run and grow.",
+  dev: "Kaarrot Dev: A free, open-source PHP dev environment for Windows.",
+  form: "Kaarrot Form: Turn your static site’s form into leads.",
+  chat: "Kaarrot Chat: Answer every visitor. Win more customers.",
+  pricing: "Kaarrot Pricing: Simple pricing for every Kaarrot tool.",
+};
+type OgKey = keyof typeof OG_ALT;
+const OG_BY_ACTIVE = { home: "home", dev: "dev", form: "form", chat: "chat", pricing: "pricing", docs: "dev", blog: "dev", none: "home" } as const;
+
 interface Props {
   title: string;
   description: string;
   active?: "home" | "dev" | "chat" | "form" | "pricing" | "docs" | "blog" | "none";
-  image?: string;
+  /** Overrides the social preview image picked from `active`. */
+  og?: OgKey;
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description, active = "home", image = "/og.png", schema } = Astro.props;
+const { title, description, active = "home", og = OG_BY_ACTIVE[active], schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const ogImage = new URL(`/og/${og}.png`, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -34,6 +46,10 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_ALT[og]} />
     <meta name="twitter:card" content="summary_large_image" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>

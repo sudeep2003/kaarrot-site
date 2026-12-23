@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { app } = Astro.props;
 ---
-<BaseLayout title={`${app.name} docs`} description={`Docs for ${app.name} are on the way. ${app.description}`} active="docs">
+<BaseLayout title={`${app.name} docs`} description={`Docs for ${app.name} are on the way. ${app.description}`} active="docs" og={app.key}>
   <main id="main">
     <DocsShell app={app.key}>
       <div class="crumb"><a href="/docs/">Docs</a><span>/</span><span style="color:#f2f2f2">{app.label}</span></div>
