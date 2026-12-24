@@ -6,7 +6,7 @@ import { insideCards } from "./data";
     <div class="sp h">
       <div class="ctr">
         <img
-          class="m-fs rimg"
+          class="m-fs block w-full h-auto mx-auto"
           src="/images/chat/chat-machine.webp"
           alt="Kaarrot Chat drawn as a desk machine: a screen with a chat, a counter reading 100, a bell, and a printed answer with its source"
           width="942"
@@ -23,7 +23,7 @@ import { insideCards } from "./data";
         <div class="g2" style="width:100%">
           {
             insideCards.map((card) => (
-              <div class="card cp">
+              <div class="card p-6 max-md:p-5 flex flex-col gap-1.5">
                 <h3 class="h3" style="font-size:16px">{card.title}</h3>
                 <p class="bd" style="font-size:13.5px">{card.body}</p>
               </div>

@@ -7,10 +7,10 @@ import { steps } from "./data";
       <span class="kick">// How it works</span>
       <h2 class="h2">How Kaarrot Chat works: from your website to an answer.</h2>
     </div>
-    <div class="hs">
-      <div class="hsi">
+    <div class="w-full">
+      <div>
         <img
-          class="m-fs rimg"
+          class="m-fs block w-full h-auto mx-auto"
           src="/images/chat/chat-desk.webp"
           alt="A desk with four stations: your content syncing, an answer with its source on a visitor screen, an honest no, and the team inbox"
           width="1200"
@@ -23,7 +23,7 @@ import { steps } from "./data";
       {
         steps.map((step, i) => (
           <div class:list={["stp", { on: i === 0 }]} style={`--d:${i * 3}s`}>
-            <span class="stn">{step.label}</span>
+            <span class="font-mono text-[12px] text-brand">{step.label}</span>
             <h3 class="h3">{step.title}</h3>
             <p class="bd">{step.body}</p>
           </div>

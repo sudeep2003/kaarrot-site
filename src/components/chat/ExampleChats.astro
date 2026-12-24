@@ -17,7 +17,7 @@ import { exampleChats } from "./data";
               Chat
               <em><span class="dot" style="background:#4ade80" aria-hidden="true" />Online</em>
             </div>
-            <div class="chatb">
+            <div class="p-4 flex flex-col gap-2.5">
               <div class="msg me">
                 <div class="msgw">Visitor · {chat.time}</div>
                 {chat.question}
@@ -29,7 +29,7 @@ import { exampleChats } from "./data";
                 </div>
                 {chat.answer}
                 <div>
-                  <span class={chat.footer.kind === "source" ? "srcp" : "ptp"}>{chat.footer.label}</span>
+                  <span class={chat.footer.kind === "source" ? "mt-2 inline-flex bg-[rgba(242,107,33,.14)] text-glow rounded-[99px] py-1 px-2.5 font-mono font-normal text-[11.5px] leading-[normal]" : "mt-2.5 inline-flex min-h-9 items-center border border-edge rounded-[9px] px-3 text-[13px] font-semibold"}>{chat.footer.label}</span>
                 </div>
               </div>
             </div>

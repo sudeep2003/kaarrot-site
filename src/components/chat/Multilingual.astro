@@ -18,7 +18,7 @@ import { languageChats } from "./data";
               Chat
               <em lang={chat.lang} style="color:#cfcfcf">{chat.name}</em>
             </div>
-            <div class="chatb" lang={chat.lang} dir={chat.rtl ? "rtl" : undefined}>
+            <div class="p-4 flex flex-col gap-2.5" lang={chat.lang} dir={chat.rtl ? "rtl" : undefined}>
               <div class="msg me">{chat.question}</div>
               <div class="msg">
                 <div class="msgw"><span class="bdg on">Source found</span></div>
