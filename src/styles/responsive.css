@@ -19,7 +19,7 @@
 @media (min-width:721px) and (max-width:1040px){
 .g3:has(>.chatp):has(>.pl){grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3:has(>.chatp)>.pl{grid-column:1/-1}.g3:has(>.chatp)>.pl>*{max-width:440px!important}
-.apps3>:first-child{grid-column:1/-1}
+
 }
 @media (min-width:721px) and (max-width:900px){
 .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "a";padding-top:56px;row-gap:32px}

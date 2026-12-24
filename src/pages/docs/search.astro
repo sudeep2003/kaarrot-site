@@ -75,17 +75,17 @@ import { APPS } from "../../lib/docs";
     const shown = app === "all" ? hits : hits.filter((h) => h.e.app === app);
     summary.textContent = ts.length ? `${shown.length} result${shown.length === 1 ? "" : "s"} for “${input.value.trim()}”` : "";
     if (!ts.length) {
-      list.innerHTML = `<p class="res-empty">Type to search every Kaarrot guide.</p>`;
+      list.innerHTML = `<p class="py-10 text-muted">Type to search every Kaarrot guide.</p>`;
       return;
     }
     if (!shown.length) {
-      list.innerHTML = `<p class="res-empty">No results. Try fewer words, or <a href="/docs/">browse the docs</a>.</p>`;
+      list.innerHTML = `<p class="py-10 text-muted">No results. Try fewer words, or <a href="/docs/">browse the docs</a>.</p>`;
       return;
     }
     list.innerHTML = shown
       .map(
         ({ e }) =>
-          `<a class="res" href="${e.url}"><span><span class="apptag">${e.app.toUpperCase()}</span></span><div class="col" style="gap:6px"><span class="cap">${esc(e.app[0].toUpperCase() + e.app.slice(1))} / ${esc(e.group)}</span><h2 class="h3" style="font-size:18px">${mark(e.title, ts)}</h2><p class="bd">${mark(snippet(e, ts), ts)}</p></div></a>`,
+          `<a class="res" href="${e.url}"><span><span class="inline-flex items-center min-h-6 px-[9px] rounded-[7px] bg-raised font-mono font-semibold text-[11px] leading-[normal] text-glow tracking-[.04em]">${e.app.toUpperCase()}</span></span><div class="col" style="gap:6px"><span class="cap">${esc(e.app[0].toUpperCase() + e.app.slice(1))} / ${esc(e.group)}</span><h2 class="h3" style="font-size:18px">${mark(e.title, ts)}</h2><p class="bd">${mark(snippet(e, ts), ts)}</p></div></a>`,
       )
       .join("");
   }

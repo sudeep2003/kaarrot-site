@@ -24,7 +24,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: 
         </div>
         {featured && (
           <a class="card feat m-lift" href={`/blog/${featured.id}/`}>
-            <div class="featt">
+            <div class="p-10 flex flex-col gap-[18px] items-start justify-center max-md:p-6">
               <div class="flex flex-wrap gap-3 items-center" style="gap:10px">
                 <span class="tag o">Latest</span>
                 <span class="tag">{featured.data.tag}</span>

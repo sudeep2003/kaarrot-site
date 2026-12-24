@@ -3,7 +3,7 @@ import { APPS, type AppKey } from "../../lib/docs";
 interface Props { active: AppKey }
 const { active } = Astro.props;
 ---
-<nav class="sw" aria-label="Choose app">
+<nav class="grid grid-cols-3 gap-1 p-1 bg-surface border border-line rounded-[12px]" aria-label="Choose app">
   {APPS.map((app) =>
     app.key === active ? (
       <a class="swt on" href={`/docs/${app.key}/`} aria-current="page">{app.label}</a>

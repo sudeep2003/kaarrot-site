@@ -31,10 +31,10 @@ const schema = {
       <div class="col" style="gap:16px;margin:20px 0 36px">
         <h1 class="h1" style="font-size:clamp(34px,3.6vw,48px)">{title}</h1>
         <p class="lede" style="max-width:640px">{description}</p>
-        <div class="flex flex-wrap items-center gap-x-[18px] gap-y-2 font-mono font-normal text-[12px] leading-[normal] text-muted"><span class="apptag">DEV</span><span>Windows 10 and 11</span><span>·</span><span>{readingTime(doc.body ?? "")} min read</span></div>
+        <div class="flex flex-wrap items-center gap-x-[18px] gap-y-2 font-mono font-normal text-[12px] leading-[normal] text-muted"><span class="inline-flex items-center min-h-6 px-[9px] rounded-[7px] bg-raised font-mono font-semibold text-[11px] leading-[normal] text-glow tracking-[.04em]">DEV</span><span>Windows 10 and 11</span><span>·</span><span>{readingTime(doc.body ?? "")} min read</span></div>
       </div>
       <div class="pr"><Content /></div>
-      <div class="pager">
+      <div class="grid grid-cols-2 gap-4 mt-12 max-md:grid-cols-1">
         {prev ? (
           <a class="card pg m-lift" href={docHref(prev)}><span class="cap"><span style="display:inline-flex;transform:scaleX(-1)"><Icon name="arrow" size={14} /></span> Previous</span><span class="h3" style="font-size:17px">{prev.data.title}</span></a>
         ) : (

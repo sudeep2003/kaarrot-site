@@ -7,4 +7,4 @@ const paths: Record<AppKey, string> = {
   form: '<rect x="3" y="2" width="10" height="12" rx="2"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>',
 };
 ---
-<span class="appic"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[Astro.props.app]} /></span>
+<span class="size-11 rounded-[12px] bg-raised border border-edge flex items-center justify-center text-brand"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={paths[Astro.props.app]} /></span>

@@ -34,7 +34,7 @@ const apps = await Promise.all(
         <div class="prh">
           <div class="hd"><span class="kick">// Choose an app</span><h2 class="h2">Three apps, one docs site</h2></div>
         </div>
-        <div class="apps3">
+        <div class="grid grid-cols-3 gap-6 items-start max-xl:grid-cols-2 max-md:grid-cols-1 md:max-xl:[&>:first-child]:col-span-full">
           {apps.map((app) => (
             <div class:list={["card appc", { off: !app.live }]}>
               <div class="flex flex-wrap gap-3 items-center" style="justify-content:space-between">
