@@ -32,9 +32,9 @@ const current = (key: string) => (active === key ? "page" : undefined);
 const onProduct = products.some((p) => p.key === active);
 ---
 <header class="nav">
-  <nav aria-label="Main" class="w navi">
+  <nav aria-label="Main" class="w flex items-center gap-x-5 gap-y-2 min-h-16 max-lg:gap-x-3 max-[361px]:gap-x-2">
     <a class="logo" href="/"><Mark size={26} />kaarrot</a>
-    <div class="nls">
+    <div class="flex gap-0.5 grow max-lg:hidden">
       <details class="nd">
         <summary class:list={["nl", { on: onProduct }]}>Products <Icon name="down" size={12} /></summary>
         {/* data-show picks the picture: the current product page, otherwise Dev. */}
@@ -58,7 +58,7 @@ const onProduct = products.some((p) => p.key === active);
         <a class:list={["nl", { on: active === l.key }]} href={l.href} aria-current={current(l.key)}>{l.label}</a>
       ))}
     </div>
-    <div class="nrs">
+    <div class="flex gap-0.5 max-lg:hidden">
       <a class="nl" href={GITHUB}>GitHub</a>
       <a class="nl" href={LOGIN}>Form login</a>
     </div>
