@@ -33,7 +33,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
         </div>
       </div>
     </section>
-    <section class="sec ln" style="padding-top:72px">
+    <section class="sec border-t border-line" style="padding-top:72px">
       <div class="w">
         <div class="prh">
           <div class="hd"><span class="kick">// Guides</span><h2 class="h2">Everything in Kaarrot Dev</h2></div>
@@ -42,14 +42,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
         <div class="g3">
           {docs.map((doc, i) => (
             <a class="card dc m-lift" href={docHref(doc)}>
-              <span class="dn">{pad(i + 1)} · {doc.data.group}</span>
+              <span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">{pad(i + 1)} · {doc.data.group}</span>
               <h3 class="h3">{doc.data.title}</h3>
               <p class="bd">{doc.data.description}</p>
               <span class="tl">Read <Icon name="arrow" size={16} /></span>
             </a>
           ))}
           <div class="card dc dcwide" style="background:#050505;border-style:dashed">
-            <span class="dn">// CLI</span>
+            <span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">// CLI</span>
             <h3 class="h3">Prefer the terminal?</h3>
             <p class="bd">Every guide shows the app steps and the matching <code style="color:#f7944f">kaarrot</code> command.</p>
             <a class="tl" href="/github/">View the source on GitHub <Icon name="arrow" size={16} /></a>

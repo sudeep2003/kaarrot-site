@@ -20,7 +20,7 @@ const { app } = Astro.props;
         <span class="kick">// {app.name} docs</span>
         <h1 class="h1" style="font-size:clamp(34px,3.6vw,48px)">Docs are on the way.</h1>
         <p class="lede">{app.description} Guides for {app.name} are being written. Until then, see the product page or contact us with any question.</p>
-        <div class="row">
+        <div class="flex flex-wrap gap-3 items-center">
           <a class="btn btn-s m-lift" href={`/${app.key}/`}>See {app.name} <Icon name="arrow" size={16} /></a>
           <a class="btn btn-g m-lift" href="/contact/">Contact us</a>
         </div>

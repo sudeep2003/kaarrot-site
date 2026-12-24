@@ -35,7 +35,7 @@ const schema = {
       <div class="w">
         <div class="col" style="gap:20px;max-width:860px">
           <div class="crumb"><a href="/blog/">← Blog</a></div>
-          <div class="row" style="gap:10px">
+          <div class="flex flex-wrap gap-3 items-center" style="gap:10px">
             <span class:list={["tag", { o: tag === "News" }]}>{tag}</span>
             <time class="cap" datetime={pubDate.toISOString()}>{fmt(pubDate)}</time>
             <span class="cap">· {readingTime(post.body ?? "")} min read</span>
@@ -52,7 +52,7 @@ const schema = {
         </div>
       </div>
     </section>
-    <div class="ln"><div class="w layout" style="padding-top:48px;justify-content:space-between">
+    <div class="border-t border-line"><div class="w layout" style="padding-top:48px;justify-content:space-between">
       <article class="main pr"><Content /></article>
       {toc.length > 0 && (
         <aside class="toc" aria-label="On this page" style="padding-top:8px">
@@ -60,7 +60,7 @@ const schema = {
           {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
           <div style="height:20px" />
           <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">Share</span>
-          <div class="row" style="gap:8px">
+          <div class="flex flex-wrap gap-3 items-center" style="gap:8px">
             <a class="fl" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} rel="noopener">X</a>
             <a class="fl" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener">LinkedIn</a>
           </div>
@@ -68,13 +68,13 @@ const schema = {
       )}
     </div></div>
     {more.length > 0 && (
-      <section class="sec ln deep">
+      <section class="sec border-t border-line bg-deep">
         <div class="w">
           <div class="prh"><h2 class="h3b">Keep reading</h2><a class="tl" href="/blog/">All posts <Icon name="arrow" size={16} /></a></div>
           <div class="g2" style="gap:24px">
             {more.map((p) => (
               <a class="card dc m-lift" href={`/blog/${p.id}/`}>
-                <div class="row" style="gap:10px"><span class:list={["tag", { o: p.data.tag === "News" }]}>{p.data.tag}</span><time class="cap" datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></div>
+                <div class="flex flex-wrap gap-3 items-center" style="gap:10px"><span class:list={["tag", { o: p.data.tag === "News" }]}>{p.data.tag}</span><time class="cap" datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></div>
                 <h3 class="h3">{p.data.title}</h3>
                 <p class="bd">{p.data.description}</p>
                 <span class="tl">Read <Icon name="arrow" size={16} /></span>

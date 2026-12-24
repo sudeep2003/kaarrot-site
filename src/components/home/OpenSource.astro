@@ -11,7 +11,7 @@ const prompt = "color:#f26b21";
 const cmd = "color:#f2f2f2";
 const ok = "color:#4ade80";
 ---
-<section class="sec ln">
+<section class="sec border-t border-line">
   <div class="w">
     <div class="sp h">
       <div class="peek">
@@ -36,7 +36,7 @@ const ok = "color:#4ade80";
         <span class="kick">// Open source</span>
         <h2 class="h2">Kaarrot Dev is built in the open.</h2>
         <p class="lede">Kaarrot Dev is written in Rust and released under AGPL-3.0. Read the code, report a bug or send a pull request.</p>
-        <div class="row">
+        <div class="flex flex-wrap gap-3 items-center">
           <a class="btn btn-g m-lift" href="/github/">View Kaarrot Dev on GitHub</a>
           {released && <span class="cap"><Icon name="star" size={12} /> {LAUNCH.stars} · latest {LAUNCH.version}</span>}
         </div>

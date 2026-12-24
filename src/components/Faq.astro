@@ -11,7 +11,7 @@ interface Props {
 }
 const { kicker, title, items, ln = true } = Astro.props;
 ---
-<section class={ln ? "sec ln" : "sec"}>
+<section class={ln ? "sec border-t border-line" : "sec"}>
   <div class="w">
     <div class="hd c">
       <span class="kick">{kicker}</span>

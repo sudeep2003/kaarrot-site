@@ -11,7 +11,7 @@ const screens = [
   { id: "logs", label: "Logs", text: "All your services in one live log." },
 ];
 ---
-<section class="sec deep" id="app">
+<section class="sec bg-deep" id="app">
   <div class="w">
     <div class="hd c">
       <span class="kick">// The app</span>
@@ -36,7 +36,7 @@ const screens = [
         ))}
       </div>
       <p class="bd aptext" aria-live="polite">{screens[0].text}</p>
-      <div class="row jc apgo">
+      <div class="flex flex-wrap gap-3 items-center justify-center apgo">
         <button type="button" class="btn btn-g m-lift" data-demo><Icon name="play" size={12} /> <span>Try the demo</span></button>
       </div>
       <p class="cap apnote">Sample data. The demo runs in your browser, nothing is installed.</p>

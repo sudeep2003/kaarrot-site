@@ -24,14 +24,14 @@ const links = [
             <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
             <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot open <span data-path>/this-page</span></span><br /><span class="p">✗</span> 404: no route for <span data-path>/this-page</span><br /><span class="c"># try /docs or /blog</span></div>
           </div>
-          <div class="row jc">
+          <div class="flex flex-wrap gap-3 items-center justify-center">
             <a class="btn btn-s m-lift" href="/">Go home</a>
             <a class="btn btn-g m-lift" href="/docs/">Browse the docs</a>
           </div>
         </div>
         <div class="g4 q404" style="margin-top:72px">
           {links.map((l) => (
-            <a class="card dc m-lift" href={l.href}><span class="dn">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
+            <a class="card dc m-lift" href={l.href}><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
           ))}
         </div>
       </div>

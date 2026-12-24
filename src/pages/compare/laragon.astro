@@ -38,14 +38,14 @@ const schema = {
           <span class="kick">// Compare</span>
           <h1 class="h1 home">Kaarrot vs Laragon</h1>
           <p class="lede" style="max-width:660px">Laragon has been a favourite for PHP on Windows for years. From version 7 it needs a licence for commercial work. Kaarrot covers the same daily jobs and stays free and open source.</p>
-          <div class="row jc">
+          <div class="flex flex-wrap gap-3 items-center justify-center">
             <a class="btn btn-s m-lift" href="/dev/">Get Kaarrot Dev</a>
             <a class="btn btn-g m-lift" href="/blog/laragon-is-no-longer-free/">Read: what changed in Laragon 7</a>
           </div>
         </div>
       </div>
     </section>
-    <section class="sec ln" style="padding-top:64px">
+    <section class="sec border-t border-line" style="padding-top:64px">
       <div class="w">
         <div class="prh">
           <div class="hd"><span class="kick">// Side by side</span><h2 class="h2">The daily jobs, compared</h2></div>
@@ -53,11 +53,11 @@ const schema = {
         </div>
         <div class="tw">
           <table class="cmp">
-            <caption class="vh">Kaarrot compared with Laragon 7 and later</caption>
+            <caption class="sr-only">Kaarrot compared with Laragon 7 and later</caption>
             <thead>
               <tr>
-                <th scope="col"><span class="vh">Feature</span></th>
-                <th scope="col" class="kc"><span class="row" style="gap:8px"><Mark size={20} />Kaarrot</span></th>
+                <th scope="col"><span class="sr-only">Feature</span></th>
+                <th scope="col" class="kc"><span class="flex flex-wrap gap-3 items-center" style="gap:8px"><Mark size={20} />Kaarrot</span></th>
                 <th scope="col">Laragon 7+</th>
               </tr>
             </thead>
@@ -70,7 +70,7 @@ const schema = {
         </div>
       </div>
     </section>
-    <section class="sec ln deep">
+    <section class="sec border-t border-line bg-deep">
       <div class="w">
         <div class="sp top">
           <div class="col"><span class="kick">// What changed</span><h2 class="h2">Laragon 7 brought in paid licences</h2></div>
@@ -81,16 +81,16 @@ const schema = {
         </div>
       </div>
     </section>
-    <section class="sec ln">
+    <section class="sec border-t border-line">
       <div class="w">
         <div class="vs">
           <div class="card vsc">
-            <span class="dn">// Stay on Laragon if</span>
+            <span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">// Stay on Laragon if</span>
             <h2 class="h3b">It already works for you</h2>
             <ul>{stay.map((s) => <li><Icon name="check" size={16} /><span>{s}</span></li>)}</ul>
           </div>
           <div class="card vsc hot">
-            <span class="dn">// Pick Kaarrot if</span>
+            <span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">// Pick Kaarrot if</span>
             <h2 class="h3b">You want it free and scriptable</h2>
             <ul>{pick.map((s) => <li><Icon name="check" size={16} /><span>{s}</span></li>)}</ul>
           </div>
