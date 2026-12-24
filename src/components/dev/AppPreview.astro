@@ -29,7 +29,7 @@ const screens = [
             <img
               src={`/images/app/${s.id}-1180.webp`}
               srcset={`/images/app/${s.id}-1180.webp 1180w, /images/app/${s.id}-2360.webp 2360w`}
-              sizes="(max-width:720px) 680px, (max-width:1264px) 92vw, 1100px"
+              sizes="(max-width:720px) 680px, (max-width:1264px) 92vw, (min-width:3200px) 2200px, (min-width:2200px) 1540px, (min-width:1800px) 1265px, 1100px"
               width="1180" height="760" loading="lazy" decoding="async"
               alt={`Kaarrot Dev, ${s.label} screen. ${s.text}`} />
           </div>
@@ -63,8 +63,8 @@ const screens = [
   .apnote{text-align:center;margin-top:14px!important;color:#8f8f8f}
   @media (max-width:900px){.apgo,.apnote{display:none}}
   @media (max-width:720px){
-    .aptabs{justify-content:flex-start}
-    .aptabs button{padding:0 14px}
+    .aptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+    .aptabs button{padding:0 6px}
     .apwin{overflow-x:auto;aspect-ratio:auto}
     .apwin img{width:680px;height:auto}
   }

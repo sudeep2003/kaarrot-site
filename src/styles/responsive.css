@@ -1,0 +1,45 @@
+/* Layout fixes per screen size. Loaded after site.css and content.css. */
+
+/* Large desktops: the design is set in px, so the whole page scales up instead of sitting in a narrow column. */
+.k{--z:1;min-height:calc(100vh / var(--z))!important}
+@media (min-width:1800px){.k{--z:1.15;zoom:1.15}html{scroll-padding-top:74px}}
+@media (min-width:2200px){.k{--z:1.4;zoom:1.4}html{scroll-padding-top:90px}}
+@media (min-width:3200px){.k{--z:2;zoom:2}html{scroll-padding-top:128px}}
+
+/* The hero art may use the page padding, but not run past the screen. */
+@media (min-width:901px) and (max-width:1343px){.ha{margin-right:-32px}}
+
+/* Small laptops, tablets and phones: long code lines wrap instead of being cut off. */
+@media (max-width:1040px){
+.codec:not(.clit),.hw-code{white-space:normal;overflow-wrap:anywhere}
+.codec:not(.clit)>div,.hw-code>div{padding-left:2ch;text-indent:-2ch}.hw-code>div *{text-indent:0}
+}
+
+/* Tablets */
+@media (min-width:721px) and (max-width:1040px){
+.g3:has(>.chatp):has(>.pl){grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3:has(>.chatp)>.pl{grid-column:1/-1}.g3:has(>.chatp)>.pl>*{max-width:440px!important}
+.apps3>:first-child{grid-column:1/-1}
+}
+@media (min-width:721px) and (max-width:900px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "a";padding-top:56px;row-gap:32px}
+.hero:has(>.hn){grid-template-areas:"t" "n" "a";grid-template-rows:none}.k .hn{margin-top:0}
+.ht .h1{max-width:640px}
+.ha{margin-right:0}.ha>svg{max-width:600px!important}.toast{left:max(0px,calc(50% - 300px))}
+.sp:has(.code,.hw-demo,.g2){grid-template-columns:minmax(0,1fr);gap:40px}.sp:has(.code,.hw-demo,.g2) .sticky{position:static}
+.sp:has(.code,.hw-demo,.g2)>.pf{order:-1}.sp:has(.code,.hw-demo,.g2)>.ctr>*{max-width:480px!important}
+.g3>a.card.ca{flex-direction:row;align-items:center;gap:32px}.g3:has(>a.card.ca){grid-template-columns:minmax(0,1fr);gap:16px}
+.g3>a.card.ca>.az{flex:0 0 240px;height:200px}
+.pdesc{min-height:63px}
+}
+
+/* Phones */
+@media (max-width:720px){
+.hsi{min-width:0}
+.tw .cmp th,.tw .cmp td{padding:12px 10px}
+.k .tl{display:inline-block;padding:10px 0}.tl .ic{margin-left:8px}
+}
+@media (max-width:360px){
+.k .nb{padding:0 12px;font-size:13px}.k .logo{font-size:18px;margin-right:auto}.navi{gap:8px}
+.fact{padding:20px 12px}.fact b{font-size:24px}
+}
