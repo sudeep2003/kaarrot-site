@@ -30,7 +30,7 @@
 .sp:has(.code,.hw-demo,.g2)>.pf{order:-1}.sp:has(.code,.hw-demo,.g2)>.ctr>*{max-width:480px!important}
 .g3>a.card.ca{flex-direction:row;align-items:center;gap:32px}.g3:has(>a.card.ca){grid-template-columns:minmax(0,1fr);gap:16px}
 .g3>a.card.ca>.az{flex:0 0 240px;height:200px}
-.pdesc{min-height:63px}
+
 }
 
 /* Phones */

@@ -8,16 +8,16 @@ interface Props {
 const { plan } = Astro.props;
 ---
 <div class:list={["card plan", { hot: plan.hot }]}>
-  {plan.note && <span class="pnote">{plan.note}</span>}
+  {plan.note && <span class="absolute -top-3 left-6 bg-brand text-ink text-[11px] font-semibold rounded-[99px] py-1 px-3">{plan.note}</span>}
   <h3 class="h3">{plan.name}</h3>
-  <p class="pdesc">{plan.description}</p>
+  <p class="min-h-[42px] md:max-lg:min-h-[63px] text-[14px] leading-[1.5] text-body">{plan.description}</p>
   <div class="price">
     {plan.regularPrice && <s class="preg">{plan.regularPrice}</s>}
     <b>{plan.price}</b>
     <span>{plan.period}</span>
   </div>
   {plan.regularPrice && plan.saleLabel && (
-    <p class="psale">
+    <p class="mt-1.5 text-[12px] font-semibold text-brand">
       {plan.saleLabel}
       {plan.saleEndsAt && ` · ends ${new Date(plan.saleEndsAt).toLocaleDateString("en", { month: "short", day: "numeric", timeZone: "UTC" })}`}
     </p>
