@@ -18,7 +18,7 @@ const toc = headings.filter((h) => h.depth === 2);
         <summary>Pages</summary>
         {groups.map((group) => (
           <div class="sideg">
-            <span class="fch" style="padding-left:12px">{group.name}</span>
+            <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2" style="padding-left:12px">{group.name}</span>
             {group.docs.map((doc) => (
               <a class:list={["sl", { on: current === doc.id }]} href={docHref(doc)} aria-current={current === doc.id ? "page" : undefined}>{doc.data.title}</a>
             ))}
@@ -31,7 +31,7 @@ const toc = headings.filter((h) => h.depth === 2);
   <aside class="toc" aria-label="On this page">
     {toc.length > 0 && (
       <>
-        <span class="fch">On this page</span>
+        <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">On this page</span>
         {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
         <div style="height:20px" />
       </>

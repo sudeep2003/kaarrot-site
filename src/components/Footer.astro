@@ -31,21 +31,21 @@ const columns = [
   },
 ];
 ---
-<footer class="ft">
+<footer class="border-t border-line pt-16 pb-7">
   <div class="w">
-    <div class="ftg">
-      <div class="fb">
+    <div class="grid grid-cols-[5fr_2fr_2fr_2fr] gap-x-6 gap-y-10 max-md:grid-cols-2">
+      <div class="flex flex-col gap-3.5 [&_p]:max-w-[320px] [&_p]:text-[14px]">
         <span class="logo"><Mark size={26} />kaarrot</span>
         <p class="bd">Build your site. Capture leads. Win customers.</p>
       </div>
       {columns.map((column) => (
-        <div class="fc">
-          <span class="fch">{column.heading}</span>
+        <div class="flex flex-col [&_.nl]:p-0 [&_.nl]:min-h-9">
+          <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">{column.heading}</span>
           {column.links.map((link) => <a class="nl" href={link.href}>{link.label}</a>)}
         </div>
       ))}
     </div>
-    <div class="wm" aria-hidden="true">kaarrot</div>
-    <div class="fbot"><span>© 2026 Kaarrot</span><span>Dev · Chat · Form</span></div>
+    <div class="font-extrabold text-[clamp(72px,17vw,220px)] leading-[.8] tracking-[-.06em] text-surface whitespace-nowrap overflow-hidden mt-12 mb-10 text-center" aria-hidden="true">kaarrot</div>
+    <div class="flex flex-wrap justify-between gap-3 font-mono font-normal text-[12px] leading-[normal] text-muted"><span>© 2026 Kaarrot</span><span>Dev · Chat · Form</span></div>
   </div>
 </footer>

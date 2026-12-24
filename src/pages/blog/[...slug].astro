@@ -56,10 +56,10 @@ const schema = {
       <article class="main pr"><Content /></article>
       {toc.length > 0 && (
         <aside class="toc" aria-label="On this page" style="padding-top:8px">
-          <span class="fch">On this page</span>
+          <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">On this page</span>
           {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
           <div style="height:20px" />
-          <span class="fch">Share</span>
+          <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">Share</span>
           <div class="row" style="gap:8px">
             <a class="fl" href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`} rel="noopener">X</a>
             <a class="fl" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} rel="noopener">LinkedIn</a>
