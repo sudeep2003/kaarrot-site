@@ -11,15 +11,15 @@ const apps = await Promise.all(
 ---
 <BaseLayout title="Kaarrot docs" description="Guides for Kaarrot Dev, Kaarrot Form and Kaarrot Chat. Pick an app, or search all of them at once." active="docs">
   <main id="main">
-    <section class="sec" style="padding-bottom:64px">
+    <section class="sec pb-16">
       <div class="w">
-        <div class="hd c" style="margin:0 auto;max-width:860px">
+        <div class="hd c mx-auto my-0 max-w-[860px]">
           <span class="kick">// Docs</span>
           <h1 class="h1 home">Kaarrot docs</h1>
-          <p class="lede" style="max-width:600px">Guides for every Kaarrot app. Pick an app, or search all of them at once.</p>
-          <div style="width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px">
+          <p class="lede max-w-[600px]">Guides for every Kaarrot app. Pick an app, or search all of them at once.</p>
+          <div class="w-full max-w-[640px] flex flex-col items-center gap-3.5 mt-2">
             <Search placeholder="Search Dev, Form and Chat docs" />
-            <div class="flex flex-wrap gap-3 items-center justify-center" style="gap:8px">
+            <div class="flex flex-wrap items-center justify-center gap-2">
               <span class="cap">Try:</span>
               <a class="fl" href="/docs/search/?q=php+version">php version</a>
               <a class="fl" href="/docs/search/?q=https">https</a>
@@ -29,7 +29,7 @@ const apps = await Promise.all(
         </div>
       </div>
     </section>
-    <section class="sec border-t border-line" style="padding-top:64px">
+    <section class="sec border-t border-line pt-16">
       <div class="w">
         <div class="prh">
           <div class="hd"><span class="kick">// Choose an app</span><h2 class="h2">Three apps, one docs site</h2></div>
@@ -37,11 +37,11 @@ const apps = await Promise.all(
         <div class="grid grid-cols-3 gap-6 items-start max-xl:grid-cols-2 max-md:grid-cols-1 md:max-xl:[&>:first-child]:col-span-full">
           {apps.map((app) => (
             <div class:list={["card appc", { off: !app.live }]}>
-              <div class="flex flex-wrap gap-3 items-center" style="justify-content:space-between">
+              <div class="flex flex-wrap gap-3 items-center justify-between">
                 <AppIcon app={app.key} />
                 <span class:list={["tag", { o: app.live }]}>{app.live ? app.tag : "Docs coming soon"}</span>
               </div>
-              <div class="col" style="gap:8px">
+              <div class="col gap-2">
                 <h2 class="h3b">{app.name}</h2>
                 <p class="bd">{app.description}</p>
               </div>
@@ -70,9 +70,9 @@ const apps = await Promise.all(
             <h2 class="h2">Can't find an answer?</h2>
             <p class="lede">Open an issue for Kaarrot Dev on GitHub, or contact us about Form and Chat.</p>
           </div>
-          <div class="g2" style="gap:24px">
-            <a class="card dc m-lift" style="min-height:180px" href="/github/"><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">Kaarrot Dev</span><h3 class="h3">Open an issue</h3><p class="bd">Include your logs from <code style="color:#f7944f">%LOCALAPPDATA%\Kaarrot\logs\</code>.</p><span class="tl">GitHub <Icon name="arrow" size={16} /></span></a>
-            <a class="card dc m-lift" style="min-height:180px" href="/contact/"><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">Form and Chat</span><h3 class="h3">Contact us</h3><p class="bd">Tell us your site address so we can look into it.</p><span class="tl">Contact <Icon name="arrow" size={16} /></span></a>
+          <div class="g2 gap-6">
+            <a class="card dc m-lift min-h-45" href="/github/"><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">Kaarrot Dev</span><h3 class="h3">Open an issue</h3><p class="bd">Include your logs from <code style="color:#f7944f">%LOCALAPPDATA%\Kaarrot\logs\</code>.</p><span class="tl">GitHub <Icon name="arrow" size={16} /></span></a>
+            <a class="card dc m-lift min-h-45" href="/contact/"><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">Form and Chat</span><h3 class="h3">Contact us</h3><p class="bd">Tell us your site address so we can look into it.</p><span class="tl">Contact <Icon name="arrow" size={16} /></span></a>
           </div>
         </div>
       </div>

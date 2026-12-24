@@ -27,7 +27,7 @@ const ok = "color:#4ade80";
             <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.create}</span></div>
             <div><span style={ok}><Icon name="check" size={12} /></span> {terminal.created}</div>
             <div><span style={prompt}>&gt;</span> <span style={cmd}>{terminal.up}</span></div>
-            <div>{terminal.services.map((s, i) => <><span class="dot sm" style="background:#4ade80" aria-hidden="true"></span>{s}{i < terminal.services.length - 1 && "  "}</>)}</div>
+            <div>{terminal.services.map((s, i) => <><span class="dot sm bg-ok" aria-hidden="true"></span>{s}{i < terminal.services.length - 1 && "  "}</>)}</div>
             <div><span style={prompt}><Icon name="arrow" size={12} /></span> {terminal.url}</div>
           </div>
         </div>

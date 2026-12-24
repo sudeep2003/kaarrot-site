@@ -11,16 +11,16 @@ const links = [
 ---
 <BaseLayout title="Page not found · Kaarrot" description="This page does not exist." active="none">
   <main id="main">
-    <section class="sec" style="padding-top:64px">
+    <section class="sec pt-16">
       <div class="w">
-        <div class="col" style="align-items:center;gap:28px;text-align:center">
+        <div class="col items-center gap-7 text-center">
           <div class="font-sans font-extrabold text-[clamp(120px,22vw,280px)] leading-[.8] tracking-[-.07em] text-[#161616] text-center select-none" aria-hidden="true">404</div>
-          <div class="col" style="align-items:center;gap:16px;margin-top:-24px">
+          <div class="col items-center gap-4 -mt-6">
             <span class="kick">// Page not found</span>
             <h1 class="h1">This page doesn't exist.</h1>
-            <p class="lede" style="max-width:520px">It may have moved, or the link has a typo. Try one of these instead.</p>
+            <p class="lede max-w-[520px]">It may have moved, or the link has a typo. Try one of these instead.</p>
           </div>
-          <div class="code" style="max-width:560px;text-align:left">
+          <div class="code max-w-[560px] text-left">
             <div class="codeb"><span></span><span></span><span></span><b>POWERSHELL</b></div>
             <div class="codec"><span class="p">PS&gt;</span> <span class="w2">kaarrot open <span data-path>/this-page</span></span><br /><span class="p">✗</span> 404: no route for <span data-path>/this-page</span><br /><span class="c"># try /docs or /blog</span></div>
           </div>
@@ -29,7 +29,7 @@ const links = [
             <a class="btn btn-g m-lift" href="/docs/">Browse the docs</a>
           </div>
         </div>
-        <div class="g4 q404" style="margin-top:72px">
+        <div class="g4 q404 mt-18">
           {links.map((l) => (
             <a class="card dc m-lift" href={l.href}><span class="font-mono font-semibold text-[12px] leading-[normal] text-brand uppercase tracking-[.08em]">{l.kind}</span><h2 class="h3">{l.title}</h2><span class="tl">Open <Icon name="arrow" size={16} /></span></a>
           ))}

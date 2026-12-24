@@ -20,12 +20,12 @@ import { insideCards } from "./data";
         <p class="lede">
           Pages, PDF price lists and menus, scanned PDFs, DOCX and XLSX files, and your FAQ. It answers from these and nothing else, in the visitor’s own language.
         </p>
-        <div class="g2" style="width:100%">
+        <div class="g2 w-full">
           {
             insideCards.map((card) => (
               <div class="card p-6 max-md:p-5 flex flex-col gap-1.5">
-                <h3 class="h3" style="font-size:16px">{card.title}</h3>
-                <p class="bd" style="font-size:13.5px">{card.body}</p>
+                <h3 class="h3 text-[16px]">{card.title}</h3>
+                <p class="bd text-[13.5px]">{card.body}</p>
               </div>
             ))
           }

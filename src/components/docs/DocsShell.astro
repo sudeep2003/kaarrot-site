@@ -33,10 +33,10 @@ const toc = headings.filter((h) => h.depth === 2);
       <>
         <span class="font-mono font-normal text-[11px] leading-[normal] tracking-[.12em] text-muted uppercase mb-2">On this page</span>
         {toc.map((h) => <a class="tc" href={`#${h.slug}`}>{h.text}</a>)}
-        <div style="height:20px" />
+        <div class="h-5" />
       </>
     )}
-    {editHref && <a class="tl" style="font-size:13px" href={editHref}>Edit this page</a>}
+    {editHref && <a class="tl text-[13px]" href={editHref}>Edit this page</a>}
   </aside>
 </div>
 <script>
