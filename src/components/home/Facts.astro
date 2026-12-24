@@ -4,9 +4,9 @@ import { facts } from "./data";
 ---
 <section class="border-t border-line" style="border-bottom:1px solid #242424">
   <div class="w">
-    <div class="facts">
+    <div class="grid grid-cols-4 border-l border-line max-md:grid-cols-2">
       {facts.map((f) => (
-        <div class="fact">
+        <div class="py-8 px-7 border-r border-line flex flex-col gap-2 max-md:py-6 max-md:px-4 max-md:border-b max-[361px]:py-5 max-[361px]:px-3 [&_b]:text-[clamp(28px,3.2vw,42px)] [&_b]:font-extrabold [&_b]:tracking-[-.04em] max-[361px]:[&_b]:text-[24px]">
           <b>{f.value}</b>
           <span class="bd">{f.text}{f.confirm && <Confirm>{f.confirm}</Confirm>}</span>
         </div>
