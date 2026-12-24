@@ -1,0 +1,39 @@
+/* Tailwind entry. Preflight is left out: site.css already sets the base styles. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./site.css" layer(components);
+@import "./illustrations.css" layer(components);
+@import "./content.css" layer(components);
+@import "./responsive.css" layer(components);
+/* Scan src only: public/ holds the demo app bundle. */
+@import "tailwindcss/utilities.css" layer(utilities) source("..");
+
+/* Design tokens. Use them as utilities (text-brand, bg-surface) or in CSS (var(--color-brand)). */
+@theme static {
+  --color-*: initial;
+  --color-ink: #0a0a0a;
+  --color-deep: #050505;
+  --color-surface: #121212;
+  --color-raised: #1a1a1a;
+  --color-line: #242424;
+  --color-edge: #2e2e2e;
+  --color-fg: #f2f2f2;
+  --color-soft: #cfcfcf;
+  --color-body: #b0b0b0;
+  --color-muted: #8f8f8f;
+  --color-brand: #f26b21;
+  --color-glow: #f7944f;
+  --color-ok: #4ade80;
+
+  --font-sans: Sora, sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* The design is set in px. */
+  --spacing: 4px;
+
+  /* max-md = phones (to 720px), max-lg = portrait tablets (to 900px), max-xl = tablets (to 1040px) */
+  --breakpoint-*: initial;
+  --breakpoint-md: 721px;
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1041px;
+}

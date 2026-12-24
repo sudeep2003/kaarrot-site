@@ -17,6 +17,8 @@
     "marqy": "^1.1.1"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.171.0"
   }
 }
